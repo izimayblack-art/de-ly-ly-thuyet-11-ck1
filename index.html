@@ -152,6 +152,17 @@
             </label>
           </div>
 
+          <div class="flex items-center justify-between bg-emerald-50/80 border border-emerald-200 rounded-xl px-4 py-3">
+            <div>
+              <p class="text-sm font-semibold text-emerald-950">Giọng đọc AI vui nhộn khen thưởng</p>
+              <p class="text-xs text-emerald-700">Phát giọng đọc AI khen ngợi kèm nhạc chuông vui khi chọn đúng đáp án</p>
+            </div>
+            <label class="relative inline-flex items-center cursor-pointer">
+              <input id="toggleAiVoice" type="checkbox" checked class="sr-only peer" />
+              <div class="w-11 h-6 bg-slate-300 rounded-full peer peer-checked:bg-emerald-600 after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:after:translate-x-full"></div>
+            </label>
+          </div>
+
           <p id="loginError" class="hidden text-sm text-red-600 font-medium"></p>
 
           <button type="submit" class="w-full py-3 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm sm:text-base shadow-sm transition">
@@ -169,7 +180,10 @@
           <div><span class="text-slate-500">Lớp:</span> <strong id="examStudentClass" class="text-indigo-700"></strong></div>
           <div><span class="text-slate-500">Đã làm:</span> <strong id="examProgressText" class="text-emerald-700">0/30</strong></div>
         </div>
-        <div class="flex items-center gap-3">
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button id="btnToggleAiVoice" type="button" class="px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-800 font-semibold text-xs sm:text-sm transition">
+            🔊 Giọng AI: BẬT
+          </button>
           <div id="timerDisplay" class="px-3.5 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 font-mono font-bold text-base">
             30:00
           </div>
@@ -391,6 +405,13 @@
         </div>
       </div>
     </section>
+  <div id="aiPraiseBanner" class="hidden fixed bottom-5 right-5 z-50 max-w-sm bg-gradient-to-r from-emerald-600 to-teal-600 text-white px-4 py-3 rounded-2xl shadow-xl border border-emerald-300/60 flex items-center gap-3 transition-all">
+    <span class="text-2xl leading-none shrink-0" aria-hidden="true">🎉</span>
+    <div class="min-w-0">
+      <div id="aiPraiseTitle" class="text-xs font-extrabold uppercase tracking-wider text-emerald-100">Chính xác!</div>
+      <div id="aiPraiseText" class="text-sm font-bold leading-snug"></div>
+    </div>
+  </div>
   </main>
 
   <script>
@@ -2560,8 +2581,151 @@
       lastResult: null,
       records: [],
       seenByStudent: {},
-      webhookUrl: DEFAULT_WEBHOOK_URL
+      webhookUrl: DEFAULT_WEBHOOK_URL,
+      aiVoiceEnabled: true,
+      correctStreak: 0,
+      praisedQids: new Set(),
+      lastPraiseIdx: -1
     };
+
+    const AI_PRAISE_PHRASES = [
+      'Xuất sắc quá em ơi! Đúng rồi đó!',
+      'Tuyệt vời! Chuẩn không cần chỉnh luôn!',
+      'Quá đỉnh! Đáp án chính xác mười phần mười!',
+      'Hay lắm! Em nắm lý thuyết Vật lý mười một quá chắc!',
+      'Woa, nhanh trí quá! Chính xác luôn!',
+      'Đỉnh của chóp! Câu này quá chuẩn!',
+      'Giỏi quá! Cứ đà này là mười điểm chắc tay luôn!',
+      'Chuẩn bài rồi! Đúng là cao thủ Vật lý!',
+      'Quá mượt mà! Không làm khó được em chút nào!',
+      'Chính xác tuyệt đối! Thầy khen em nha!',
+      'Quá xịn luôn! Phản xạ lý thuyết siêu đỉnh!',
+      'Hoan hô! Em chọn trúng phóc đáp án đúng rồi!',
+      'Đúng rồi! Học bài kỹ quá trời luôn!',
+      'Bắn phát nào trúng phát đó! Quá hay!',
+      'Rất ấn tượng! Tiếp tục giữ vững phong độ nhé!'
+    ];
+
+    let cachedViVoice = null;
+    let praiseTimerId = null;
+
+    function loadVietnameseVoice() {
+      try {
+        if (!('speechSynthesis' in window)) return null;
+        const voices = window.speechSynthesis.getVoices() || [];
+        cachedViVoice =
+          voices.find(v => /vi[-_]?VN/i.test(v.lang) && /google|microsoft|linh|an|hoai/i.test(v.name)) ||
+          voices.find(v => /vi[-_]?VN/i.test(v.lang)) ||
+          voices.find(v => /^vi/i.test(v.lang)) ||
+          null;
+        return cachedViVoice;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+      loadVietnameseVoice();
+      if (typeof window.speechSynthesis.onvoiceschanged !== 'undefined') {
+        window.speechSynthesis.onvoiceschanged = loadVietnameseVoice;
+      }
+    }
+
+    function playHappyChime(isStreak) {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const notes = isStreak ? [523.25, 659.25, 783.99, 1046.5] : [523.25, 659.25, 783.99];
+        notes.forEach((freq, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(freq, ctx.currentTime + i * 0.075);
+          gain.gain.setValueAtTime(0.001, ctx.currentTime + i * 0.075);
+          gain.gain.exponentialRampToValueAtTime(0.14, ctx.currentTime + i * 0.075 + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.075 + 0.22);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(ctx.currentTime + i * 0.075);
+          osc.stop(ctx.currentTime + i * 0.075 + 0.24);
+        });
+      } catch (e) {}
+    }
+
+    function speakVietnameseText(text) {
+      try {
+        if (!state.aiVoiceEnabled || !('speechSynthesis' in window)) return;
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = 'vi-VN';
+        utter.rate = 1.08;
+        utter.pitch = 1.18;
+        utter.volume = 1.0;
+        const v = cachedViVoice || loadVietnameseVoice();
+        if (v) utter.voice = v;
+        window.speechSynthesis.speak(utter);
+      } catch (e) {}
+    }
+
+    function showAiPraiseBanner(title, text) {
+      const el = document.getElementById('aiPraiseBanner');
+      if (!el) return;
+      document.getElementById('aiPraiseTitle').textContent = title;
+      document.getElementById('aiPraiseText').textContent = text;
+      el.classList.remove('hidden');
+      clearTimeout(praiseTimerId);
+      praiseTimerId = setTimeout(() => el.classList.add('hidden'), 3200);
+    }
+
+    function triggerAiCorrectPraise(qid) {
+      if (!state.aiVoiceEnabled) return;
+      if (state.praisedQids.has(qid)) return;
+      state.praisedQids.add(qid);
+      state.correctStreak += 1;
+
+      const firstName = (state.studentName || '').trim().split(/\s+/).pop() || 'em';
+      let title = 'Chính xác!';
+      let phrase = '';
+      let isStreak = false;
+
+      if (state.correctStreak === 3) {
+        title = 'Combo 3 câu đúng liên tiếp!';
+        phrase = `Woa ${firstName} ơi, ba câu đúng liên tiếp rồi! Đỉnh quá luôn!`;
+        isStreak = true;
+      } else if (state.correctStreak === 5) {
+        title = 'Combo 5 câu siêu đỉnh!';
+        phrase = `Quá siêu ${firstName} ơi! Năm câu đúng liền tù tì không trượt phát nào!`;
+        isStreak = true;
+      } else if (state.correctStreak === 10) {
+        title = 'Huyền thoại 10 câu liên tiếp!';
+        phrase = `Không thể tin nổi! ${firstName} đã đúng mười câu liên tiếp! Quá xuất sắc!`;
+        isStreak = true;
+      } else {
+        let idx = Math.floor(Math.random() * AI_PRAISE_PHRASES.length);
+        if (idx === state.lastPraiseIdx) idx = (idx + 1) % AI_PRAISE_PHRASES.length;
+        state.lastPraiseIdx = idx;
+        phrase = AI_PRAISE_PHRASES[idx];
+      }
+
+      playHappyChime(isStreak);
+      showAiPraiseBanner(title, phrase);
+      speakVietnameseText(phrase);
+    }
+
+    function syncAiVoiceButtonUI() {
+      const btn = document.getElementById('btnToggleAiVoice');
+      const chk = document.getElementById('toggleAiVoice');
+      if (chk) chk.checked = state.aiVoiceEnabled;
+      if (!btn) return;
+      if (state.aiVoiceEnabled) {
+        btn.textContent = '🔊 Giọng AI: BẬT';
+        btn.className = 'px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-800 font-semibold text-xs sm:text-sm transition';
+      } else {
+        btn.textContent = '🔇 Giọng AI: TẮT';
+        btn.className = 'px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slate-600 font-semibold text-xs sm:text-sm transition';
+      }
+    }
 
     let confirmCallback = null;
 
@@ -2748,6 +2912,11 @@
 
     function beginAttempt() {
       state.answers = {};
+      state.correctStreak = 0;
+      state.praisedQids = new Set();
+      const voiceChk = document.getElementById('toggleAiVoice');
+      if (voiceChk) state.aiVoiceEnabled = voiceChk.checked;
+      syncAiVoiceButtonUI();
       state.examFilter = 'all';
       state.timeLeft = EXAM_DURATION_SEC;
 
@@ -2974,6 +3143,16 @@
       saveRecords();
 
       renderResultView();
+      if (state.aiVoiceEnabled) {
+        const firstName = (state.studentName || '').trim().split(/\s+/).pop() || 'em';
+        if (scoreNum >= 8) {
+          playHappyChime(true);
+          speakVietnameseText(`Chúc mừng ${firstName}! Em đạt ${scoreNum.toFixed(1)} điểm, quá xuất sắc luôn!`);
+        } else if (scoreNum >= 5) {
+          playHappyChime(false);
+          speakVietnameseText(`Hoàn thành bài thi rồi ${firstName} ơi! Em đạt ${scoreNum.toFixed(1)} điểm, cố gắng thêm lượt nữa để phá kỷ lục nhé!`);
+        }
+      }
       setView('result');
       syncScoreToSheets(record);
     }
@@ -3398,9 +3577,26 @@
         const qid = Number(btn.dataset.qid);
         const opt = btn.dataset.opt;
         state.answers[qid] = opt;
+        const matchedQ = state.activeQuestions.find(q => q.id === qid);
+        if (matchedQ) {
+          if (opt === matchedQ.answer) {
+            triggerAiCorrectPraise(qid);
+          } else {
+            state.correctStreak = 0;
+          }
+        }
         renderQuestions();
         renderNavGrid();
         updateProgress();
+      });
+
+      document.getElementById('btnToggleAiVoice').addEventListener('click', () => {
+        state.aiVoiceEnabled = !state.aiVoiceEnabled;
+        if (!state.aiVoiceEnabled && 'speechSynthesis' in window) {
+          try { window.speechSynthesis.cancel(); } catch (e) {}
+        }
+        syncAiVoiceButtonUI();
+        showToast(state.aiVoiceEnabled ? 'Đã bật giọng đọc AI khen thưởng!' : 'Đã tắt giọng đọc AI.');
       });
 
       document.getElementById('questionNavGrid').addEventListener('click', (e) => {
