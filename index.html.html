@@ -1,0 +1,3301 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Đề Thi Online Lý Thuyết Vật Lý 11 – Cuối Kỳ I (30 Câu)</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    .option-card {
+      transition: all 0.15s ease;
+    }
+    .option-card:hover:not(.disabled-opt) {
+      border-color: #2563eb;
+      background-color: #eff6ff;
+    }
+    .option-selected {
+      border-color: #2563eb !important;
+      background-color: #dbeafe !important;
+      box-shadow: 0 0 0 1px #2563eb;
+    }
+    .option-correct {
+      border-color: #16a34a !important;
+      background-color: #dcfce7 !important;
+    }
+    .option-wrong {
+      border-color: #dc2626 !important;
+      background-color: #fee2e2 !important;
+    }
+    .nav-dot {
+      transition: transform 0.1s ease, background-color 0.15s ease;
+    }
+    .nav-dot:hover {
+      transform: scale(1.06);
+    }
+    @media print {
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Header -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30 no-print">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-extrabold text-lg shadow-sm shrink-0">
+          L11
+        </div>
+        <div>
+          <h1 class="text-sm sm:text-base font-bold text-slate-900 leading-tight">
+            Đề Trắc Nghiệm Lý Thuyết Vật Lý 11 – Cuối Kỳ I
+          </h1>
+          <p class="text-xs text-slate-500">Trường THPT Võ Thị Sáu · Tổ Vật Lí – Công Nghệ</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button id="btnNavHome" type="button" class="px-3 py-1.5 text-xs sm:text-sm font-medium rounded-lg text-slate-700 bg-slate-100 hover:bg-slate-200 transition">
+          Làm bài
+        </button>
+        <button id="btnNavDashboard" type="button" class="px-3 py-1.5 text-xs sm:text-sm font-medium rounded-lg text-indigo-700 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 transition flex items-center gap-1.5">
+          <span>Bảng điểm &amp; Excel</span>
+          <span id="headerCountBadge" class="inline-flex items-center justify-center px-1.5 py-0.5 text-xs font-bold rounded-full bg-indigo-600 text-white">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Toast Notification -->
+  <div id="toastBox" class="fixed bottom-5 right-5 z-50 hidden max-w-sm bg-slate-900 text-white text-sm px-4 py-3 rounded-xl shadow-lg border border-slate-700"></div>
+
+  <!-- In-page Confirmation Modal -->
+  <div id="confirmModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-200">
+      <h3 id="confirmTitle" class="text-lg font-bold text-slate-900 mb-2">Xác nhận</h3>
+      <p id="confirmMessage" class="text-sm text-slate-600 mb-5 leading-relaxed"></p>
+      <div class="flex justify-end gap-2.5">
+        <button id="btnConfirmCancel" type="button" class="px-4 py-2 text-sm font-medium rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+          Hủy
+        </button>
+        <button id="btnConfirmOk" type="button" class="px-4 py-2 text-sm font-semibold rounded-xl bg-indigo-600 text-white hover:bg-indigo-700 transition">
+          Đồng ý
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6">
+
+    <!-- VIEW 1: LOGIN SCREEN -->
+    <section id="viewLogin" class="max-w-xl mx-auto">
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+        <div class="bg-gradient-to-r from-indigo-700 to-blue-700 px-6 py-7 text-white">
+          <div class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider bg-white/15 px-3 py-1 rounded-full mb-3">
+            Chỉ Lý Thuyết · Chương I &amp; Chương II (2026 – 2027)
+          </div>
+          <h2 class="text-2xl font-extrabold tracking-tight">Đề Ôn Tập Lý Thuyết Cuối Kỳ I – Vật Lý 11</h2>
+          <p class="text-indigo-100 text-sm mt-1.5">
+            Trọn bộ ngân hàng 153 câu lý thuyết (Chương I &amp; Chương II) · Mỗi lượt thi rút ngẫu nhiên 30 câu hoàn toàn mới không trùng lượt trước · Làm được 5 lượt liên tiếp không trùng câu nào
+          </p>
+        </div>
+
+        <form id="loginForm" class="p-6 space-y-5">
+          <div class="grid grid-cols-3 gap-3 text-center">
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-3">
+              <div class="text-xl font-extrabold text-indigo-700">30</div>
+              <div class="text-xs text-slate-500 font-medium">Câu lý thuyết</div>
+            </div>
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-3">
+              <div class="text-xl font-extrabold text-blue-700">30'</div>
+              <div class="text-xs text-slate-500 font-medium">Thời gian</div>
+            </div>
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-3">
+              <div class="text-xl font-extrabold text-emerald-700">10đ</div>
+              <div class="text-xs text-slate-500 font-medium">Thang điểm</div>
+            </div>
+          </div>
+
+          <div>
+            <label for="inputName" class="block text-sm font-semibold text-slate-700 mb-1.5">
+              Họ và tên học sinh <span class="text-red-500">*</span>
+            </label>
+            <input id="inputName" type="text" required placeholder="Ví dụ: Nguyễn Văn An"
+              class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500" />
+          </div>
+
+          <div>
+            <label for="inputClass" class="block text-sm font-semibold text-slate-700 mb-1.5">
+              Lớp <span class="text-red-500">*</span>
+            </label>
+            <input id="inputClass" type="text" required placeholder="Ví dụ: 11A1"
+              class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500" />
+          </div>
+
+          <div class="flex items-center justify-between bg-indigo-50/70 border border-indigo-200 rounded-xl px-4 py-3">
+            <div>
+              <p class="text-sm font-semibold text-indigo-950">Tự động đảo trộn ngẫu nhiên câu hỏi &amp; đáp án</p>
+              <p class="text-xs text-indigo-700">Mỗi lượt làm bài đều xáo trộn thứ tự câu và phương án A/B/C/D</p>
+            </div>
+            <label class="relative inline-flex items-center cursor-pointer">
+              <input id="toggleShuffle" type="checkbox" checked class="sr-only peer" />
+              <div class="w-11 h-6 bg-slate-300 rounded-full peer peer-checked:bg-indigo-600 after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:after:translate-x-full"></div>
+            </label>
+          </div>
+
+          <p id="loginError" class="hidden text-sm text-red-600 font-medium"></p>
+
+          <button type="submit" class="w-full py-3 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm sm:text-base shadow-sm transition">
+            Bắt đầu làm bài ngay
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- VIEW 2: EXAM TAKING SCREEN -->
+    <section id="viewExam" class="hidden">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 mb-5 flex flex-wrap items-center justify-between gap-4">
+        <div class="flex flex-wrap items-center gap-x-5 gap-y-1 text-sm">
+          <div><span class="text-slate-500">Học sinh:</span> <strong id="examStudentName" class="text-slate-900"></strong></div>
+          <div><span class="text-slate-500">Lớp:</span> <strong id="examStudentClass" class="text-indigo-700"></strong></div>
+          <div><span class="text-slate-500">Đã làm:</span> <strong id="examProgressText" class="text-emerald-700">0/30</strong></div>
+        </div>
+        <div class="flex items-center gap-3">
+          <div id="timerDisplay" class="px-3.5 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 font-mono font-bold text-base">
+            30:00
+          </div>
+          <button id="btnSubmitExam" type="button" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-sm transition">
+            Nộp bài
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-8 xl:col-span-9 space-y-4">
+          <div class="flex flex-wrap items-center gap-2 mb-1">
+            <button type="button" data-filter="all" class="exam-filter-btn px-3 py-1.5 text-xs font-semibold rounded-lg bg-indigo-600 text-white">Tất cả (30)</button>
+            <button type="button" data-filter="ch1" class="exam-filter-btn px-3 py-1.5 text-xs font-semibold rounded-lg bg-white border border-slate-200 text-slate-700 hover:bg-slate-100">Chương I – Dao động</button>
+            <button type="button" data-filter="ch2" class="exam-filter-btn px-3 py-1.5 text-xs font-semibold rounded-lg bg-white border border-slate-200 text-slate-700 hover:bg-slate-100">Chương II – Sóng</button>
+            <button type="button" data-filter="unanswered" class="exam-filter-btn px-3 py-1.5 text-xs font-semibold rounded-lg bg-white border border-slate-200 text-slate-700 hover:bg-slate-100">Chưa làm</button>
+          </div>
+          <div id="questionsContainer" class="space-y-4"></div>
+        </div>
+
+        <aside class="lg:col-span-4 xl:col-span-3 lg:sticky lg:top-20 bg-white rounded-2xl border border-slate-200 shadow-sm p-4">
+          <h3 class="text-sm font-bold text-slate-900 mb-3">Danh sách câu hỏi</h3>
+          <div id="questionNavGrid" class="grid grid-cols-6 sm:grid-cols-10 lg:grid-cols-5 gap-2 mb-4"></div>
+          <div class="flex items-center justify-between text-xs text-slate-500 pt-3 border-t border-slate-100">
+            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-indigo-600 inline-block"></span> Đã chọn</span>
+            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-slate-100 border border-slate-300 inline-block"></span> Chưa chọn</span>
+          </div>
+          <button id="btnSubmitExamSide" type="button" class="mt-4 w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm transition">
+            Nộp bài &amp; Chấm điểm
+          </button>
+        </aside>
+      </div>
+    </section>
+
+    <!-- VIEW 3: RESULT & DETAILED SOLUTIONS -->
+    <section id="viewResult" class="hidden space-y-6">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="bg-gradient-to-r from-emerald-600 to-teal-600 px-6 py-6 text-white flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <p class="text-xs uppercase tracking-wider font-semibold text-emerald-100">Kết quả bài kiểm tra lý thuyết</p>
+            <h2 id="resStudentInfo" class="text-xl sm:text-2xl font-extrabold mt-1"></h2>
+            <p id="resMetaInfo" class="text-sm text-emerald-100 mt-1"></p>
+            <div id="resSyncBadge" class="inline-flex items-center gap-1.5 mt-2 px-3 py-1 rounded-full text-xs font-semibold bg-white/15 text-white">
+              Đang đồng bộ điểm...
+            </div>
+          </div>
+          <div class="bg-white text-slate-900 rounded-2xl px-6 py-3 text-center shadow-sm">
+            <div class="text-xs font-semibold text-slate-500 uppercase">Điểm số</div>
+            <div id="resScoreBig" class="text-3xl font-extrabold text-emerald-600">0.00</div>
+            <div id="resGradeBadge" class="text-xs font-bold mt-0.5 text-slate-600"></div>
+          </div>
+        </div>
+
+        <div class="p-5 grid grid-cols-2 sm:grid-cols-4 gap-3 border-b border-slate-200 bg-slate-50">
+          <div class="bg-white rounded-xl p-3 border border-slate-200 text-center">
+            <div id="resCorrectCount" class="text-xl font-extrabold text-emerald-600">0</div>
+            <div class="text-xs text-slate-500 font-medium">Câu đúng</div>
+          </div>
+          <div class="bg-white rounded-xl p-3 border border-slate-200 text-center">
+            <div id="resWrongCount" class="text-xl font-extrabold text-red-600">0</div>
+            <div class="text-xs text-slate-500 font-medium">Câu sai</div>
+          </div>
+          <div class="bg-white rounded-xl p-3 border border-slate-200 text-center">
+            <div id="resBlankCount" class="text-xl font-extrabold text-amber-600">0</div>
+            <div class="text-xs text-slate-500 font-medium">Bỏ trống</div>
+          </div>
+          <div class="bg-white rounded-xl p-3 border border-slate-200 text-center">
+            <div id="resTimeUsed" class="text-xl font-extrabold text-indigo-700">00:00</div>
+            <div class="text-xs text-slate-500 font-medium">Thời gian làm</div>
+          </div>
+        </div>
+
+        <div class="p-4 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap gap-2">
+            <button type="button" data-res-filter="all" class="res-filter-btn px-3 py-1.5 text-xs font-semibold rounded-lg bg-indigo-600 text-white">Tất cả (30)</button>
+            <button type="button" data-res-filter="wrong" class="res-filter-btn px-3 py-1.5 text-xs font-semibold rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200">Chỉ xem câu sai / bỏ trống</button>
+            <button type="button" data-res-filter="correct" class="res-filter-btn px-3 py-1.5 text-xs font-semibold rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200">Chỉ xem câu đúng</button>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button id="btnGoDashboardFromResult" type="button" class="px-4 py-2 rounded-xl bg-indigo-50 text-indigo-700 border border-indigo-200 hover:bg-indigo-100 text-xs sm:text-sm font-semibold transition">
+              Xem bảng điểm &amp; Xuất Excel
+            </button>
+            <button id="btnRetakeSameStudent" type="button" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold shadow-sm transition">
+              Làm lại (30 câu mới hoàn toàn)
+            </button>
+            <button id="btnNewStudent" type="button" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-semibold transition">
+              Học sinh khác làm bài
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div id="solutionsContainer" class="space-y-4"></div>
+    </section>
+
+    <!-- VIEW 4: TEACHER SCORE DASHBOARD & EXCEL EXPORT -->
+    <section id="viewDashboard" class="hidden space-y-5">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-5">
+          <div>
+            <h2 class="text-xl font-extrabold text-slate-900">Bảng Tổng Hợp Điểm Học Sinh (Đề Lý Thuyết)</h2>
+            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Tự động đồng bộ điểm lên Google Apps Script đã cấu hình và hỗ trợ xuất trực tiếp ra file Excel (.xls)</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="btnExportExcel" type="button" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold shadow-sm transition">
+              Xuất file Excel (.xls)
+            </button>
+            <button id="btnExportCsv" type="button" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-sm font-semibold transition">
+              Xuất CSV
+            </button>
+            <button id="btnClearRecords" type="button" class="px-3.5 py-2 rounded-xl bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 text-sm font-semibold transition">
+              Xóa danh sách
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-5">
+          <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-200">
+            <div class="text-xs text-slate-500 font-medium">Tổng lượt nộp</div>
+            <div id="statTotal" class="text-2xl font-extrabold text-slate-900 mt-0.5">0</div>
+          </div>
+          <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-200">
+            <div class="text-xs text-slate-500 font-medium">Điểm trung bình</div>
+            <div id="statAvg" class="text-2xl font-extrabold text-indigo-700 mt-0.5">0.00</div>
+          </div>
+          <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-200">
+            <div class="text-xs text-slate-500 font-medium">Điểm cao nhất</div>
+            <div id="statMax" class="text-2xl font-extrabold text-emerald-600 mt-0.5">0.00</div>
+          </div>
+          <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-200">
+            <div class="text-xs text-slate-500 font-medium">Đạt từ 5.0 trở lên</div>
+            <div id="statPassRate" class="text-2xl font-extrabold text-blue-700 mt-0.5">0%</div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3 mb-4">
+          <input id="searchStudent" type="text" placeholder="Tìm theo họ tên học sinh..."
+            class="flex-1 min-w-[200px] px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          <select id="filterClassSelect" class="px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <option value="all">Tất cả các lớp</option>
+          </select>
+        </div>
+
+        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+          <table class="w-full text-sm text-left">
+            <thead class="bg-slate-100 text-slate-700 text-xs uppercase font-bold">
+              <tr>
+                <th class="px-4 py-3">STT</th>
+                <th class="px-4 py-3">Họ và tên</th>
+                <th class="px-4 py-3">Lớp</th>
+                <th class="px-4 py-3 text-center">Lần làm</th>
+                <th class="px-4 py-3 text-center">Số câu đúng</th>
+                <th class="px-4 py-3 text-center">Điểm (/10)</th>
+                <th class="px-4 py-3 text-center">Xếp loại</th>
+                <th class="px-4 py-3 text-center">Thời gian</th>
+                <th class="px-4 py-3">Ngày giờ nộp</th>
+              </tr>
+            </thead>
+            <tbody id="recordsTableBody" class="divide-y divide-slate-200 bg-white"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Pre-configured Google Apps Script Sync Panel -->
+      <div class="bg-indigo-50 border border-indigo-200 rounded-2xl p-5 space-y-3">
+        <div class="flex items-center justify-between flex-wrap gap-2">
+          <h3 class="text-sm sm:text-base font-bold text-indigo-950">
+            Đồng bộ điểm tự động về Google Sheets (Đã gắn sẵn URL của bạn)
+          </h3>
+          <button id="btnToggleGuide" type="button" class="text-xs font-semibold text-indigo-700 underline">
+            Ẩn/Hiện chi tiết
+          </button>
+        </div>
+        <div id="syncGuideBox" class="space-y-3 text-xs sm:text-sm text-indigo-950/90">
+          <p>
+            Mỗi khi học sinh nhấn <strong>Nộp bài</strong>, hệ thống tự động gửi dữ liệu (Họ tên, Lớp, Số câu đúng, Điểm, Xếp loại, Thời gian làm, Ngày giờ nộp) tới đường link Google Apps Script bên dưới. Để lấy link gửi cho cả lớp làm trên điện thoại, bạn chỉ cần tải tệp HTML này rồi kéo thả lên <strong>Netlify Drop</strong> hoặc <strong>GitHub Pages</strong>.
+          </p>
+          <div class="flex flex-wrap gap-2">
+            <input id="inputWebhookUrl" type="url" placeholder="https://script.google.com/macros/s/.../exec"
+              class="flex-1 min-w-[240px] px-3 py-2 rounded-xl border border-indigo-300 bg-white text-slate-800 text-xs sm:text-sm" />
+            <button id="btnSaveWebhook" type="button" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold">
+              Cập nhật URL
+            </button>
+          </div>
+          <p id="webhookStatus" class="text-xs text-emerald-700 font-semibold"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const DEFAULT_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbyZF3vVPYeXdqWhKopUpQJjnjZvBEd9Nb9lEbjBFwkmmheO7ykiCrgmXheNvL7NU4Q/exec';
+
+    const QUESTIONS = [
+  {
+    "id": 1,
+    "chapter": "ch1",
+    "lesson": "Bài 1 + 2: Dao động điều hòa",
+    "question": "Theo định nghĩa, dao động điều hòa là",
+    "options": {
+      "A": "chuyển động mà trạng thái chuyển động của vật được lặp lại như cũ sau những khoảng thời gian bằng nhau.",
+      "B": "chuyển động của một vật dưới tác dụng của một lực không đổi.",
+      "C": "hình chiếu của chuyển động tròn đều lên một đường thẳng nằm trong mặt phẳng quỹ đạo.",
+      "D": "chuyển động có phương trình mô tả bởi hình sin hoặc cosin theo thời gian."
+    },
+    "answer": "D",
+    "explanation": "Dao động điều hòa là dao động trong đó li độ của vật là một hàm sin hoặc cosin theo thời gian: x = A·cos(ωt + φ)."
+  },
+  {
+    "id": 2,
+    "chapter": "ch1",
+    "lesson": "Bài 1 + 2: Dao động điều hòa",
+    "question": "Chọn phát biểu <strong>đúng nhất</strong>? Hình chiếu của một chuyển động tròn đều lên một đường kính",
+    "options": {
+      "A": "là một dao động điều hòa.",
+      "B": "được xem là một dao động điều hòa.",
+      "C": "là một dao động tuần hoàn.",
+      "D": "không được xem là một dao động điều hòa."
+    },
+    "answer": "B",
+    "explanation": "Hình chiếu của một điểm chuyển động tròn đều lên một đường thẳng nằm trong mặt phẳng quỹ đạo (như một đường kính) được xem là một dao động điều hòa."
+  },
+  {
+    "id": 3,
+    "chapter": "ch1",
+    "lesson": "Bài 1 + 2: Dao động điều hòa",
+    "question": "Vật dao động điều hòa theo trục Ox. Phát biểu nào sau đây <strong>đúng</strong>?",
+    "options": {
+      "A": "Quỹ đạo chuyển động của vật là một đoạn thẳng.",
+      "B": "Lực kéo về tác dụng vào vật không đổi.",
+      "C": "Quỹ đạo chuyển động của vật là một đường hình cos.",
+      "D": "Li độ của vật tỉ lệ với thời gian dao động."
+    },
+    "answer": "A",
+    "explanation": "Vật dao động điều hòa trên trục Ox qua lại giữa hai vị trí biên −A và +A nên quỹ đạo là một đoạn thẳng dài 2A."
+  },
+  {
+    "id": 4,
+    "chapter": "ch1",
+    "lesson": "Bài 1 + 2: Dao động điều hòa",
+    "question": "Trong dao động điều hòa, đại lượng nào sau đây <strong>không</strong> có giá trị âm?",
+    "options": {
+      "A": "Pha dao động.",
+      "B": "Pha ban đầu.",
+      "C": "Li độ.",
+      "D": "Biên độ."
+    },
+    "answer": "D",
+    "explanation": "Biên độ A là độ lệch cực đại của vật so với vị trí cân bằng nên luôn có giá trị dương (A > 0)."
+  },
+  {
+    "id": 5,
+    "chapter": "ch1",
+    "lesson": "Bài 1 + 2: Dao động điều hòa",
+    "question": "Đồ thị li độ theo thời gian của dao động điều hòa là một",
+    "options": {
+      "A": "đoạn thẳng.",
+      "B": "đường thẳng.",
+      "C": "đường hình sin.",
+      "D": "đường tròn."
+    },
+    "answer": "C",
+    "explanation": "Do li độ x = A·cos(ωt + φ) biến thiên theo hàm cosin/sin của thời gian nên đồ thị x(t) là một đường hình sin."
+  },
+  {
+    "id": 6,
+    "chapter": "ch1",
+    "lesson": "Bài 1 + 2: Dao động điều hòa",
+    "question": "Dao động tự do là dao động mà chu kì:",
+    "options": {
+      "A": "không phụ thuộc vào các đặc tính của hệ.",
+      "B": "chỉ phụ thuộc vào các đặc tính của hệ, không phụ thuộc vào các yếu tố bên ngoài.",
+      "C": "chỉ phụ thuộc vào các đặc tính của hệ.",
+      "D": "không phụ thuộc vào các yếu tố bên ngoài."
+    },
+    "answer": "B",
+    "explanation": "Dao động tự do (dao động riêng) có chu kì chỉ phụ thuộc vào đặc tính riêng của hệ, không phụ thuộc các yếu tố bên ngoài."
+  },
+  {
+    "id": 7,
+    "chapter": "ch1",
+    "lesson": "Bài 1 + 2: Dao động điều hòa",
+    "question": "Dao động là chuyển động có",
+    "options": {
+      "A": "giới hạn trong không gian, lặp đi lặp lại nhiều lần quanh một vị trí cân bằng.",
+      "B": "trạng thái chuyển động được lặp lại như cũ sau những khoảng thời gian bằng nhau.",
+      "C": "lặp đi lặp lại nhiều lần có giới hạn trong không gian.",
+      "D": "qua lại hai bên vị trí cân bằng và không giới hạn không gian."
+    },
+    "answer": "A",
+    "explanation": "Dao động cơ là chuyển động có giới hạn trong không gian, lặp đi lặp lại nhiều lần quanh một vị trí cân bằng xác định."
+  },
+  {
+    "id": 8,
+    "chapter": "ch1",
+    "lesson": "Bài 1 + 2: Dao động điều hòa",
+    "question": "Một vật dao động điều hòa theo phương trình x = Acos(ωt + φ) với A, ω, φ là hằng số thì pha của dao động",
+    "options": {
+      "A": "không đổi theo thời gian.",
+      "B": "biến thiên điều hòa theo thời gian.",
+      "C": "là hàm bậc nhất với thời gian.",
+      "D": "là hàm bậc hai của thời gian."
+    },
+    "answer": "C",
+    "explanation": "Pha dao động là biểu thức (ωt + φ), trong đó ω và φ là hằng số nên pha là hàm bậc nhất theo thời gian t."
+  },
+  {
+    "id": 9,
+    "chapter": "ch1",
+    "lesson": "Bài 1 + 2: Dao động điều hòa",
+    "question": "Pha của dao động được dùng để xác định",
+    "options": {
+      "A": "Biên độ dao động.",
+      "B": "Trạng thái dao động.",
+      "C": "Tần số dao động.",
+      "D": "Chu kỳ dao động."
+    },
+    "answer": "B",
+    "explanation": "Pha dao động (ωt + φ) cho biết trạng thái dao động (vị trí và chiều chuyển động) của vật tại thời điểm t."
+  },
+  {
+    "id": 10,
+    "chapter": "ch1",
+    "lesson": "Bài 1 + 2: Dao động điều hòa",
+    "question": "Chuyển động nào sau đây <strong>không</strong> được coi là dao động cơ?",
+    "options": {
+      "A": "Dây đàn ghi-ta rung động.",
+      "B": "Chiếc đu đung đưa.",
+      "C": "Pit-tông chuyển động lên xuống trong xi-lanh.",
+      "D": "Một hòn đá được thả rơi."
+    },
+    "answer": "D",
+    "explanation": "Hòn đá thả rơi chỉ chuyển động thẳng xuống dưới, không lặp đi lặp lại quanh vị trí cân bằng nên không phải dao động cơ."
+  },
+  {
+    "id": 11,
+    "chapter": "ch1",
+    "lesson": "Bài 1 + 2: Dao động điều hòa",
+    "question": "Khoảng thời gian để vật thực hiện được một dao động toàn phần gọi là",
+    "options": {
+      "A": "tần số.",
+      "B": "chu kì.",
+      "C": "biên độ.",
+      "D": "tần số góc."
+    },
+    "answer": "B",
+    "explanation": "Chu kì dao động T là khoảng thời gian để vật thực hiện được một dao động toàn phần (đơn vị: giây)."
+  },
+  {
+    "id": 12,
+    "chapter": "ch1",
+    "lesson": "Bài 1 + 2: Dao động điều hòa",
+    "question": "Đại lượng cho biết số dao động mà vật thực hiện được trong 1 s gọi là",
+    "options": {
+      "A": "pha dao động.",
+      "B": "tần số.",
+      "C": "biên độ.",
+      "D": "li độ."
+    },
+    "answer": "B",
+    "explanation": "Tần số f là số dao động toàn phần vật thực hiện được trong 1 giây (f = 1/T, đơn vị: Hz)."
+  },
+  {
+    "id": 13,
+    "chapter": "ch1",
+    "lesson": "Bài 1 + 2: Dao động điều hòa",
+    "question": "Trong dao động điều hòa thì nhóm đại lượng nào sau đây <strong>không</strong> thay đổi theo thời gian?",
+    "options": {
+      "A": "Li độ và thời gian.",
+      "B": "Biên độ và tần số góc.",
+      "C": "Li độ và pha ban đầu.",
+      "D": "Tần số và pha dao động."
+    },
+    "answer": "B",
+    "explanation": "Trong phương trình x = Acos(ωt + φ), biên độ A và tần số góc ω là các hằng số không đổi theo thời gian."
+  },
+  {
+    "id": 14,
+    "chapter": "ch1",
+    "lesson": "Bài 1 + 2: Dao động điều hòa",
+    "question": "Một vật dao động điều hòa, mỗi chu kỳ dao động vật đi qua vị trí cân bằng",
+    "options": {
+      "A": "một lần.",
+      "B": "bốn lần.",
+      "C": "ba lần.",
+      "D": "hai lần."
+    },
+    "answer": "D",
+    "explanation": "Trong mỗi chu kì dao động toàn phần, vật đi qua vị trí cân bằng đúng 2 lần theo hai chiều ngược nhau."
+  },
+  {
+    "id": 15,
+    "chapter": "ch1",
+    "lesson": "Bài 3 + 4: Vận tốc, gia tốc trong DĐĐH",
+    "question": "Phát biểu nào sau đây là <strong>sai</strong> khi nói về dao động điều hòa?",
+    "options": {
+      "A": "Gia tốc sớm pha π so với li độ.",
+      "B": "Vận tốc và gia tốc luôn ngược pha nhau.",
+      "C": "Vận tốc luôn trễ pha π/2 so với gia tốc.",
+      "D": "Vận tốc luôn sớm pha π/2 so với li độ."
+    },
+    "answer": "B",
+    "explanation": "Vận tốc và gia tốc lệch pha nhau π/2 (vuông pha), không phải ngược pha nhau."
+  },
+  {
+    "id": 16,
+    "chapter": "ch1",
+    "lesson": "Bài 3 + 4: Vận tốc, gia tốc trong DĐĐH",
+    "question": "Trong dao động điều hòa thì li độ, vận tốc và gia tốc là những đại lượng biến đổi theo hàm sin hoặc cosin theo thời gian và",
+    "options": {
+      "A": "cùng biên độ.",
+      "B": "cùng chu kỳ.",
+      "C": "cùng pha dao động.",
+      "D": "cùng pha ban đầu."
+    },
+    "answer": "B",
+    "explanation": "Li độ, vận tốc và gia tốc đều biến thiên điều hòa với cùng tần số góc ω nên có cùng chu kỳ T và cùng tần số f."
+  },
+  {
+    "id": 17,
+    "chapter": "ch1",
+    "lesson": "Bài 3 + 4: Vận tốc, gia tốc trong DĐĐH",
+    "question": "Phát biểu nào sau đây về vận tốc trong dao động điều hòa là <strong>sai</strong>?",
+    "options": {
+      "A": "Ở biên âm hoặc biên dương vận tốc có giá trị bằng 0.",
+      "B": "Ở vị trí cân bằng thì vận tốc có độ lớn cực đại.",
+      "C": "Ở vị trí cân bằng thì tốc độ bằng 0.",
+      "D": "Giá trị vận tốc âm hay dương tùy thuộc vào chiều chuyển động."
+    },
+    "answer": "C",
+    "explanation": "Ở vị trí cân bằng (x = 0), tốc độ của vật đạt giá trị cực đại v<sub>max</sub> = ωA, không phải bằng 0."
+  },
+  {
+    "id": 18,
+    "chapter": "ch1",
+    "lesson": "Bài 3 + 4: Vận tốc, gia tốc trong DĐĐH",
+    "question": "Trong dao động điều hòa của chất điểm, vectơ gia tốc và vectơ vận tốc cùng chiều khi chất điểm",
+    "options": {
+      "A": "chuyển động theo chiều dương.",
+      "B": "đổi chiều chuyển động.",
+      "C": "chuyển động từ vị trí cân bằng ra vị trí biên.",
+      "D": "chuyển động về vị trí cân bằng."
+    },
+    "answer": "D",
+    "explanation": "Vectơ gia tốc luôn hướng về vị trí cân bằng. Khi vật chuyển động về vị trí cân bằng (nhanh dần), vectơ vận tốc cùng chiều với vectơ gia tốc."
+  },
+  {
+    "id": 19,
+    "chapter": "ch1",
+    "lesson": "Bài 3 + 4: Vận tốc, gia tốc trong DĐĐH",
+    "question": "Trong dao động điều hòa, giá trị cực đại của vận tốc là:",
+    "options": {
+      "A": "v<sub>max</sub> = ωA.",
+      "B": "v<sub>max</sub> = ω<sup>2</sup>A.",
+      "C": "v<sub>max</sub> = −ωA.",
+      "D": "v<sub>max</sub> = −ω<sup>2</sup>A."
+    },
+    "answer": "A",
+    "explanation": "Từ phương trình v = −ωA·sin(ωt + φ), giá trị cực đại của vận tốc là v<sub>max</sub> = ωA (khi vật qua vị trí cân bằng theo chiều dương)."
+  },
+  {
+    "id": 20,
+    "chapter": "ch1",
+    "lesson": "Bài 3 + 4: Vận tốc, gia tốc trong DĐĐH",
+    "question": "Trong dao động điều hòa, giá trị cực đại của gia tốc là:",
+    "options": {
+      "A": "a<sub>max</sub> = ωA.",
+      "B": "a<sub>max</sub> = ω<sup>2</sup>A.",
+      "C": "a<sub>max</sub> = −ωA.",
+      "D": "a<sub>max</sub> = −ω<sup>2</sup>A."
+    },
+    "answer": "B",
+    "explanation": "Từ phương trình a = −ω<sup>2</sup>x, giá trị cực đại của gia tốc là a<sub>max</sub> = ω<sup>2</sup>A (đạt được tại vị trí biên âm x = −A)."
+  },
+  {
+    "id": 21,
+    "chapter": "ch1",
+    "lesson": "Bài 3 + 4: Vận tốc, gia tốc trong DĐĐH",
+    "question": "Li độ và gia tốc của một vật dao động điều hòa luôn biến thiên điều hòa cùng tần số và",
+    "options": {
+      "A": "cùng pha với nhau.",
+      "B": "lệch pha với nhau π/2.",
+      "C": "ngược pha với nhau.",
+      "D": "lệch pha với nhau π/4."
+    },
+    "answer": "C",
+    "explanation": "Vì a = −ω<sup>2</sup>x nên gia tốc và li độ luôn biến thiên ngược pha nhau (lệch pha π)."
+  },
+  {
+    "id": 22,
+    "chapter": "ch1",
+    "lesson": "Bài 3 + 4: Vận tốc, gia tốc trong DĐĐH",
+    "question": "Trong dao động điều hòa, gia tốc biến đổi:",
+    "options": {
+      "A": "cùng pha với vận tốc.",
+      "B": "sớm pha π/2 so với vận tốc.",
+      "C": "ngược pha với vận tốc.",
+      "D": "trễ pha π/2 so với vận tốc."
+    },
+    "answer": "B",
+    "explanation": "Gia tốc sớm pha π/2 so với vận tốc và sớm pha π so với li độ."
+  },
+  {
+    "id": 23,
+    "chapter": "ch1",
+    "lesson": "Bài 3 + 4: Vận tốc, gia tốc trong DĐĐH",
+    "question": "Khi một vật dao động điều hòa, chuyển động của vật từ vị trí biên về vị trí cân bằng là chuyển động",
+    "options": {
+      "A": "nhanh dần đều.",
+      "B": "chậm dần đều.",
+      "C": "nhanh dần.",
+      "D": "chậm dần."
+    },
+    "answer": "C",
+    "explanation": "Khi đi từ biên về vị trí cân bằng, tốc độ tăng dần nhưng gia tốc thay đổi theo li độ nên là chuyển động nhanh dần (không đều)."
+  },
+  {
+    "id": 24,
+    "chapter": "ch1",
+    "lesson": "Bài 3 + 4: Vận tốc, gia tốc trong DĐĐH",
+    "question": "Tại thời điểm t thì tích của li độ và vận tốc của vật dao động điều hòa âm (x·v < 0), khi đó:",
+    "options": {
+      "A": "Vật đang chuyển động nhanh dần đều theo chiều dương.",
+      "B": "Vật đang chuyển động nhanh dần về vị trí cân bằng.",
+      "C": "Vật đang chuyển động chậm dần theo chiều âm.",
+      "D": "Vật đang chuyển động chậm dần về biên."
+    },
+    "answer": "B",
+    "explanation": "Khi x·v < 0 thì li độ và vận tốc trái dấu, tức vật đang đi về phía vị trí cân bằng nên chuyển động nhanh dần về vị trí cân bằng."
+  },
+  {
+    "id": 25,
+    "chapter": "ch1",
+    "lesson": "Bài 3 + 4: Vận tốc, gia tốc trong DĐĐH",
+    "question": "Một vật dao động điều hòa, thương số giữa gia tốc và đại lượng nào của vật có giá trị <strong>không đổi</strong> theo thời gian?",
+    "options": {
+      "A": "Vận tốc.",
+      "B": "Li độ.",
+      "C": "Tần số.",
+      "D": "Khối lượng."
+    },
+    "answer": "B",
+    "explanation": "Từ a = −ω<sup>2</sup>x suy ra thương số a / x = −ω<sup>2</sup> = hằng số, không đổi theo thời gian."
+  },
+  {
+    "id": 26,
+    "chapter": "ch1",
+    "lesson": "Bài 5 + 7: Năng lượng trong DĐĐH",
+    "question": "Đối với một chất điểm dao động cơ điều hòa với chu kì T thì:",
+    "options": {
+      "A": "Động năng và thế năng đều biến thiên tuần hoàn theo thời gian với chu kì 2T.",
+      "B": "Động năng và thế năng đều biến thiên tuần hoàn theo thời gian với chu kì T/2.",
+      "C": "Động năng và thế năng đều biến thiên tuần hoàn theo thời gian nhưng không điều hòa.",
+      "D": "Động năng và thế năng đều biến thiên tuần hoàn theo thời gian với chu kì T."
+    },
+    "answer": "B",
+    "explanation": "Động năng và thế năng biến thiên tuần hoàn với tần số góc 2ω, tức chu kì T' = T/2."
+  },
+  {
+    "id": 27,
+    "chapter": "ch1",
+    "lesson": "Bài 5 + 7: Năng lượng trong DĐĐH",
+    "question": "Một con lắc đơn có khối lượng vật nặng m dao động điều hòa với tần số f. Nếu khối lượng vật nặng là 4m thì tần số dao động của vật là:",
+    "options": {
+      "A": "f.",
+      "B": "4f.",
+      "C": "0,5f.",
+      "D": "2f."
+    },
+    "answer": "A",
+    "explanation": "Tần số dao động của con lắc đơn f = (1/2π)·√(g/ℓ) không phụ thuộc vào khối lượng vật nặng m."
+  },
+  {
+    "id": 28,
+    "chapter": "ch1",
+    "lesson": "Bài 5 + 7: Năng lượng trong DĐĐH",
+    "question": "Một con lắc lò xo gồm vật nhỏ và lò xo nhẹ có độ cứng k, đang dao động điều hòa. Mốc thế năng tại vị trí cân bằng. Biểu thức thế năng của con lắc ở li độ x là:",
+    "options": {
+      "A": "2kx<sup>2</sup>.",
+      "B": "kx<sup>2</sup> / 2.",
+      "C": "kx / 2.",
+      "D": "2kx."
+    },
+    "answer": "B",
+    "explanation": "Thế năng đàn hồi của con lắc lò xo ở li độ x (mốc tại vị trí cân bằng) là W<sub>t</sub> = ½kx<sup>2</sup> = kx<sup>2</sup> / 2."
+  },
+  {
+    "id": 29,
+    "chapter": "ch1",
+    "lesson": "Bài 5 + 7: Năng lượng trong DĐĐH",
+    "question": "Một vật nhỏ khối lượng m dao động điều hòa trên trục Ox theo phương trình x = Acosωt. Động năng của vật tại thời điểm t là",
+    "options": {
+      "A": "W<sub>đ</sub> = 2mω<sup>2</sup>A<sup>2</sup>sin<sup>2</sup>ωt.",
+      "B": "W<sub>đ</sub> = ½mω<sup>2</sup>A<sup>2</sup>sin<sup>2</sup>ωt.",
+      "C": "W<sub>đ</sub> = mω<sup>2</sup>A<sup>2</sup>sin<sup>2</sup>ωt.",
+      "D": "W<sub>đ</sub> = ½mω<sup>2</sup>A<sup>2</sup>cos<sup>2</sup>ωt."
+    },
+    "answer": "B",
+    "explanation": "Ta có v = −ωA·sinωt ⇒ W<sub>đ</sub> = ½mv<sup>2</sup> = ½mω<sup>2</sup>A<sup>2</sup>sin<sup>2</sup>ωt."
+  },
+  {
+    "id": 30,
+    "chapter": "ch1",
+    "lesson": "Bài 5 + 7: Năng lượng trong DĐĐH",
+    "question": "Một vật nhỏ khối lượng m dao động điều hòa trên trục Ox theo phương trình x = Acosωt. Thế năng của vật tại thời điểm t là",
+    "options": {
+      "A": "W<sub>t</sub> = 2mω<sup>2</sup>A<sup>2</sup>cos<sup>2</sup>ωt.",
+      "B": "W<sub>t</sub> = ½mω<sup>2</sup>A<sup>2</sup>sin<sup>2</sup>ωt.",
+      "C": "W<sub>t</sub> = mω<sup>2</sup>A<sup>2</sup>cos<sup>2</sup>ωt.",
+      "D": "W<sub>t</sub> = ½mω<sup>2</sup>A<sup>2</sup>cos<sup>2</sup>ωt."
+    },
+    "answer": "D",
+    "explanation": "Với x = Acosωt và k = mω<sup>2</sup>, thế năng là W<sub>t</sub> = ½kx<sup>2</sup> = ½mω<sup>2</sup>A<sup>2</sup>cos<sup>2</sup>ωt."
+  },
+  {
+    "id": 31,
+    "chapter": "ch1",
+    "lesson": "Bài 5 + 7: Năng lượng trong DĐĐH",
+    "question": "Khi nói về năng lượng của một vật dao động điều hòa, phát biểu nào sau đây là <strong>đúng</strong>?",
+    "options": {
+      "A": "Thế năng và động năng của vật được bảo toàn trong quá trình dao động.",
+      "B": "Cơ năng của vật biến thiên tuần hoàn theo thời gian.",
+      "C": "Động năng của vật đạt cực đại khi vật ở vị trí biên.",
+      "D": "Thế năng của vật đạt cực đại khi vật ở vị trí biên."
+    },
+    "answer": "D",
+    "explanation": "Thế năng W<sub>t</sub> = ½kx<sup>2</sup> đạt cực đại khi |x| = A (tại vị trí biên). Cơ năng được bảo toàn."
+  },
+  {
+    "id": 32,
+    "chapter": "ch1",
+    "lesson": "Bài 5 + 7: Năng lượng trong DĐĐH",
+    "question": "Một chất điểm dao động điều hòa trên trục Ox. Khi chất điểm đi từ vị trí biên về vị trí cân bằng thì",
+    "options": {
+      "A": "thế năng của chất điểm tăng.",
+      "B": "cơ năng của chất điểm giảm.",
+      "C": "động năng của chất điểm tăng.",
+      "D": "cơ năng của chất điểm tăng."
+    },
+    "answer": "C",
+    "explanation": "Khi đi từ biên về vị trí cân bằng, tốc độ tăng dần nên động năng tăng, thế năng giảm, còn cơ năng không đổi."
+  },
+  {
+    "id": 33,
+    "chapter": "ch1",
+    "lesson": "Bài 5 + 7: Năng lượng trong DĐĐH",
+    "question": "Động năng là đại lượng",
+    "options": {
+      "A": "vô hướng, luôn dương.",
+      "B": "vô hướng, có thể dương hoặc bằng không.",
+      "C": "vectơ, luôn dương.",
+      "D": "vectơ, luôn dương hoặc bằng không."
+    },
+    "answer": "B",
+    "explanation": "Động năng W<sub>đ</sub> = ½mv<sup>2</sup> là đại lượng vô hướng không âm (có thể dương hoặc bằng 0 khi v = 0)."
+  },
+  {
+    "id": 34,
+    "chapter": "ch1",
+    "lesson": "Bài 5 + 7: Năng lượng trong DĐĐH",
+    "question": "Cơ năng của một vật dao động điều hòa",
+    "options": {
+      "A": "tăng gấp đôi khi biên độ dao động của vật tăng gấp đôi.",
+      "B": "biến thiên tuần hoàn theo thời gian với chu kỳ bằng chu kỳ dao động của vật.",
+      "C": "biến thiên tuần hoàn theo thời gian với chu kỳ bằng một nửa chu kỳ dao động của vật.",
+      "D": "bằng động năng của vật khi vật tới vị trí cân bằng."
+    },
+    "answer": "D",
+    "explanation": "Tại vị trí cân bằng, thế năng bằng 0 nên cơ năng W = W<sub>đ max</sub> = ½mv<sub>max</sub><sup>2</sup>."
+  },
+  {
+    "id": 35,
+    "chapter": "ch1",
+    "lesson": "Bài 6: Dao động tắt dần – Cưỡng bức – Cộng hưởng",
+    "question": "Phát biểu nào dưới đây về dao động tắt dần là <strong>sai</strong>?",
+    "options": {
+      "A": "Tần số dao động càng lớn thì quá trình dao động tắt dần càng nhanh.",
+      "B": "Lực ma sát, lực cản sinh công làm tiêu hao dần năng lượng của dao động.",
+      "C": "Lực cản hoặc lực ma sát càng lớn thì quá trình dao động tắt dần càng kéo dài.",
+      "D": "Dao động có biên độ giảm dần do lực ma sát, lực cản của môi trường tác dụng lên vật dao động."
+    },
+    "answer": "C",
+    "explanation": "Lực cản hoặc lực ma sát càng lớn thì năng lượng tiêu hao càng nhanh nên quá trình tắt dần diễn ra càng nhanh (ngắn lại)."
+  },
+  {
+    "id": 36,
+    "chapter": "ch1",
+    "lesson": "Bài 6: Dao động tắt dần – Cưỡng bức – Cộng hưởng",
+    "question": "Trong dao động duy trì, năng lượng cung cấp thêm cho vật có tác dụng:",
+    "options": {
+      "A": "làm cho li độ dao động không giảm xuống.",
+      "B": "bù lại sự tiêu hao năng lượng vì lực cản mà không làm thay đổi chu kì dao động riêng của hệ.",
+      "C": "làm cho động năng của vật tăng lên.",
+      "D": "làm cho tần số dao động không giảm đi."
+    },
+    "answer": "B",
+    "explanation": "Năng lượng cung cấp thêm trong dao động duy trì bù đúng phần năng lượng mất đi do lực cản mà vẫn giữ nguyên chu kì riêng của hệ."
+  },
+  {
+    "id": 37,
+    "chapter": "ch1",
+    "lesson": "Bài 6: Dao động tắt dần – Cưỡng bức – Cộng hưởng",
+    "question": "Dao động cưỡng bức là dao động của hệ",
+    "options": {
+      "A": "dưới tác dụng của lực đàn hồi.",
+      "B": "dưới tác dụng của một ngoại lực biến thiên tuần hoàn theo thời gian.",
+      "C": "trong điều kiện không có lực ma sát.",
+      "D": "dưới tác dụng của lực quán tính."
+    },
+    "answer": "B",
+    "explanation": "Dao động cưỡng bức xảy ra khi hệ chịu tác dụng của một ngoại lực cưỡng bức biến thiên tuần hoàn theo thời gian."
+  },
+  {
+    "id": 38,
+    "chapter": "ch1",
+    "lesson": "Bài 6: Dao động tắt dần – Cưỡng bức – Cộng hưởng",
+    "question": "Phát biểu nào sau đây về dao động cưỡng bức là <strong>đúng</strong>?",
+    "options": {
+      "A": "Tần số của dao động cưỡng bức là tần số riêng của hệ.",
+      "B": "Biên độ của dao động cưỡng bức chỉ phụ thuộc vào tần số của ngoại lực tuần hoàn.",
+      "C": "Tần số của dao động cưỡng bức là tần số của ngoại lực tuần hoàn.",
+      "D": "Biên độ của dao động cưỡng bức là biên độ của ngoại lực tuần hoàn."
+    },
+    "answer": "C",
+    "explanation": "Tần số của dao động cưỡng bức ở trạng thái ổn định luôn bằng tần số của ngoại lực tuần hoàn."
+  },
+  {
+    "id": 39,
+    "chapter": "ch1",
+    "lesson": "Bài 6: Dao động tắt dần – Cưỡng bức – Cộng hưởng",
+    "question": "Chọn câu <strong>sai</strong>. Khi nói về dao động cưỡng bức:",
+    "options": {
+      "A": "Dao động cưỡng bức là dao động dưới tác dụng của ngoại lực biến thiên tuần hoàn.",
+      "B": "Dao động cưỡng bức là điều hòa.",
+      "C": "Dao động cưỡng bức có tần số bằng tần số của lực cưỡng bức.",
+      "D": "Biên độ dao động cưỡng bức thay đổi theo thời gian."
+    },
+    "answer": "D",
+    "explanation": "Khi đã ổn định, dao động cưỡng bức có biên độ không đổi theo thời gian."
+  },
+  {
+    "id": 40,
+    "chapter": "ch1",
+    "lesson": "Bài 6: Dao động tắt dần – Cưỡng bức – Cộng hưởng",
+    "question": "Một người đang đưa võng. Sau lần kích thích bằng cách đạp chân xuống đất đầu tiên thì người đó nằm yên để cho võng tự chuyển động. Chuyển động của võng trong trường hợp đó là",
+    "options": {
+      "A": "tự dao động.",
+      "B": "dao động cưỡng bức.",
+      "C": "dao động tắt dần.",
+      "D": "cộng hưởng dao động."
+    },
+    "answer": "C",
+    "explanation": "Sau khi ngừng tác dụng lực, võng dao động dưới tác dụng của ma sát và lực cản không khí nên biên độ giảm dần — đó là dao động tắt dần."
+  },
+  {
+    "id": 41,
+    "chapter": "ch1",
+    "lesson": "Bài 6: Dao động tắt dần – Cưỡng bức – Cộng hưởng",
+    "question": "Một vật đang dao động cơ thì xảy ra hiện tượng cộng hưởng, vật sẽ tiếp tục dao động",
+    "options": {
+      "A": "không còn chịu tác dụng của ngoại lực.",
+      "B": "với tần số lớn hơn tần số riêng.",
+      "C": "với tần số nhỏ hơn tần số riêng.",
+      "D": "với tần số bằng tần số riêng."
+    },
+    "answer": "D",
+    "explanation": "Hiện tượng cộng hưởng xảy ra khi tần số ngoại lực cưỡng bức bằng tần số riêng của hệ (f = f<sub>0</sub>)."
+  },
+  {
+    "id": 42,
+    "chapter": "ch1",
+    "lesson": "Bài 6: Dao động tắt dần – Cưỡng bức – Cộng hưởng",
+    "question": "Biên độ của dao động cưỡng bức <strong>không</strong> phụ thuộc",
+    "options": {
+      "A": "biên độ ngoại lực tuần hoàn tác dụng lên vật.",
+      "B": "hệ số lực cản (của ma sát nhớt) tác dụng lên vật dao động.",
+      "C": "tần số ngoại lực tuần hoàn tác dụng lên vật.",
+      "D": "pha ban đầu của ngoại lực tuần hoàn tác dụng lên vật."
+    },
+    "answer": "D",
+    "explanation": "Biên độ dao động cưỡng bức phụ thuộc vào biên độ ngoại lực, lực cản môi trường và độ chênh lệch giữa tần số ngoại lực với tần số riêng — không phụ thuộc pha ban đầu của ngoại lực."
+  },
+  {
+    "id": 43,
+    "chapter": "ch1",
+    "lesson": "Bài 6: Dao động tắt dần – Cưỡng bức – Cộng hưởng",
+    "question": "Trong dao động cưỡng bức, với cùng một ngoại lực tác dụng, hiện tượng cộng hưởng sẽ rõ nét hơn nếu",
+    "options": {
+      "A": "dao động tắt dần có tần số riêng càng lớn.",
+      "B": "ma sát tác dụng lên vật dao động càng nhỏ.",
+      "C": "dao động tắt dần có biên độ càng lớn.",
+      "D": "dao động tắt dần cùng pha với ngoại lực tuần hoàn."
+    },
+    "answer": "B",
+    "explanation": "Lực cản/ma sát của môi trường càng nhỏ thì đỉnh cộng hưởng càng nhọn và biên độ cực đại khi cộng hưởng càng lớn (cộng hưởng càng rõ nét)."
+  },
+  {
+    "id": 44,
+    "chapter": "ch1",
+    "lesson": "Bài 6: Dao động tắt dần – Cưỡng bức – Cộng hưởng",
+    "question": "Chọn câu trả lời <strong>sai</strong>?",
+    "options": {
+      "A": "Sự cộng hưởng luôn có hại trong khoa học, kĩ thuật, đời sống.",
+      "B": "Trong thực tế mọi dao động là dao động tắt dần.",
+      "C": "Khi có cộng hưởng, biên độ dao động đạt cực đại.",
+      "D": "Dao động tự do có tần số bằng tần số riêng."
+    },
+    "answer": "A",
+    "explanation": "Cộng hưởng vừa có thể gây hại (rung lắc cầu, tòa nhà) nhưng cũng rất có ích (hộp cộng hưởng đàn ghi-ta, vi-ô-lông, lò vi sóng, thu sóng vô tuyến)."
+  },
+  {
+    "id": 45,
+    "chapter": "ch1",
+    "lesson": "Bài 6: Dao động tắt dần – Cưỡng bức – Cộng hưởng",
+    "question": "Khi nói về một hệ dao động cưỡng bức ở giai đoạn ổn định, phát biểu nào dưới đây là <strong>sai</strong>?",
+    "options": {
+      "A": "Biên độ của hệ dao động cưỡng bức phụ thuộc vào tần số của ngoại lực cưỡng bức.",
+      "B": "Tần số của hệ dao động cưỡng bức luôn luôn bằng tần số dao động riêng của hệ.",
+      "C": "Biên độ của hệ dao động cưỡng bức phụ thuộc biên độ của ngoại lực cưỡng bức.",
+      "D": "Tần số của hệ dao động cưỡng bức bằng tần số ngoại lực cưỡng bức."
+    },
+    "answer": "B",
+    "explanation": "Tần số của hệ dao động cưỡng bức bằng tần số của ngoại lực cưỡng bức, chỉ bằng tần số riêng khi xảy ra cộng hưởng."
+  },
+  {
+    "id": 46,
+    "chapter": "ch2",
+    "lesson": "Bài 8 + 9: Mô tả sóng – Sóng dọc, sóng ngang",
+    "question": "Khoảng cách giữa hai điểm trên phương truyền sóng gần nhau nhất và dao động cùng pha với nhau gọi là",
+    "options": {
+      "A": "chu kì.",
+      "B": "bước sóng.",
+      "C": "độ lệch pha.",
+      "D": "vận tốc truyền sóng."
+    },
+    "answer": "B",
+    "explanation": "Đó là định nghĩa của bước sóng λ."
+  },
+  {
+    "id": 47,
+    "chapter": "ch2",
+    "lesson": "Bài 8 + 9: Mô tả sóng – Sóng dọc, sóng ngang",
+    "question": "Bước sóng là khoảng cách giữa hai điểm",
+    "options": {
+      "A": "gần nhau nhất mà dao động tại hai điểm đó cùng pha.",
+      "B": "trên cùng một phương truyền sóng mà dao động tại hai điểm đó cùng pha.",
+      "C": "trên cùng một phương truyền sóng mà dao động tại hai điểm đó ngược pha.",
+      "D": "gần nhau nhất trên cùng một phương truyền sóng mà dao động tại hai điểm đó cùng pha."
+    },
+    "answer": "D",
+    "explanation": "Bước sóng λ là khoảng cách giữa hai điểm gần nhau nhất trên cùng một phương truyền sóng mà dao động tại hai điểm đó cùng pha."
+  },
+  {
+    "id": 48,
+    "chapter": "ch2",
+    "lesson": "Bài 8 + 9: Mô tả sóng – Sóng dọc, sóng ngang",
+    "question": "Trong sóng cơ, tốc độ truyền sóng là",
+    "options": {
+      "A": "tốc độ lan truyền dao động trong môi trường truyền sóng.",
+      "B": "tốc độ cực tiểu của các phần tử môi trường truyền sóng.",
+      "C": "tốc độ chuyển động của các phần tử môi trường truyền sóng.",
+      "D": "tốc độ cực đại của các phần tử môi trường truyền sóng."
+    },
+    "answer": "A",
+    "explanation": "Tốc độ truyền sóng là tốc độ lan truyền dao động (pha dao động) trong môi trường truyền sóng."
+  },
+  {
+    "id": 49,
+    "chapter": "ch2",
+    "lesson": "Bài 8 + 9: Mô tả sóng – Sóng dọc, sóng ngang",
+    "question": "Phát biểu nào sau đây là <strong>sai</strong> khi nói về quá trình truyền sóng?",
+    "options": {
+      "A": "Quá trình truyền sóng là quá trình truyền dao động trong môi trường đàn hồi.",
+      "B": "Quá trình truyền sóng là quá trình truyền năng lượng.",
+      "C": "Quá trình truyền sóng là quá trình truyền pha dao động.",
+      "D": "Quá trình truyền sóng là quá trình truyền các phần tử vật chất."
+    },
+    "answer": "D",
+    "explanation": "Khi sóng cơ truyền đi, các phần tử vật chất chỉ dao động tại chỗ quanh vị trí cân bằng chứ không truyền đi theo sóng."
+  },
+  {
+    "id": 50,
+    "chapter": "ch2",
+    "lesson": "Bài 8 + 9: Mô tả sóng – Sóng dọc, sóng ngang",
+    "question": "Theo định nghĩa, sóng cơ là",
+    "options": {
+      "A": "sự truyền chuyển động cơ trong không khí.",
+      "B": "sự co dãn tuần hoàn giữa các phần tử môi trường.",
+      "C": "chuyển động tương đối của vật này so với vật khác.",
+      "D": "những dao động cơ lan truyền trong môi trường đàn hồi."
+    },
+    "answer": "D",
+    "explanation": "Sóng cơ là những dao động cơ lan truyền trong môi trường vật chất đàn hồi theo thời gian."
+  },
+  {
+    "id": 51,
+    "chapter": "ch2",
+    "lesson": "Bài 8 + 9: Mô tả sóng – Sóng dọc, sóng ngang",
+    "question": "Phát biểu nào sau đây về đại lượng đặc trưng của sóng cơ <strong>không đúng</strong>?",
+    "options": {
+      "A": "Chu kì của sóng chính bằng chu kì dao động của các phần tử dao động.",
+      "B": "Tần số của sóng chính bằng tần số dao động của các phần tử dao động.",
+      "C": "Tốc độ của sóng chính bằng tốc độ dao động của các phần tử dao động.",
+      "D": "Bước sóng là quãng đường sóng truyền đi được trong một chu kì."
+    },
+    "answer": "C",
+    "explanation": "Tốc độ truyền sóng v phụ thuộc vào môi trường, khác với tốc độ dao động tức thời của các phần tử môi trường."
+  },
+  {
+    "id": 52,
+    "chapter": "ch2",
+    "lesson": "Bài 8 + 9: Mô tả sóng – Sóng dọc, sóng ngang",
+    "question": "Với một sóng nhất định, tốc độ truyền sóng phụ thuộc vào",
+    "options": {
+      "A": "Năng lượng sóng.",
+      "B": "Tần số dao động.",
+      "C": "Môi trường truyền sóng.",
+      "D": "Bước sóng."
+    },
+    "answer": "C",
+    "explanation": "Tốc độ truyền sóng cơ chỉ phụ thuộc vào bản chất và nhiệt độ của môi trường truyền sóng."
+  },
+  {
+    "id": 53,
+    "chapter": "ch2",
+    "lesson": "Bài 8 + 9: Mô tả sóng – Sóng dọc, sóng ngang",
+    "question": "Một sóng cơ học lan truyền trong một môi trường với tốc độ v, bước sóng là λ. Chu kì dao động của sóng có biểu thức là",
+    "options": {
+      "A": "T = v / λ.",
+      "B": "T = v · λ.",
+      "C": "T = λ / v.",
+      "D": "T = 2πv / λ."
+    },
+    "answer": "C",
+    "explanation": "Từ công thức bước sóng λ = v · T suy ra chu kì sóng T = λ / v."
+  },
+  {
+    "id": 54,
+    "chapter": "ch2",
+    "lesson": "Bài 8 + 9: Mô tả sóng – Sóng dọc, sóng ngang",
+    "question": "Tốc độ truyền sóng cơ (thông thường) <strong>không</strong> phụ thuộc vào",
+    "options": {
+      "A": "tần số và biên độ của sóng.",
+      "B": "nhiệt độ của môi trường và tần số của sóng.",
+      "C": "bản chất của môi trường lan truyền sóng.",
+      "D": "biên độ của sóng và bản chất của môi trường."
+    },
+    "answer": "A",
+    "explanation": "Tốc độ truyền sóng phụ thuộc bản chất và nhiệt độ môi trường, không phụ thuộc tần số hay biên độ sóng."
+  },
+  {
+    "id": 55,
+    "chapter": "ch2",
+    "lesson": "Bài 8 + 9: Mô tả sóng – Sóng dọc, sóng ngang",
+    "question": "Một sóng hình sin đang lan truyền trong một môi trường. Các phần tử môi trường ở hai điểm nằm trên cùng một hướng truyền sóng và cách nhau một số nguyên lần bước sóng thì dao động:",
+    "options": {
+      "A": "cùng pha nhau.",
+      "B": "ngược pha nhau.",
+      "C": "lệch pha nhau.",
+      "D": "vuông pha nhau."
+    },
+    "answer": "A",
+    "explanation": "Độ lệch pha Δφ = 2πd / λ. Khi d = kλ (k ∈ ℤ) thì Δφ = 2kπ nên hai điểm dao động cùng pha."
+  },
+  {
+    "id": 56,
+    "chapter": "ch2",
+    "lesson": "Bài 8 + 9: Mô tả sóng – Sóng dọc, sóng ngang",
+    "question": "Khi một sóng cơ học truyền từ không khí vào nước thì đại lượng nào sau đây <strong>không</strong> thay đổi?",
+    "options": {
+      "A": "Vận tốc.",
+      "B": "Tần số.",
+      "C": "Bước sóng.",
+      "D": "Năng lượng."
+    },
+    "answer": "B",
+    "explanation": "Khi sóng truyền từ môi trường này sang môi trường khác, tần số f không đổi (chỉ phụ thuộc nguồn sóng), còn tốc độ v và bước sóng λ thay đổi."
+  },
+  {
+    "id": 57,
+    "chapter": "ch2",
+    "lesson": "Bài 8 + 9: Mô tả sóng – Sóng dọc, sóng ngang",
+    "question": "Sóng ngang truyền được trong các loại môi trường nào?",
+    "options": {
+      "A": "Cả rắn, lỏng, khí.",
+      "B": "Chỉ truyền được trong chất rắn.",
+      "C": "Chỉ truyền được trong chất rắn và bề mặt chất lỏng.",
+      "D": "Truyền được trong môi trường rắn và lỏng."
+    },
+    "answer": "C",
+    "explanation": "Sóng ngang chỉ truyền được trong chất rắn và trên bề mặt chất lỏng."
+  },
+  {
+    "id": 58,
+    "chapter": "ch2",
+    "lesson": "Bài 8 + 9: Mô tả sóng – Sóng dọc, sóng ngang",
+    "question": "Sóng ngang là sóng có phương dao động của các phần tử vật chất",
+    "options": {
+      "A": "vuông góc với phương truyền sóng.",
+      "B": "luôn hướng theo phương ngang.",
+      "C": "trùng với phương truyền sóng.",
+      "D": "luôn hướng theo phương ngang và vuông góc với phương truyền sóng."
+    },
+    "answer": "A",
+    "explanation": "Sóng ngang là sóng trong đó các phần tử môi trường dao động theo phương vuông góc với phương truyền sóng."
+  },
+  {
+    "id": 59,
+    "chapter": "ch2",
+    "lesson": "Bài 8 + 9: Mô tả sóng – Sóng dọc, sóng ngang",
+    "question": "Sóng dọc có phương dao động",
+    "options": {
+      "A": "thẳng đứng.",
+      "B": "vuông góc với phương nằm ngang.",
+      "C": "vuông góc với phương truyền sóng.",
+      "D": "trùng với phương truyền sóng."
+    },
+    "answer": "D",
+    "explanation": "Sóng dọc là sóng trong đó các phần tử môi trường dao động dọc theo phương trùng với phương truyền sóng."
+  },
+  {
+    "id": 60,
+    "chapter": "ch2",
+    "lesson": "Bài 8 + 9: Mô tả sóng – Sóng dọc, sóng ngang",
+    "question": "Để phân loại sóng ngang và sóng dọc người ta dựa vào",
+    "options": {
+      "A": "tốc độ truyền sóng và bước sóng.",
+      "B": "phương truyền sóng và tần số sóng.",
+      "C": "phương dao động và phương truyền sóng.",
+      "D": "phương dao động và tốc độ truyền sóng."
+    },
+    "answer": "C",
+    "explanation": "Dựa vào phương dao động của các phần tử môi trường so với phương truyền sóng để phân loại sóng ngang (vuông góc) và sóng dọc (trùng phương)."
+  },
+  {
+    "id": 61,
+    "chapter": "ch2",
+    "lesson": "Bài 11 + 14: Sóng điện từ",
+    "question": "Phát biểu nào sau đây <strong>đúng</strong>?",
+    "options": {
+      "A": "Sóng điện từ không lan truyền được trong nước.",
+      "B": "Sóng điện từ là sóng dọc.",
+      "C": "Sóng điện từ không lan truyền được trong chân không.",
+      "D": "Sóng điện từ mang năng lượng."
+    },
+    "answer": "D",
+    "explanation": "Sóng điện từ là sóng ngang, truyền được trong chân không và các môi trường điện môi, và mang năng lượng."
+  },
+  {
+    "id": 62,
+    "chapter": "ch2",
+    "lesson": "Bài 11 + 14: Sóng điện từ",
+    "question": "Khi nói về sóng điện từ, phát biểu nào sau đây <strong>sai</strong>?",
+    "options": {
+      "A": "Sóng điện từ là sóng ngang.",
+      "B": "Sóng điện từ mang năng lượng.",
+      "C": "Sóng điện từ không truyền được trong chân không.",
+      "D": "Sóng điện từ có thể phản xạ, khúc xạ hoặc giao thoa."
+    },
+    "answer": "C",
+    "explanation": "Sóng điện từ truyền được trong chân không với tốc độ lớn nhất c = 3·10<sup>8</sup> m/s."
+  },
+  {
+    "id": 63,
+    "chapter": "ch2",
+    "lesson": "Bài 11 + 14: Sóng điện từ",
+    "question": "Tác dụng nổi bật của tia hồng ngoại là",
+    "options": {
+      "A": "tất cả các tác dụng trên.",
+      "B": "làm ion hóa không khí.",
+      "C": "làm phát quang một số chất.",
+      "D": "tác dụng nhiệt."
+    },
+    "answer": "D",
+    "explanation": "Tác dụng nổi bật nhất của tia hồng ngoại là tác dụng nhiệt mạnh."
+  },
+  {
+    "id": 64,
+    "chapter": "ch2",
+    "lesson": "Bài 11 + 14: Sóng điện từ",
+    "question": "Đặc điểm chung giữa sóng điện từ và sóng cơ là",
+    "options": {
+      "A": "truyền được trong chân không.",
+      "B": "có tốc độ lan truyền không phụ thuộc vào môi trường truyền sóng.",
+      "C": "quá trình truyền năng lượng.",
+      "D": "đều thuộc sóng dọc."
+    },
+    "answer": "C",
+    "explanation": "Cả sóng cơ và sóng điện từ đều là quá trình truyền năng lượng trong không gian."
+  },
+  {
+    "id": 65,
+    "chapter": "ch2",
+    "lesson": "Bài 11 + 14: Sóng điện từ",
+    "question": "Trong chân không, cho các sóng điện từ: tia X, tia gamma và tia hồng ngoại. Chọn phát biểu <strong>đúng</strong>?",
+    "options": {
+      "A": "Tia hồng ngoại có bước sóng ngắn nhất.",
+      "B": "Các tia đều truyền đi với tốc độ như nhau.",
+      "C": "Tia X có khả năng đâm xuyên yếu nhất.",
+      "D": "Tia gamma có tốc độ lớn nhất."
+    },
+    "answer": "B",
+    "explanation": "Trong chân không, mọi sóng điện từ đều truyền đi với cùng tốc độ ánh sáng c = 3·10<sup>8</sup> m/s."
+  },
+  {
+    "id": 66,
+    "chapter": "ch2",
+    "lesson": "Bài 11 + 14: Sóng điện từ",
+    "question": "Theo thang sóng điện từ của sách giáo khoa Vật lí lớp 11 thuộc bộ Kết nối tri thức, phát biểu nào sau đây là <strong>đúng</strong>?",
+    "options": {
+      "A": "Chiều từ tia gamma đến sóng vô tuyến là chiều tăng của bước sóng.",
+      "B": "Chiều từ tia gamma đến sóng vô tuyến là chiều tăng của tần số.",
+      "C": "Chiều từ sóng vi ba đến sóng ánh sáng đơn sắc tím là chiều giảm của tần số.",
+      "D": "Chiều từ tia tử ngoại đến tia hồng ngoại là chiều tăng của tần số."
+    },
+    "answer": "A",
+    "explanation": "Từ tia gamma → tia X → tia tử ngoại → ánh sáng nhìn thấy → tia hồng ngoại → sóng vô tuyến là chiều tăng dần của bước sóng (giảm dần tần số)."
+  },
+  {
+    "id": 67,
+    "chapter": "ch2",
+    "lesson": "Bài 11 + 14: Sóng điện từ",
+    "question": "Điều nào <strong>sai</strong> khi nói về tia X?",
+    "options": {
+      "A": "Được sử dụng trong giao thông để kiểm tra hành lí.",
+      "B": "Có khả năng ion hóa không khí.",
+      "C": "Được sử dụng trong công nghiệp để tìm khuyết tật trong các vật đúc.",
+      "D": "Có tần số nhỏ hơn tia tử ngoại."
+    },
+    "answer": "D",
+    "explanation": "Tia X có bước sóng ngắn hơn tia tử ngoại nên tần số của tia X lớn hơn tần số của tia tử ngoại."
+  },
+  {
+    "id": 68,
+    "chapter": "ch2",
+    "lesson": "Bài 11 + 14: Sóng điện từ",
+    "question": "Trong công nghiệp cơ khí, để dò tìm vết nứt trên bề mặt kim loại người ta dựa vào tính chất nào sau đây của tia tử ngoại?",
+    "options": {
+      "A": "Tác dụng lên phim ảnh.",
+      "B": "Làm ion hóa không khí.",
+      "C": "Kích thích phát quang nhiều chất.",
+      "D": "Kích thích nhiều phản ứng hóa học."
+    },
+    "answer": "C",
+    "explanation": "Người ta bôi chất phát quang lên bề mặt kim loại rồi chiếu tia tử ngoại; chất phát quang lọt vào vết nứt sẽ phát sáng giúp phát hiện vết nứt."
+  },
+  {
+    "id": 69,
+    "chapter": "ch2",
+    "lesson": "Bài 11 + 14: Sóng điện từ",
+    "question": "Cơ thể con người có thân nhiệt 37°C là một nguồn phát ra",
+    "options": {
+      "A": "tia hồng ngoại.",
+      "B": "tia Rơn-ghen.",
+      "C": "tia gamma.",
+      "D": "tia tử ngoại."
+    },
+    "answer": "A",
+    "explanation": "Mọi vật có nhiệt độ lớn hơn 0 K đều phát ra tia hồng ngoại, trong đó cơ thể người ở 37°C là nguồn phát tia hồng ngoại."
+  },
+  {
+    "id": 70,
+    "chapter": "ch2",
+    "lesson": "Bài 11 + 14: Sóng điện từ",
+    "question": "Tia nào sau đây thường được sử dụng trong các bộ điều khiển từ xa để điều khiển hoạt động của ti-vi, quạt điện, máy điều hòa nhiệt độ?",
+    "options": {
+      "A": "Tia gamma.",
+      "B": "Tia tử ngoại.",
+      "C": "Tia X.",
+      "D": "Tia hồng ngoại."
+    },
+    "answer": "D",
+    "explanation": "Các bộ điều khiển từ xa dân dụng sử dụng tia hồng ngoại vì dễ tạo, an toàn và có thể biến điệu tín hiệu."
+  },
+  {
+    "id": 71,
+    "chapter": "ch2",
+    "lesson": "Bài 11 + 14: Sóng điện từ",
+    "question": "Công dụng nào sau đây <strong>không phải</strong> của tia tử ngoại?",
+    "options": {
+      "A": "Sấy khô sản phẩm nông nghiệp.",
+      "B": "Tìm vết nứt trên bề mặt kim loại.",
+      "C": "Chữa bệnh còi xương.",
+      "D": "Tiệt trùng dụng cụ y tế."
+    },
+    "answer": "A",
+    "explanation": "Sấy khô sản phẩm nông nghiệp là ứng dụng tác dụng nhiệt của tia hồng ngoại, không phải tia tử ngoại."
+  },
+  {
+    "id": 72,
+    "chapter": "ch2",
+    "lesson": "Bài 11 + 14: Sóng điện từ",
+    "question": "Tia hồng ngoại <strong>không</strong> có ứng dụng nào sau đây?",
+    "options": {
+      "A": "Chiếu điện, chụp điện.",
+      "B": "Sấy khô, sưởi ấm.",
+      "C": "Chụp ảnh ban đêm.",
+      "D": "Dùng trong bộ điều khiển từ xa."
+    },
+    "answer": "A",
+    "explanation": "Chiếu điện, chụp điện trong y tế là ứng dụng khả năng đâm xuyên mạnh của tia X, không phải tia hồng ngoại."
+  },
+  {
+    "id": 73,
+    "chapter": "ch2",
+    "lesson": "Bài 11 + 14: Sóng điện từ",
+    "question": "Loại tia được dùng để khử khuẩn, tiệt trùng trong máy sấy bát là",
+    "options": {
+      "A": "tia hồng ngoại.",
+      "B": "tia sáng tím.",
+      "C": "tia tử ngoại.",
+      "D": "tia X."
+    },
+    "answer": "C",
+    "explanation": "Tia tử ngoại (UV) có tác dụng sinh học mạnh, tiêu diệt vi khuẩn nên được dùng để khử khuẩn, tiệt trùng."
+  },
+  {
+    "id": 74,
+    "chapter": "ch2",
+    "lesson": "Bài 11 + 14: Sóng điện từ",
+    "question": "Trong lĩnh vực an ninh, tia X được dùng để kiểm tra hành lý tại sân bay là nhờ tính chất nào sau đây?",
+    "options": {
+      "A": "Có khả năng đâm xuyên và bị hấp thụ khác nhau tùy vật liệu.",
+      "B": "Có khả năng làm phát sáng một số chất đặc biệt.",
+      "C": "Truyền thẳng và không bị hấp thụ bởi các vật liệu.",
+      "D": "Làm ion hóa không khí trong vùng chiếu tia X."
+    },
+    "answer": "A",
+    "explanation": "Tia X đâm xuyên qua hành lý và bị các vật liệu có mật độ khác nhau (kim loại, nhựa, chất hữu cơ) hấp thụ khác nhau, tạo ảnh tương phản trên màn hình."
+  },
+  {
+    "id": 75,
+    "chapter": "ch2",
+    "lesson": "Bài 11 + 14: Sóng điện từ",
+    "question": "Sóng điện từ và sóng âm khi truyền từ không khí vào thủy tinh thì tần số",
+    "options": {
+      "A": "của cả hai sóng đều giảm.",
+      "B": "của sóng điện từ tăng, của sóng âm giảm.",
+      "C": "của cả hai sóng đều không đổi.",
+      "D": "của sóng điện từ giảm, của sóng âm tăng."
+    },
+    "answer": "C",
+    "explanation": "Khi truyền qua mặt phân cách giữa hai môi trường, tần số của cả sóng điện từ và sóng cơ (sóng âm) đều không đổi."
+  },
+  {
+    "id": 76,
+    "chapter": "ch2",
+    "lesson": "Bài 12: Giao thoa sóng",
+    "question": "Hiện tượng giao thoa sóng là",
+    "options": {
+      "A": "giao thoa của hai sóng tại một điểm trong môi trường vật chất đàn hồi.",
+      "B": "sự tổng hợp của hai dao động điều hòa.",
+      "C": "sự tạo thành các vân hình parabol trên mặt nước.",
+      "D": "hai sóng khi gặp nhau tại một điểm có thể tăng cường hoặc triệt tiêu nhau."
+    },
+    "answer": "D",
+    "explanation": "Giao thoa sóng là hiện tượng hai sóng kết hợp gặp nhau tạo ra những điểm tăng cường lẫn nhau (cực đại) và những điểm triệt tiêu nhau (cực tiểu)."
+  },
+  {
+    "id": 77,
+    "chapter": "ch2",
+    "lesson": "Bài 12: Giao thoa sóng",
+    "question": "Trong hiện tượng giao thoa sóng của hai nguồn kết hợp A, B cùng pha, điều kiện để tại điểm M cách các nguồn d<sub>1</sub>, d<sub>2</sub> dao động với biên độ cực đại là",
+    "options": {
+      "A": "d<sub>2</sub> − d<sub>1</sub> = kλ/2.",
+      "B": "d<sub>2</sub> − d<sub>1</sub> = (2k + 1)λ/2.",
+      "C": "d<sub>2</sub> − d<sub>1</sub> = kλ.",
+      "D": "d<sub>2</sub> − d<sub>1</sub> = (2k + 1)λ/4."
+    },
+    "answer": "C",
+    "explanation": "Với hai nguồn kết hợp cùng pha, điểm M là cực đại giao thoa khi hiệu đường đi bằng một số nguyên lần bước sóng: d<sub>2</sub> − d<sub>1</sub> = kλ."
+  },
+  {
+    "id": 78,
+    "chapter": "ch2",
+    "lesson": "Bài 12: Giao thoa sóng",
+    "question": "Trong hiện tượng giao thoa sóng trên mặt nước, khoảng cách giữa hai cực đại liên tiếp nằm trên đường nối tâm hai sóng có độ dài là",
+    "options": {
+      "A": "hai lần bước sóng.",
+      "B": "một bước sóng.",
+      "C": "một nửa bước sóng.",
+      "D": "một phần tư bước sóng."
+    },
+    "answer": "C",
+    "explanation": "Trên đường nối hai nguồn kết hợp, hai cực đại liên tiếp (hoặc hai cực tiểu liên tiếp) cách nhau một nửa bước sóng (λ/2)."
+  },
+  {
+    "id": 79,
+    "chapter": "ch2",
+    "lesson": "Bài 12: Giao thoa sóng",
+    "question": "Trong hiện tượng giao thoa sóng của hai nguồn kết hợp cùng pha, điều kiện để tại điểm M cách các nguồn d<sub>1</sub>, d<sub>2</sub> dao động với biên độ cực tiểu là",
+    "options": {
+      "A": "d<sub>2</sub> − d<sub>1</sub> = kλ/2.",
+      "B": "d<sub>2</sub> − d<sub>1</sub> = (2k + 1)λ/2.",
+      "C": "d<sub>2</sub> − d<sub>1</sub> = kλ.",
+      "D": "d<sub>2</sub> − d<sub>1</sub> = (2k + 1)λ/4."
+    },
+    "answer": "B",
+    "explanation": "Với hai nguồn cùng pha, cực tiểu giao thoa xảy ra khi hiệu đường đi bằng một số lẻ lần nửa bước sóng: d<sub>2</sub> − d<sub>1</sub> = (2k + 1)λ/2."
+  },
+  {
+    "id": 80,
+    "chapter": "ch2",
+    "lesson": "Bài 12: Giao thoa sóng",
+    "question": "Khi xảy ra hiện tượng giao thoa sóng nước với hai nguồn kết hợp cùng pha A, B. Những điểm trên mặt nước nằm trên đường trung trực của AB sẽ",
+    "options": {
+      "A": "dao động với biên độ lớn nhất.",
+      "B": "dao động với biên độ bé nhất.",
+      "C": "đứng yên không dao động.",
+      "D": "dao động với biên độ có giá trị trung bình."
+    },
+    "answer": "A",
+    "explanation": "Mọi điểm trên đường trung trực của AB có d<sub>2</sub> − d<sub>1</sub> = 0 = 0·λ nên đều dao động với biên độ cực đại (lớn nhất)."
+  },
+  {
+    "id": 81,
+    "chapter": "ch2",
+    "lesson": "Bài 12: Giao thoa sóng",
+    "question": "Hiện tượng giao thoa ánh sáng là bằng chứng thực nghiệm chứng tỏ ánh sáng",
+    "options": {
+      "A": "là sóng siêu âm.",
+      "B": "có tính chất sóng.",
+      "C": "là sóng dọc.",
+      "D": "có tính chất hạt."
+    },
+    "answer": "B",
+    "explanation": "Giao thoa là hiện tượng đặc trưng của sóng, do đó giao thoa ánh sáng chứng tỏ ánh sáng có tính chất sóng."
+  },
+  {
+    "id": 82,
+    "chapter": "ch2",
+    "lesson": "Bài 12: Giao thoa sóng",
+    "question": "Trong các thí nghiệm về giao thoa ánh sáng, khoảng vân i được tính bằng công thức nào?",
+    "options": {
+      "A": "i = λ / (aD).",
+      "B": "i = λDa.",
+      "C": "i = λD / a.",
+      "D": "i = λa / D."
+    },
+    "answer": "C",
+    "explanation": "Trong thí nghiệm Y-âng về giao thoa ánh sáng, khoảng vân i = λD / a."
+  },
+  {
+    "id": 83,
+    "chapter": "ch2",
+    "lesson": "Bài 12: Giao thoa sóng",
+    "question": "Trong thí nghiệm giao thoa với ánh sáng của Y-âng, khoảng cách giữa vân sáng và vân tối liên tiếp bằng",
+    "options": {
+      "A": "một khoảng vân.",
+      "B": "một nửa khoảng vân.",
+      "C": "một phần tư khoảng vân.",
+      "D": "hai lần khoảng vân."
+    },
+    "answer": "B",
+    "explanation": "Khoảng cách giữa hai vân sáng liên tiếp là i, vân tối nằm chính giữa hai vân sáng nên khoảng cách giữa vân sáng và vân tối liên tiếp là i/2."
+  },
+  {
+    "id": 84,
+    "chapter": "ch2",
+    "lesson": "Bài 12: Giao thoa sóng",
+    "question": "Hiện tượng giao thoa ánh sáng chỉ quan sát được khi hai nguồn ánh sáng là hai nguồn",
+    "options": {
+      "A": "đơn sắc.",
+      "B": "cùng màu sắc.",
+      "C": "kết hợp.",
+      "D": "cùng cường độ sáng."
+    },
+    "answer": "C",
+    "explanation": "Điều kiện để có giao thoa ổn định là hai nguồn sáng phải là hai nguồn kết hợp."
+  },
+  {
+    "id": 85,
+    "chapter": "ch2",
+    "lesson": "Bài 12: Giao thoa sóng",
+    "question": "Trong thí nghiệm Y-âng về giao thoa ánh sáng (bước sóng λ, khoảng cách hai khe a, khoảng cách hai khe đến màn D), vị trí vân sáng cách vân sáng trung tâm một đoạn",
+    "options": {
+      "A": "x = kλa / D với k ∈ ℤ.",
+      "B": "x = (k + 0,5)λD / a với k ∈ ℤ.",
+      "C": "x = kλD / a với k ∈ ℤ.",
+      "D": "x = (k + 0,5)λa / D với k ∈ ℤ."
+    },
+    "answer": "C",
+    "explanation": "Vị trí vân sáng bậc k trong thí nghiệm Y-âng là x<sub>s</sub> = k·i = kλD / a (với k ∈ ℤ)."
+  },
+  {
+    "id": 86,
+    "chapter": "ch2",
+    "lesson": "Bài 12: Giao thoa sóng",
+    "question": "Trong thí nghiệm Y-âng về giao thoa ánh sáng (bước sóng λ, khoảng cách hai khe a, khoảng cách hai khe đến màn D), vị trí vân tối cách vân sáng trung tâm một đoạn",
+    "options": {
+      "A": "x = kλa / D với k ∈ ℤ.",
+      "B": "x = (k + 0,5)λD / a với k ∈ ℤ.",
+      "C": "x = kλD / a với k ∈ ℤ.",
+      "D": "x = (k + 0,5)λa / D với k ∈ ℤ."
+    },
+    "answer": "B",
+    "explanation": "Vị trí vân tối trong thí nghiệm Y-âng là x<sub>t</sub> = (k + 0,5)·i = (k + 0,5)λD / a (với k ∈ ℤ)."
+  },
+  {
+    "id": 87,
+    "chapter": "ch2",
+    "lesson": "Bài 12: Giao thoa sóng",
+    "question": "Trong các thí nghiệm sau, thí nghiệm nào được sử dụng để đo bước sóng ánh sáng?",
+    "options": {
+      "A": "Thí nghiệm tổng hợp ánh sáng trắng.",
+      "B": "Thí nghiệm về sự tán sắc ánh sáng của Niu-tơn.",
+      "C": "Thí nghiệm với ánh sáng đơn sắc của Niu-tơn.",
+      "D": "Thí nghiệm Y-âng về giao thoa ánh sáng."
+    },
+    "answer": "D",
+    "explanation": "Từ công thức i = λD / a ⇒ λ = i·a / D, thí nghiệm Y-âng về giao thoa ánh sáng cho phép đo chính xác bước sóng ánh sáng đơn sắc."
+  },
+  {
+    "id": 88,
+    "chapter": "ch2",
+    "lesson": "Bài 12: Giao thoa sóng",
+    "question": "Trong thí nghiệm giao thoa ánh sáng, khoảng vân sẽ",
+    "options": {
+      "A": "giảm đi khi tăng khoảng cách từ màn chứa 2 khe và màn quan sát.",
+      "B": "không thay đổi khi thay đổi khoảng cách giữa hai khe và màn quan sát.",
+      "C": "giảm đi khi tăng khoảng cách hai khe.",
+      "D": "tăng lên khi tăng khoảng cách giữa hai khe."
+    },
+    "answer": "C",
+    "explanation": "Vì i = λD / a tỉ lệ nghịch với khoảng cách hai khe a nên khi tăng a thì khoảng vân i giảm đi."
+  },
+  {
+    "id": 89,
+    "chapter": "ch2",
+    "lesson": "Bài 12: Giao thoa sóng",
+    "question": "Hai nguồn kết hợp là hai nguồn có",
+    "options": {
+      "A": "cùng biên độ.",
+      "B": "cùng tần số.",
+      "C": "cùng pha ban đầu.",
+      "D": "cùng tần số và hiệu số pha không đổi theo thời gian."
+    },
+    "answer": "D",
+    "explanation": "Hai nguồn kết hợp là hai nguồn dao động cùng phương, cùng tần số và có hiệu số pha không đổi theo thời gian."
+  },
+  {
+    "id": 90,
+    "chapter": "ch2",
+    "lesson": "Bài 12: Giao thoa sóng",
+    "question": "Phát biểu nào sau đây là <strong>không đúng</strong>?",
+    "options": {
+      "A": "Khi xảy ra hiện tượng giao thoa sóng trên mặt chất lỏng, tồn tại các điểm dao động với biên độ cực đại.",
+      "B": "Khi xảy ra hiện tượng giao thoa sóng trên mặt chất lỏng, tồn tại các điểm không dao động.",
+      "C": "Khi xảy ra hiện tượng giao thoa sóng trên mặt chất lỏng, các điểm không dao động tạo thành các vân cực tiểu.",
+      "D": "Khi xảy ra hiện tượng giao thoa sóng trên mặt chất lỏng, các điểm dao động mạnh tạo thành các đường thẳng cực đại."
+    },
+    "answer": "D",
+    "explanation": "Trong giao thoa sóng mặt nước, quỹ tích các điểm cực đại giao thoa là các đường hypebol (chỉ có vân trung tâm là đường thẳng), không phải tất cả đều là đường thẳng."
+  },
+  {
+    "id": 91,
+    "chapter": "ch1",
+    "lesson": "Bài 1 + 2: Dao động điều hòa",
+    "question": "Chọn phát biểu <strong>sai</strong>.",
+    "options": {
+      "A": "Dao động tuần hoàn là dao động mà trạng thái chuyển động được lặp đi lặp lại như cũ sau những khoảng thời gian bằng nhau.",
+      "B": "Dao động là sự chuyển động có giới hạn trong không gian, lặp đi lặp lại nhiều lần quanh một vị trí cân bằng.",
+      "C": "Pha ban đầu φ là đại lượng xác định vị trí của vật ở thời điểm t = 0.",
+      "D": "Dao động điều hòa được coi như hình chiếu của chuyển động tròn đều xuống một đường thẳng nằm trong mặt phẳng quỹ đạo."
+    },
+    "answer": "C",
+    "explanation": "Pha ban đầu φ xác định trạng thái dao động (gồm cả vị trí và chiều chuyển động) của vật tại thời điểm ban đầu t = 0, không chỉ riêng vị trí."
+  },
+  {
+    "id": 92,
+    "chapter": "ch1",
+    "lesson": "Bài 1 + 2: Dao động điều hòa",
+    "question": "Dao động điều hòa có thể được coi như hình chiếu của một chuyển động tròn đều xuống một",
+    "options": {
+      "A": "đường thẳng bất kì.",
+      "B": "đường thẳng vuông góc với mặt phẳng quỹ đạo.",
+      "C": "đường thẳng xiên góc với mặt phẳng quỹ đạo.",
+      "D": "đường thẳng nằm trong mặt phẳng quỹ đạo."
+    },
+    "answer": "D",
+    "explanation": "Dao động điều hòa là hình chiếu của chuyển động tròn đều lên một đường thẳng nằm trong mặt phẳng quỹ đạo tròn đó."
+  },
+  {
+    "id": 93,
+    "chapter": "ch1",
+    "lesson": "Bài 1 + 2: Dao động điều hòa",
+    "question": "Phát biểu nào sau đây <strong>sai</strong> khi nói về dao động điều hòa?",
+    "options": {
+      "A": "Dao động điều hòa là dao động có tính tuần hoàn.",
+      "B": "Biên độ của dao động là giá trị cực đại của li độ.",
+      "C": "Vận tốc biến thiên cùng tần số với li độ.",
+      "D": "Dao động điều hòa có quỹ đạo là đường hình sin."
+    },
+    "answer": "D",
+    "explanation": "Quỹ đạo của dao động điều hòa là một đoạn thẳng (dài 2A), còn đường hình sin là đồ thị li độ theo thời gian."
+  },
+  {
+    "id": 94,
+    "chapter": "ch1",
+    "lesson": "Bài 1 + 2: Dao động điều hòa",
+    "question": "Độ lệch cực đại so với vị trí cân bằng gọi là",
+    "options": {
+      "A": "Biên độ.",
+      "B": "Tần số.",
+      "C": "Li độ.",
+      "D": "Pha ban đầu."
+    },
+    "answer": "A",
+    "explanation": "Biên độ A là độ lệch cực đại của vật tính từ vị trí cân bằng (A = |x|<sub>max</sub> > 0)."
+  },
+  {
+    "id": 95,
+    "chapter": "ch1",
+    "lesson": "Bài 1 + 2: Dao động điều hòa",
+    "question": "Tần số góc có đơn vị là",
+    "options": {
+      "A": "Hz.",
+      "B": "cm.",
+      "C": "rad.",
+      "D": "rad/s."
+    },
+    "answer": "D",
+    "explanation": "Trong hệ SI, tần số góc ω = 2π/T = 2πf có đơn vị là radian trên giây (rad/s)."
+  },
+  {
+    "id": 96,
+    "chapter": "ch1",
+    "lesson": "Bài 1 + 2: Dao động điều hòa",
+    "question": "Pha ban đầu của vật dao động điều hòa phụ thuộc vào:",
+    "options": {
+      "A": "đặc tính của hệ dao động.",
+      "B": "biên độ của vật dao động.",
+      "C": "gốc thời gian và chiều dương của hệ tọa độ.",
+      "D": "vận tốc ban đầu."
+    },
+    "answer": "C",
+    "explanation": "Pha ban đầu φ phụ thuộc vào cách chọn gốc thời gian (t = 0) và chiều dương của trục tọa độ."
+  },
+  {
+    "id": 97,
+    "chapter": "ch1",
+    "lesson": "Bài 1 + 2: Dao động điều hòa",
+    "question": "Trong thí nghiệm chiếu chùm sáng song song nằm ngang vào một con lắc lò xo dao động điều hòa theo phương thẳng đứng để thu bóng của quả cầu trên màn chắn sáng phía sau. Tập hợp các vị trí bóng của quả cầu trên màn chắn thu được sẽ là",
+    "options": {
+      "A": "li độ dao động của quả cầu.",
+      "B": "biên độ dao động của quả cầu.",
+      "C": "chu kì dao động của quả cầu.",
+      "D": "quỹ đạo dao động của quả cầu."
+    },
+    "answer": "D",
+    "explanation": "Tập hợp tất cả các vị trí bóng quả cầu đi qua trên màn chắn tạo thành một đoạn thẳng biểu diễn quỹ đạo dao động của quả cầu."
+  },
+  {
+    "id": 98,
+    "chapter": "ch1",
+    "lesson": "Bài 1 + 2: Dao động điều hòa",
+    "question": "Phương trình của vật dao động điều hòa có dạng x = Acos(ωt + φ). Chọn phát biểu <strong>sai</strong>:",
+    "options": {
+      "A": "Tần số góc ω tùy thuộc vào đặc điểm của hệ.",
+      "B": "Biên độ A tùy thuộc vào cách kích thích.",
+      "C": "Pha ban đầu φ chỉ tùy thuộc vào gốc thời gian.",
+      "D": "Biên độ A không tùy thuộc vào gốc thời gian."
+    },
+    "answer": "C",
+    "explanation": "Pha ban đầu φ không chỉ phụ thuộc vào gốc thời gian mà còn phụ thuộc vào cách chọn chiều dương trục tọa độ và cách kích thích ban đầu."
+  },
+  {
+    "id": 99,
+    "chapter": "ch1",
+    "lesson": "Bài 1 + 2: Dao động điều hòa",
+    "question": "Dao động được mô tả bằng biểu thức có dạng x = Acos(ωt + φ), trong đó A, ω, φ là hằng số. Dao động này được gọi là",
+    "options": {
+      "A": "Dao động tuần hoàn.",
+      "B": "Dao động điều hòa.",
+      "C": "Dao động tắt dần.",
+      "D": "Dao động cưỡng bức."
+    },
+    "answer": "B",
+    "explanation": "Biểu thức x = Acos(ωt + φ) với A, ω, φ là hằng số là phương trình đặc trưng của dao động điều hòa."
+  },
+  {
+    "id": 100,
+    "chapter": "ch1",
+    "lesson": "Bài 1 + 2: Dao động điều hòa",
+    "question": "Trong phương trình dao động điều hòa x = Acos(ωt + φ), radian (rad) là thứ nguyên của đại lượng:",
+    "options": {
+      "A": "Biên độ A.",
+      "B": "Tần số góc ω.",
+      "C": "Pha dao động (ωt + φ).",
+      "D": "Chu kì dao động T."
+    },
+    "answer": "C",
+    "explanation": "Pha dao động (ωt + φ) và pha ban đầu φ có đơn vị là radian (rad), còn tần số góc ω có đơn vị rad/s."
+  },
+  {
+    "id": 101,
+    "chapter": "ch1",
+    "lesson": "Bài 1 + 2: Dao động điều hòa",
+    "question": "Phát biểu nào sau đây là <strong>sai</strong> khi nói về dao động điều hòa?",
+    "options": {
+      "A": "Biên độ dao động không đổi theo thời gian.",
+      "B": "Biên độ dao động phụ thuộc vào sự kích thích ban đầu.",
+      "C": "Tần số dao động không đổi theo thời gian.",
+      "D": "Biên độ dao động thay đổi theo thời gian."
+    },
+    "answer": "D",
+    "explanation": "Trong dao động điều hòa lí tưởng, biên độ A là hằng số không đổi theo thời gian."
+  },
+  {
+    "id": 102,
+    "chapter": "ch1",
+    "lesson": "Bài 1 + 2: Dao động điều hòa",
+    "question": "Đại lượng nào dưới đây đặc trưng cho độ lệch về thời gian giữa hai dao động điều hòa cùng chu kì?",
+    "options": {
+      "A": "Li độ.",
+      "B": "Pha.",
+      "C": "Pha ban đầu.",
+      "D": "Độ lệch pha."
+    },
+    "answer": "D",
+    "explanation": "Độ lệch pha Δφ = φ<sub>2</sub> − φ<sub>1</sub> = 2π·Δt/T đặc trưng cho độ lệch về thời gian giữa hai dao động điều hòa cùng chu kì."
+  },
+  {
+    "id": 103,
+    "chapter": "ch1",
+    "lesson": "Bài 1 + 2: Dao động điều hòa",
+    "question": "Công thức nào sau đây biểu diễn sự liên hệ giữa tần số góc ω, tần số f và chu kì T của một dao động điều hòa?",
+    "options": {
+      "A": "ω = 2πf = 1/T.",
+      "B": "ω/2 = πf = π/T.",
+      "C": "T = 1/f = ω/(2π).",
+      "D": "ω = 2πT = 2π/f."
+    },
+    "answer": "B",
+    "explanation": "Ta có ω = 2πf = 2π/T. Chia cả ba vế cho 2 thu được ω/2 = πf = π/T."
+  },
+  {
+    "id": 104,
+    "chapter": "ch1",
+    "lesson": "Bài 1 + 2: Dao động điều hòa",
+    "question": "Nếu bỏ qua lực cản, chuyển động nào sau đây là dao động tự do?",
+    "options": {
+      "A": "Một con muỗi đang đập cánh.",
+      "B": "Tòa nhà rung chuyển trong trận động đất.",
+      "C": "Mặt trống rung động sau khi gõ.",
+      "D": "Bông hoa rung rinh trong gió nhẹ."
+    },
+    "answer": "C",
+    "explanation": "Sau khi gõ xong, mặt trống tự rung động mà không còn chịu ngoại lực cưỡng bức liên tục nên là dao động tự do."
+  },
+  {
+    "id": 105,
+    "chapter": "ch1",
+    "lesson": "Bài 3 + 4: Vận tốc, gia tốc trong DĐĐH",
+    "question": "Trong dao động điều hòa x = Acos(ωt + φ<sub>0</sub>), vận tốc biến đổi điều hòa theo phương trình:",
+    "options": {
+      "A": "v = Acos(ωt + φ<sub>0</sub>).",
+      "B": "v = Aωcos(ωt + φ<sub>0</sub>).",
+      "C": "v = −Asin(ωt + φ<sub>0</sub>).",
+      "D": "v = −Aωsin(ωt + φ<sub>0</sub>)."
+    },
+    "answer": "D",
+    "explanation": "Vận tốc là đạo hàm bậc nhất của li độ theo thời gian: v = x' = −Aωsin(ωt + φ<sub>0</sub>)."
+  },
+  {
+    "id": 106,
+    "chapter": "ch1",
+    "lesson": "Bài 3 + 4: Vận tốc, gia tốc trong DĐĐH",
+    "question": "Trong dao động điều hòa x = Acos(ωt + φ<sub>0</sub>), gia tốc biến đổi điều hòa theo phương trình:",
+    "options": {
+      "A": "a = Acos(ωt + φ<sub>0</sub>).",
+      "B": "a = ω<sup>2</sup>sin(ωt + φ<sub>0</sub>).",
+      "C": "a = −ω<sup>2</sup>Acos(ωt + φ<sub>0</sub>).",
+      "D": "a = −Aωsin(ωt + φ<sub>0</sub>)."
+    },
+    "answer": "C",
+    "explanation": "Gia tốc là đạo hàm của vận tốc theo thời gian: a = v' = −ω<sup>2</sup>Acos(ωt + φ<sub>0</sub>) = −ω<sup>2</sup>x."
+  },
+  {
+    "id": 107,
+    "chapter": "ch1",
+    "lesson": "Bài 3 + 4: Vận tốc, gia tốc trong DĐĐH",
+    "question": "Trong dao động điều hòa:",
+    "options": {
+      "A": "Vận tốc biến thiên điều hòa cùng pha với li độ.",
+      "B": "Vận tốc biến thiên điều hòa cùng pha với gia tốc.",
+      "C": "Vận tốc biến thiên điều hòa vuông pha so với li độ.",
+      "D": "Vận tốc biến thiên điều hòa ngược pha với li độ."
+    },
+    "answer": "C",
+    "explanation": "Vận tốc sớm pha π/2 (vuông pha) so với li độ."
+  },
+  {
+    "id": 108,
+    "chapter": "ch1",
+    "lesson": "Bài 3 + 4: Vận tốc, gia tốc trong DĐĐH",
+    "question": "Nếu chọn gốc tọa độ trùng với vị trí cân bằng thì ở thời điểm t, biểu thức quan hệ giữa biên độ A, li độ x, vận tốc v và tần số góc ω của chất điểm dao động điều hòa là",
+    "options": {
+      "A": "x<sup>2</sup> = A<sup>2</sup> − v<sup>2</sup>/ω<sup>2</sup>.",
+      "B": "A<sup>2</sup> = x<sup>2</sup> + ω<sup>2</sup>v<sup>2</sup>.",
+      "C": "A<sup>2</sup> = v<sup>2</sup> − x<sup>2</sup>/ω<sup>2</sup>.",
+      "D": "A<sup>2</sup> = v<sup>2</sup> + ω<sup>2</sup>x<sup>2</sup>."
+    },
+    "answer": "A",
+    "explanation": "Từ công thức độc lập thời gian A<sup>2</sup> = x<sup>2</sup> + v<sup>2</sup>/ω<sup>2</sup> suy ra x<sup>2</sup> = A<sup>2</sup> − v<sup>2</sup>/ω<sup>2</sup>."
+  },
+  {
+    "id": 109,
+    "chapter": "ch1",
+    "lesson": "Bài 3 + 4: Vận tốc, gia tốc trong DĐĐH",
+    "question": "Một vật dao động điều hòa có x = Acos(ωt + φ). Gọi v và a lần lượt là vận tốc và gia tốc của vật. Hệ thức đúng là:",
+    "options": {
+      "A": "v<sup>2</sup>/ω<sup>4</sup> + a<sup>2</sup>/ω<sup>2</sup> = A<sup>2</sup>.",
+      "B": "v<sup>2</sup>/ω<sup>2</sup> + a<sup>2</sup>/ω<sup>2</sup> = A<sup>2</sup>.",
+      "C": "v<sup>2</sup>/ω<sup>2</sup> + a<sup>2</sup>/ω<sup>4</sup> = A<sup>2</sup>.",
+      "D": "ω<sup>2</sup>/v<sup>2</sup> + a<sup>2</sup>/ω<sup>4</sup> = A<sup>2</sup>."
+    },
+    "answer": "C",
+    "explanation": "Vì v và a vuông pha nhau nên v<sup>2</sup>/(ω<sup>2</sup>A<sup>2</sup>) + a<sup>2</sup>/(ω<sup>4</sup>A<sup>2</sup>) = 1 ⇒ v<sup>2</sup>/ω<sup>2</sup> + a<sup>2</sup>/ω<sup>4</sup> = A<sup>2</sup>."
+  },
+  {
+    "id": 110,
+    "chapter": "ch1",
+    "lesson": "Bài 3 + 4: Vận tốc, gia tốc trong DĐĐH",
+    "question": "Chọn câu <strong>đúng</strong>. Một vật dao động điều hòa đang chuyển động từ vị trí cân bằng đến vị trí biên âm thì",
+    "options": {
+      "A": "vận tốc và gia tốc cùng có giá trị âm.",
+      "B": "độ lớn vận tốc và gia tốc cùng tăng.",
+      "C": "độ lớn vận tốc và gia tốc cùng giảm.",
+      "D": "vectơ vận tốc ngược chiều với vectơ gia tốc."
+    },
+    "answer": "D",
+    "explanation": "Khi đi từ vị trí cân bằng ra biên âm, vật chuyển động chậm dần nên vectơ vận tốc ngược chiều với vectơ gia tốc."
+  },
+  {
+    "id": 111,
+    "chapter": "ch1",
+    "lesson": "Bài 3 + 4: Vận tốc, gia tốc trong DĐĐH",
+    "question": "Trong dao động điều hòa, khi gia tốc của vật đang có giá trị âm và độ lớn đang tăng thì",
+    "options": {
+      "A": "vận tốc và gia tốc cùng chiều.",
+      "B": "vận tốc có giá trị dương.",
+      "C": "li độ của vật âm.",
+      "D": "lực kéo về sinh công dương."
+    },
+    "answer": "B",
+    "explanation": "Vì a = −ω<sup>2</sup>x < 0 nên x > 0. Độ lớn |a| tăng nghĩa là |x| tăng, tức vật đang đi ra biên dương theo chiều dương nên vận tốc v > 0."
+  },
+  {
+    "id": 112,
+    "chapter": "ch1",
+    "lesson": "Bài 3 + 4: Vận tốc, gia tốc trong DĐĐH",
+    "question": "Phát biểu nào sau đây về gia tốc trong dao động điều hòa là <strong>sai</strong>?",
+    "options": {
+      "A": "Ở biên âm hoặc biên dương gia tốc của vật có giá trị cực đại.",
+      "B": "Độ lớn của gia tốc tỉ lệ với độ lớn của li độ.",
+      "C": "Vectơ gia tốc luôn hướng về vị trí cân bằng.",
+      "D": "Vectơ gia tốc luôn cùng hướng với lực tác dụng lên vật."
+    },
+    "answer": "A",
+    "explanation": "Ở biên âm (x = −A) gia tốc đạt giá trị cực đại a = +ω<sup>2</sup>A, còn ở biên dương (x = +A) gia tốc đạt giá trị cực tiểu a = −ω<sup>2</sup>A (chỉ có độ lớn là cực đại ở cả hai biên)."
+  },
+  {
+    "id": 113,
+    "chapter": "ch1",
+    "lesson": "Bài 3 + 4: Vận tốc, gia tốc trong DĐĐH",
+    "question": "Trong dao động điều hòa, phát biểu nào sau đây là <strong>sai</strong>?",
+    "options": {
+      "A": "Tốc độ của vật đạt giá trị cực đại khi vật qua vị trí cân bằng.",
+      "B": "Gia tốc của vật đạt giá trị cực đại khi vật ở biên.",
+      "C": "Vận tốc của vật có độ lớn cực tiểu khi vật ở một trong hai vị trí biên.",
+      "D": "Gia tốc của vật có độ lớn cực tiểu khi vật qua vị trí cân bằng."
+    },
+    "answer": "B",
+    "explanation": "Ở biên dương gia tốc có giá trị cực tiểu (−ω<sup>2</sup>A), chỉ ở biên âm gia tốc mới có giá trị cực đại (+ω<sup>2</sup>A)."
+  },
+  {
+    "id": 114,
+    "chapter": "ch1",
+    "lesson": "Bài 3 + 4: Vận tốc, gia tốc trong DĐĐH",
+    "question": "Li độ của một vật phụ thuộc vào thời gian theo phương trình x = Acosωt (x đo bằng cm, t đo bằng s). Khi giá trị gia tốc của vật cực tiểu thì vật",
+    "options": {
+      "A": "ở vị trí cân bằng.",
+      "B": "ở biên âm.",
+      "C": "ở biên dương.",
+      "D": "có vận tốc cực đại."
+    },
+    "answer": "C",
+    "explanation": "Gia tốc a = −ω<sup>2</sup>x đạt giá trị cực tiểu (a<sub>min</sub> = −ω<sup>2</sup>A) khi x = +A (vật ở biên dương)."
+  },
+  {
+    "id": 115,
+    "chapter": "ch1",
+    "lesson": "Bài 5 + 7: Năng lượng trong DĐĐH",
+    "question": "Công thức tính tần số góc của con lắc lò xo là",
+    "options": {
+      "A": "ω = √(m / k).",
+      "B": "ω = √(k / m).",
+      "C": "ω = (1 / 2π)·√(k / m).",
+      "D": "ω = (1 / 2π)·√(m / k)."
+    },
+    "answer": "B",
+    "explanation": "Tần số góc riêng của con lắc lò xo là ω = √(k / m)."
+  },
+  {
+    "id": 116,
+    "chapter": "ch1",
+    "lesson": "Bài 5 + 7: Năng lượng trong DĐĐH",
+    "question": "Công thức tính tần số dao động của con lắc lò xo là",
+    "options": {
+      "A": "f = 2π·√(m / k).",
+      "B": "f = 2π·√(k / m).",
+      "C": "f = (1 / 2π)·√(k / m).",
+      "D": "f = (1 / 2π)·√(m / k)."
+    },
+    "answer": "C",
+    "explanation": "Tần số dao động riêng của con lắc lò xo: f = ω / (2π) = (1 / 2π)·√(k / m)."
+  },
+  {
+    "id": 117,
+    "chapter": "ch1",
+    "lesson": "Bài 5 + 7: Năng lượng trong DĐĐH",
+    "question": "Công thức tính chu kỳ dao động của con lắc lò xo là",
+    "options": {
+      "A": "T = 2π·√(m / k).",
+      "B": "T = 2π·√(k / m).",
+      "C": "T = (1 / 2π)·√(k / m).",
+      "D": "T = (1 / 2π)·√(m / k)."
+    },
+    "answer": "A",
+    "explanation": "Chu kì dao động riêng của con lắc lò xo: T = 2π / ω = 2π·√(m / k)."
+  },
+  {
+    "id": 118,
+    "chapter": "ch1",
+    "lesson": "Bài 5 + 7: Năng lượng trong DĐĐH",
+    "question": "Một con lắc đơn chiều dài ℓ dao động điều hòa tại nơi có gia tốc trọng trường g với biên độ góc nhỏ. Chu kỳ dao động của nó là",
+    "options": {
+      "A": "T = 2π·√(g / ℓ).",
+      "B": "T = √(g / ℓ).",
+      "C": "T = (1 / 2π)·√(ℓ / g).",
+      "D": "T = 2π·√(ℓ / g)."
+    },
+    "answer": "D",
+    "explanation": "Chu kì dao động điều hòa của con lắc đơn: T = 2π·√(ℓ / g)."
+  },
+  {
+    "id": 119,
+    "chapter": "ch1",
+    "lesson": "Bài 5 + 7: Năng lượng trong DĐĐH",
+    "question": "Một con lắc đơn chiều dài ℓ dao động điều hòa tại nơi có gia tốc trọng trường g với biên độ góc nhỏ. Tần số của dao động là",
+    "options": {
+      "A": "f = (1 / 2π)·√(ℓ / g).",
+      "B": "f = 2π·√(g / ℓ).",
+      "C": "f = (1 / 2π)·√(g / ℓ).",
+      "D": "f = 2π·√(ℓ / g)."
+    },
+    "answer": "C",
+    "explanation": "Tần số dao động điều hòa của con lắc đơn: f = 1/T = (1 / 2π)·√(g / ℓ)."
+  },
+  {
+    "id": 120,
+    "chapter": "ch1",
+    "lesson": "Bài 5 + 7: Năng lượng trong DĐĐH",
+    "question": "Một con lắc đơn chiều dài ℓ dao động điều hòa tại nơi có gia tốc trọng trường g với biên độ góc nhỏ. Tần số góc của dao động là",
+    "options": {
+      "A": "ω = (1 / 2π)·√(ℓ / g).",
+      "B": "ω = 2π·√(g / ℓ).",
+      "C": "ω = √(g / ℓ).",
+      "D": "ω = √(ℓ / g)."
+    },
+    "answer": "C",
+    "explanation": "Tần số góc dao động điều hòa của con lắc đơn: ω = √(g / ℓ)."
+  },
+  {
+    "id": 121,
+    "chapter": "ch1",
+    "lesson": "Bài 5 + 7: Năng lượng trong DĐĐH",
+    "question": "Một chất điểm có khối lượng m đang dao động điều hòa. Khi chất điểm có vận tốc v thì động năng của nó là:",
+    "options": {
+      "A": "mv<sup>2</sup>.",
+      "B": "mv<sup>2</sup> / 2.",
+      "C": "vm<sup>2</sup>.",
+      "D": "vm<sup>2</sup> / 2."
+    },
+    "answer": "B",
+    "explanation": "Động năng của vật khối lượng m chuyển động với vận tốc v được tính theo công thức W<sub>đ</sub> = ½mv<sup>2</sup> = mv<sup>2</sup> / 2."
+  },
+  {
+    "id": 122,
+    "chapter": "ch1",
+    "lesson": "Bài 5 + 7: Năng lượng trong DĐĐH",
+    "question": "Xét một vật dao động điều hòa theo phương nằm ngang (bỏ qua ma sát). Đại lượng nào sau đây <strong>không</strong> đổi?",
+    "options": {
+      "A": "Động năng.",
+      "B": "Cơ năng.",
+      "C": "Thế năng.",
+      "D": "Vận tốc."
+    },
+    "answer": "B",
+    "explanation": "Khi bỏ qua lực cản và ma sát, cơ năng của vật dao động điều hòa luôn được bảo toàn (không đổi theo thời gian)."
+  },
+  {
+    "id": 123,
+    "chapter": "ch1",
+    "lesson": "Bài 5 + 7: Năng lượng trong DĐĐH",
+    "question": "Khi nói về năng lượng của một vật dao động điều hòa, phát biểu nào sau đây là <strong>đúng</strong>?",
+    "options": {
+      "A": "Thế năng của vật đạt giá trị cực đại khi vật đi qua vị trí cân bằng.",
+      "B": "Cơ năng của vật biến thiên tuần hoàn theo thời gian.",
+      "C": "Thế năng và động năng của vật biến thiên tuần hoàn với cùng tần số.",
+      "D": "Trong mỗi chu kì dao động của vật có hai thời điểm thế năng bằng động năng."
+    },
+    "answer": "C",
+    "explanation": "Động năng và thế năng đều biến thiên tuần hoàn với cùng tần số f' = 2f (trong mỗi chu kì có 4 thời điểm động năng bằng thế năng)."
+  },
+  {
+    "id": 124,
+    "chapter": "ch1",
+    "lesson": "Bài 5 + 7: Năng lượng trong DĐĐH",
+    "question": "Một con lắc lò xo có khối lượng vật nhỏ là m dao động điều hòa theo phương ngang với phương trình x = Acos(ωt). Mốc tính thế năng ở vị trí cân bằng. Cơ năng của con lắc là",
+    "options": {
+      "A": "W = mωA<sup>2</sup>.",
+      "B": "W = ½mωA<sup>2</sup>.",
+      "C": "W = mω<sup>2</sup>A<sup>2</sup>.",
+      "D": "W = ½mω<sup>2</sup>A<sup>2</sup>."
+    },
+    "answer": "D",
+    "explanation": "Cơ năng của con lắc lò xo dao động điều hòa: W = ½kA<sup>2</sup> = ½mω<sup>2</sup>A<sup>2</sup>."
+  },
+  {
+    "id": 125,
+    "chapter": "ch1",
+    "lesson": "Bài 5 + 7: Năng lượng trong DĐĐH",
+    "question": "Một vật dao động điều hòa theo thời gian có phương trình x = Acos(ωt + φ) thì động năng và thế năng cũng biến thiên tuần hoàn với tần số góc:",
+    "options": {
+      "A": "ω' = ω.",
+      "B": "ω' = 2ω.",
+      "C": "ω' = ω/2.",
+      "D": "ω' = 4ω."
+    },
+    "answer": "B",
+    "explanation": "Động năng và thế năng tỉ lệ với sin<sup>2</sup>(ωt + φ) và cos<sup>2</sup>(ωt + φ), hạ bậc xuất hiện cos(2ωt + 2φ) nên có tần số góc ω' = 2ω."
+  },
+  {
+    "id": 126,
+    "chapter": "ch1",
+    "lesson": "Bài 6: Dao động tắt dần – Cưỡng bức – Cộng hưởng",
+    "question": "Dao động duy trì là dao động tắt dần mà người ta đã",
+    "options": {
+      "A": "làm mất lực cản của môi trường đối với vật chuyển động.",
+      "B": "tác dụng ngoại lực biến đổi điều hòa theo thời gian vào vật dao động.",
+      "C": "tác dụng ngoại lực vào vật dao động cùng chiều với chuyển động trong một phần của từng chu kì.",
+      "D": "kích thích lại dao động sau khi dao động bị tắt hẳn."
+    },
+    "answer": "C",
+    "explanation": "Để duy trì dao động mà không đổi chu kì riêng, ta cung cấp năng lượng bằng cách tác dụng lực cùng chiều chuyển động trong một phần của mỗi chu kì."
+  },
+  {
+    "id": 127,
+    "chapter": "ch1",
+    "lesson": "Bài 6: Dao động tắt dần – Cưỡng bức – Cộng hưởng",
+    "question": "Để duy trì dao động cho một cơ hệ ta phải",
+    "options": {
+      "A": "tác dụng vào nó một lực không đổi theo thời gian.",
+      "B": "làm nhẵn, bôi trơn để giảm ma sát.",
+      "C": "tác dụng lên hệ một ngoại lực tuần hoàn.",
+      "D": "cho hệ dao động với biên độ nhỏ để giảm ma sát."
+    },
+    "answer": "C",
+    "explanation": "Để dao động không bị tắt dần do ma sát, cần tác dụng lên hệ một ngoại lực tuần hoàn để bù lại năng lượng đã mất."
+  },
+  {
+    "id": 128,
+    "chapter": "ch1",
+    "lesson": "Bài 6: Dao động tắt dần – Cưỡng bức – Cộng hưởng",
+    "question": "Phát biểu nào sau đây <strong>không đúng</strong>? Đối với dao động cơ tắt dần thì",
+    "options": {
+      "A": "cơ năng giảm dần theo thời gian.",
+      "B": "biên độ dao động giảm dần theo thời gian.",
+      "C": "tần số giảm dần theo thời gian.",
+      "D": "ma sát và lực cản càng lớn thì dao động tắt dần càng nhanh."
+    },
+    "answer": "C",
+    "explanation": "Trong dao động tắt dần, biên độ và cơ năng giảm dần theo thời gian, không phải tần số giảm dần theo thời gian."
+  },
+  {
+    "id": 129,
+    "chapter": "ch1",
+    "lesson": "Bài 6: Dao động tắt dần – Cưỡng bức – Cộng hưởng",
+    "question": "Dao động cưỡng bức <strong>không</strong> có đặc điểm nào sau đây?",
+    "options": {
+      "A": "Tồn tại hai tần số trong một dao động.",
+      "B": "Có biên độ không đổi.",
+      "C": "Chịu tác dụng của ngoại lực tuần hoàn.",
+      "D": "Có thể điều chỉnh để xảy ra cộng hưởng."
+    },
+    "answer": "A",
+    "explanation": "Ở trạng thái ổn định, dao động cưỡng bức chỉ dao động điều hòa với một tần số duy nhất là tần số của ngoại lực cưỡng bức."
+  },
+  {
+    "id": 130,
+    "chapter": "ch1",
+    "lesson": "Bài 6: Dao động tắt dần – Cưỡng bức – Cộng hưởng",
+    "question": "Chọn câu trả lời <strong>sai</strong> khi nói về dao động tắt dần:",
+    "options": {
+      "A": "Dao động tắt dần của con lắc lò xo trong dầu nhớt có tần số bằng tần số riêng của hệ dao động.",
+      "B": "Dao động tắt dần là dao động có biên độ giảm dần theo thời gian.",
+      "C": "Nguyên nhân tắt dần là do ma sát.",
+      "D": "Năng lượng của dao động tắt dần không được bảo toàn."
+    },
+    "answer": "A",
+    "explanation": "Khi lực cản lớn (như trong dầu nhớt), dao động tắt dần không còn tuần hoàn với đúng tần số riêng của hệ."
+  },
+  {
+    "id": 131,
+    "chapter": "ch1",
+    "lesson": "Bài 6: Dao động tắt dần – Cưỡng bức – Cộng hưởng",
+    "question": "Đối với một vật dao động cưỡng bức:",
+    "options": {
+      "A": "Chu kì dao động cưỡng bức chỉ phụ thuộc vào ngoại lực.",
+      "B": "Biên độ dao động chỉ phụ thuộc vào ngoại lực.",
+      "C": "Chu kì dao động cưỡng bức phụ thuộc vào vật và ngoại lực.",
+      "D": "Biên độ dao động không phụ thuộc vào ngoại lực."
+    },
+    "answer": "A",
+    "explanation": "Chu kì (và tần số) của dao động cưỡng bức bằng đúng chu kì (tần số) của ngoại lực cưỡng bức."
+  },
+  {
+    "id": 132,
+    "chapter": "ch1",
+    "lesson": "Bài 6: Dao động tắt dần – Cưỡng bức – Cộng hưởng",
+    "question": "Dao động tắt dần là một dao động có:",
+    "options": {
+      "A": "biên độ thay đổi liên tục.",
+      "B": "chu kì tăng tỉ lệ với thời gian.",
+      "C": "ma sát cực đại.",
+      "D": "biên độ giảm dần do ma sát."
+    },
+    "answer": "D",
+    "explanation": "Dao động tắt dần là dao động có biên độ (và cơ năng) giảm dần theo thời gian do tác dụng của lực ma sát, lực cản."
+  },
+  {
+    "id": 133,
+    "chapter": "ch1",
+    "lesson": "Bài 6: Dao động tắt dần – Cưỡng bức – Cộng hưởng",
+    "question": "Trong dao động tắt dần, những đại lượng nào giảm như nhau theo thời gian?",
+    "options": {
+      "A": "Li độ và vận tốc cực đại.",
+      "B": "Biên độ và tốc độ cực đại.",
+      "C": "Vận tốc và gia tốc.",
+      "D": "Động năng và thế năng."
+    },
+    "answer": "B",
+    "explanation": "Vì tốc độ cực đại v<sub>max</sub> = ωA tỉ lệ thuận với biên độ A nên biên độ và tốc độ cực đại giảm dần như nhau theo thời gian."
+  },
+  {
+    "id": 134,
+    "chapter": "ch1",
+    "lesson": "Bài 6: Dao động tắt dần – Cưỡng bức – Cộng hưởng",
+    "question": "Chọn câu <strong>sai</strong>:",
+    "options": {
+      "A": "Dao động tắt dần có biên độ giảm dần theo thời gian.",
+      "B": "Dao động của con lắc trong dầu tắt dần nhanh hơn trong nước.",
+      "C": "Dao động tắt dần càng nhanh, nếu môi trường càng nhớt.",
+      "D": "Cơ năng của vật trong dao động tắt dần không thay đổi."
+    },
+    "answer": "D",
+    "explanation": "Trong dao động tắt dần, lực cản sinh công âm làm cơ năng chuyển hóa dần thành nhiệt năng nên cơ năng giảm dần theo thời gian."
+  },
+  {
+    "id": 135,
+    "chapter": "ch2",
+    "lesson": "Bài 8 + 9: Mô tả sóng – Sóng dọc, sóng ngang",
+    "question": "Một sóng cơ có tần số f, truyền trên dây đàn hồi với tốc độ truyền sóng v và bước sóng λ. Hệ thức đúng là",
+    "options": {
+      "A": "v = λf.",
+      "B": "v = f / λ.",
+      "C": "v = λ / f.",
+      "D": "v = 2πfλ."
+    },
+    "answer": "A",
+    "explanation": "Công thức liên hệ giữa tốc độ truyền sóng, bước sóng và tần số: λ = v/f ⇒ v = λf."
+  },
+  {
+    "id": 136,
+    "chapter": "ch2",
+    "lesson": "Bài 8 + 9: Mô tả sóng – Sóng dọc, sóng ngang",
+    "question": "Vận tốc truyền sóng là",
+    "options": {
+      "A": "vận tốc truyền pha dao động và vận tốc dao động của các phần tử vật chất có sóng truyền qua.",
+      "B": "vận tốc dao động của các phần tử vật chất.",
+      "C": "vận tốc truyền pha dao động.",
+      "D": "vận tốc dao động của nguồn sóng."
+    },
+    "answer": "C",
+    "explanation": "Vận tốc truyền sóng chính là vận tốc lan truyền trạng thái (pha) dao động trong môi trường."
+  },
+  {
+    "id": 137,
+    "chapter": "ch2",
+    "lesson": "Bài 8 + 9: Mô tả sóng – Sóng dọc, sóng ngang",
+    "question": "Tìm phát biểu <strong>sai</strong>:",
+    "options": {
+      "A": "Bước sóng là khoảng cách giữa 2 điểm trên cùng phương truyền gần nhau nhất và dao động cùng pha.",
+      "B": "Những điểm cách nhau một số lẻ lần nửa bước sóng trên cùng phương truyền sóng thì dao động ngược pha.",
+      "C": "Bước sóng là khoảng truyền của sóng trong thời gian 1 chu kì T.",
+      "D": "Những điểm cách nhau một số nguyên lần nửa bước sóng trên cùng phương truyền thì dao động cùng pha."
+    },
+    "answer": "D",
+    "explanation": "Hai điểm cách nhau k·(λ/2) với k lẻ sẽ dao động ngược pha, chỉ khi k chẵn (tức số nguyên lần bước sóng) mới dao động cùng pha."
+  },
+  {
+    "id": 138,
+    "chapter": "ch2",
+    "lesson": "Bài 8 + 9: Mô tả sóng – Sóng dọc, sóng ngang",
+    "question": "Khi nói về sóng âm, phát biểu nào sau đây <strong>sai</strong>?",
+    "options": {
+      "A": "Siêu âm có tần số lớn hơn 20 000 Hz.",
+      "B": "Hạ âm có tần số nhỏ hơn 16 Hz.",
+      "C": "Đơn vị của cường độ âm là W/m<sup>3</sup>.",
+      "D": "Sóng âm không truyền được trong chân không."
+    },
+    "answer": "C",
+    "explanation": "Cường độ âm I = P / S có đơn vị là W/m<sup>2</sup>, không phải W/m<sup>3</sup>."
+  },
+  {
+    "id": 139,
+    "chapter": "ch2",
+    "lesson": "Bài 8 + 9: Mô tả sóng – Sóng dọc, sóng ngang",
+    "question": "Một sóng cơ lan truyền trong một môi trường. Hai điểm trên cùng một phương truyền sóng, cách nhau một khoảng bằng bước sóng có dao động:",
+    "options": {
+      "A": "ngược pha.",
+      "B": "cùng pha.",
+      "C": "lệch pha π/2.",
+      "D": "lệch pha π/4."
+    },
+    "answer": "B",
+    "explanation": "Khi d = λ thì độ lệch pha Δφ = 2πd/λ = 2π nên hai điểm dao động cùng pha."
+  },
+  {
+    "id": 140,
+    "chapter": "ch2",
+    "lesson": "Bài 8 + 9: Mô tả sóng – Sóng dọc, sóng ngang",
+    "question": "Chọn câu <strong>sai</strong> trong các câu sau?",
+    "options": {
+      "A": "Môi trường truyền âm có thể là rắn, lỏng hoặc khí.",
+      "B": "Những vật liệu như bông, xốp, nhung truyền âm tốt hơn kim loại.",
+      "C": "Tốc độ truyền âm thay đổi theo nhiệt độ.",
+      "D": "Tốc độ truyền âm trong một môi trường phụ thuộc vào bản chất môi trường."
+    },
+    "answer": "B",
+    "explanation": "Các vật liệu xốp như bông, nhung, xốp hấp thụ âm mạnh nên truyền âm rất kém (dùng để cách âm), kém xa kim loại."
+  },
+  {
+    "id": 141,
+    "chapter": "ch2",
+    "lesson": "Bài 8 + 9: Mô tả sóng – Sóng dọc, sóng ngang",
+    "question": "Phát biểu nào sau đây là <strong>sai</strong>?",
+    "options": {
+      "A": "Sóng cơ học là sự lan truyền của trạng thái dao động trong môi trường vật chất.",
+      "B": "Sóng ngang có phương dao động vuông góc với phương truyền sóng.",
+      "C": "Quá trình truyền sóng là quá trình truyền năng lượng.",
+      "D": "Sóng cơ học truyền được trong tất cả các môi trường rắn, lỏng, khí và chân không."
+    },
+    "answer": "D",
+    "explanation": "Sóng cơ học chỉ truyền được trong môi trường vật chất đàn hồi (rắn, lỏng, khí), không truyền được trong chân không."
+  },
+  {
+    "id": 142,
+    "chapter": "ch2",
+    "lesson": "Bài 8 + 9: Mô tả sóng – Sóng dọc, sóng ngang",
+    "question": "Phát biểu nào sau đây về sóng <strong>không đúng</strong>?",
+    "options": {
+      "A": "Sóng là quá trình lan truyền dao động trong một môi trường liên tục.",
+      "B": "Sóng ngang là sóng có các phần tử dao động theo phương ngang.",
+      "C": "Sóng dọc là sóng có các phần tử dao động theo phương trùng với phương truyền sóng.",
+      "D": "Bước sóng là quãng đường sóng truyền đi được trong một chu kì."
+    },
+    "answer": "B",
+    "explanation": "Sóng ngang được định nghĩa là sóng có phương dao động vuông góc với phương truyền sóng (không nhất thiết là phương nằm ngang)."
+  },
+  {
+    "id": 143,
+    "chapter": "ch2",
+    "lesson": "Bài 8 + 9: Mô tả sóng – Sóng dọc, sóng ngang",
+    "question": "Khi nói về sóng, phát biểu nào dưới đây là <strong>sai</strong>?",
+    "options": {
+      "A": "Sóng ngang là sóng mà phương dao động của các phần tử vật chất nơi sóng truyền qua vuông góc với phương truyền sóng.",
+      "B": "Khi sóng truyền đi, các phần tử vật chất nơi sóng truyền qua cùng truyền đi theo sóng.",
+      "C": "Sóng cơ không truyền được trong chân không.",
+      "D": "Sóng dọc là sóng mà phương dao động của các phần tử vật chất nơi sóng truyền qua trùng với phương truyền sóng."
+    },
+    "answer": "B",
+    "explanation": "Khi sóng truyền đi, các phần tử vật chất chỉ dao động tại chỗ quanh vị trí cân bằng, không truyền đi theo sóng."
+  },
+  {
+    "id": 144,
+    "chapter": "ch2",
+    "lesson": "Bài 8 + 9: Mô tả sóng – Sóng dọc, sóng ngang",
+    "question": "Cho mũi nhọn P chạm nước và dao động theo phương thẳng đứng để tạo sóng ngang trên mặt nước. Kết luận <strong>đúng</strong>:",
+    "options": {
+      "A": "Khi có sóng truyền tới, các phần tử nước dao động theo phương vuông góc với phương truyền sóng.",
+      "B": "Khi có sóng truyền tới miếng xốp trên mặt nước, miếng xốp bị đẩy đi xa theo chiều truyền.",
+      "C": "Khi có sóng truyền tới miếng xốp trên mặt nước, miếng xốp dao động xung quanh vị trí cân bằng theo phương vuông góc với phương thẳng đứng.",
+      "D": "Khi có sóng truyền tới, các phần tử nước không dao động mà đứng yên tại chỗ."
+    },
+    "answer": "A",
+    "explanation": "Sóng trên mặt nước là sóng ngang nên các phần tử nước (và miếng xốp) dao động tại chỗ theo phương thẳng đứng — vuông góc với phương truyền sóng nằm ngang."
+  },
+  {
+    "id": 145,
+    "chapter": "ch2",
+    "lesson": "Bài 11 + 14: Sóng điện từ",
+    "question": "Chọn câu phát biểu <strong>sai</strong>?",
+    "options": {
+      "A": "Tia hồng ngoại có tác dụng lên kính ảnh hồng ngoại.",
+      "B": "Tia hồng ngoại cũng có thể biến điệu được như sóng điện từ cao tần.",
+      "C": "Tia hồng ngoại chỉ do các vật ở nhiệt độ trên 2000°C phát ra.",
+      "D": "Bước sóng của tia hồng ngoại nằm trong khoảng từ 0,76 µm đến 1 mm."
+    },
+    "answer": "C",
+    "explanation": "Mọi vật có nhiệt độ lớn hơn 0 K (−273°C) đều phát ra tia hồng ngoại (trên 2000°C là nguồn phát mạnh tia tử ngoại)."
+  },
+  {
+    "id": 146,
+    "chapter": "ch2",
+    "lesson": "Bài 11 + 14: Sóng điện từ",
+    "question": "Trong một số máy lọc nước RO, có một bộ phận mà khi nước chảy qua, nó sẽ phát ra một loại tia có thể diệt được 99% vi khuẩn. Đó là tia",
+    "options": {
+      "A": "tử ngoại.",
+      "B": "hồng ngoại.",
+      "C": "X.",
+      "D": "gamma."
+    },
+    "answer": "A",
+    "explanation": "Đèn tia tử ngoại (UV) có tác dụng hủy diệt tế bào vi khuẩn nên được ứng dụng rộng rãi để tiệt trùng nước trong máy lọc nước."
+  },
+  {
+    "id": 147,
+    "chapter": "ch2",
+    "lesson": "Bài 11 + 14: Sóng điện từ",
+    "question": "Phát biểu nào sau đây <strong>sai</strong>? Sóng điện từ và sóng cơ...",
+    "options": {
+      "A": "đều mang năng lượng.",
+      "B": "đều có thể có hiện tượng giao thoa.",
+      "C": "đều truyền được trong chân không.",
+      "D": "đều tuân theo định luật phản xạ."
+    },
+    "answer": "C",
+    "explanation": "Sóng điện từ truyền được trong chân không nhưng sóng cơ không truyền được trong chân không."
+  },
+  {
+    "id": 148,
+    "chapter": "ch2",
+    "lesson": "Bài 11 + 14: Sóng điện từ",
+    "question": "Sóng điện từ là",
+    "options": {
+      "A": "sóng dọc và truyền được trong chân không.",
+      "B": "sóng ngang và truyền được trong chân không.",
+      "C": "sóng dọc và không truyền được trong chân không.",
+      "D": "sóng ngang và không truyền được trong chân không."
+    },
+    "answer": "B",
+    "explanation": "Sóng điện từ luôn là sóng ngang và lan truyền được trong chân không cũng như trong các môi trường điện môi."
+  },
+  {
+    "id": 149,
+    "chapter": "ch2",
+    "lesson": "Bài 12: Giao thoa sóng",
+    "question": "Phát biểu nào sau đây là <strong>không đúng</strong>? Hiện tượng giao thoa sóng chỉ xảy ra khi hai sóng được tạo ra từ hai tâm sóng có các đặc điểm sau:",
+    "options": {
+      "A": "cùng tần số, cùng pha.",
+      "B": "cùng tần số, ngược pha.",
+      "C": "cùng tần số, lệch pha nhau một góc không đổi.",
+      "D": "cùng biên độ, cùng pha."
+    },
+    "answer": "D",
+    "explanation": "Điều kiện để hai nguồn là nguồn kết hợp là cùng phương, cùng tần số và có độ lệch pha không đổi theo thời gian — không bắt buộc cùng biên độ (và phương án D thiếu điều kiện cùng tần số)."
+  },
+  {
+    "id": 150,
+    "chapter": "ch2",
+    "lesson": "Bài 12: Giao thoa sóng",
+    "question": "Trong thí nghiệm giao thoa ánh sáng với hai khe Y-âng, biểu thức khoảng vân i = λD / a là cơ sở cho một ứng dụng nào dưới đây?",
+    "options": {
+      "A": "Xác định số vân giao thoa.",
+      "B": "Xác định khoảng cách a giữa hai khe sáng.",
+      "C": "Xác định bước sóng ánh sáng đơn sắc.",
+      "D": "Xác định khoảng cách D giữa hai khe sáng và màn."
+    },
+    "answer": "C",
+    "explanation": "Từ công thức i = λD / a ⇒ λ = i·a / D, thí nghiệm Y-âng được ứng dụng để đo bước sóng ánh sáng đơn sắc."
+  },
+  {
+    "id": 151,
+    "chapter": "ch2",
+    "lesson": "Bài 12: Giao thoa sóng",
+    "question": "Chọn định nghĩa <strong>đúng</strong> khi nói về khoảng vân:",
+    "options": {
+      "A": "Khoảng vân là khoảng cách giữa hai vân sáng kế tiếp.",
+      "B": "Khoảng vân là khoảng cách nhỏ nhất giữa hai vân sáng.",
+      "C": "Khoảng vân là khoảng cách giữa hai vân tối kế tiếp.",
+      "D": "Cả A, B, C đều đúng."
+    },
+    "answer": "D",
+    "explanation": "Khoảng vân i là khoảng cách giữa hai vân sáng liên tiếp hoặc hai vân tối liên tiếp trên màn quan sát."
+  },
+  {
+    "id": 152,
+    "chapter": "ch2",
+    "lesson": "Bài 12: Giao thoa sóng",
+    "question": "Trong thí nghiệm Y-âng về giao thoa ánh sáng, hai khe được chiếu bằng ánh sáng đơn sắc. Nếu tại điểm M trên màn quan sát là vân tối thì hiệu đường đi của ánh sáng từ hai khe S<sub>1</sub>, S<sub>2</sub> đến M bằng",
+    "options": {
+      "A": "nguyên lần bước sóng.",
+      "B": "nguyên lần nửa bước sóng.",
+      "C": "nửa nguyên lần bước sóng.",
+      "D": "nửa bước sóng."
+    },
+    "answer": "C",
+    "explanation": "Tại vị trí vân tối, hiệu đường đi từ hai khe đến điểm M bằng một số bán nguyên (nửa nguyên) lần bước sóng: d<sub>2</sub> − d<sub>1</sub> = (k + 0,5)λ."
+  },
+  {
+    "id": 153,
+    "chapter": "ch2",
+    "lesson": "Bài 12: Giao thoa sóng",
+    "question": "Trong thí nghiệm Y-âng về giao thoa ánh sáng, người ta dùng ánh sáng lục thay ánh sáng đơn sắc chàm và đồng thời giữ nguyên các điều kiện khác thì",
+    "options": {
+      "A": "vân chính giữa có màu chàm.",
+      "B": "hệ vân vẫn không đổi.",
+      "C": "khoảng vân tăng lên.",
+      "D": "khoảng vân giảm xuống."
+    },
+    "answer": "C",
+    "explanation": "Vì bước sóng ánh sáng lục lớn hơn bước sóng ánh sáng chàm (λ<sub>lục</sub> > λ<sub>chàm</sub>) và i = λD / a nên khoảng vân i tăng lên."
+  }
+];
+
+    const STORAGE_KEY = 'ly11_ck1_lythuyet_records_v1';
+    const SEEN_KEY = 'ly11_ck1_lythuyet_seen_v1';
+    const EXAM_QUESTION_COUNT = 30;
+    const WEBHOOK_KEY = 'ly11_ck1_lythuyet_webhook_v1';
+    const EXAM_DURATION_SEC = 30 * 60;
+
+    let state = {
+      view: 'login',
+      studentName: '',
+      studentClass: '',
+      activeQuestions: [...QUESTIONS],
+      answers: {},
+      examFilter: 'all',
+      resultFilter: 'all',
+      timeLeft: EXAM_DURATION_SEC,
+      timerId: null,
+      lastResult: null,
+      records: [],
+      seenByStudent: {},
+      webhookUrl: DEFAULT_WEBHOOK_URL
+    };
+
+    let confirmCallback = null;
+
+    function loadStorage() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) state.records = parsed;
+        }
+        const rawSeen = localStorage.getItem(SEEN_KEY);
+        if (rawSeen) {
+          const parsedSeen = JSON.parse(rawSeen);
+          if (parsedSeen && typeof parsedSeen === 'object') state.seenByStudent = parsedSeen;
+        }
+        const wh = localStorage.getItem(WEBHOOK_KEY);
+        if (wh) state.webhookUrl = wh;
+      } catch (e) {
+        // Storage unavailable
+      }
+    }
+
+    function saveRecords() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state.records));
+      } catch (e) {
+        // Storage unavailable
+      }
+      updateHeaderBadge();
+    }
+
+    function saveWebhook(url) {
+      state.webhookUrl = url || DEFAULT_WEBHOOK_URL;
+      try {
+        localStorage.setItem(WEBHOOK_KEY, state.webhookUrl);
+      } catch (e) {
+        // Storage unavailable
+      }
+    }
+
+    function showToast(msg) {
+      const box = document.getElementById('toastBox');
+      box.textContent = msg;
+      box.classList.remove('hidden');
+      clearTimeout(box._t);
+      box._t = setTimeout(() => box.classList.add('hidden'), 3200);
+    }
+
+    function openConfirm(title, message, onOk) {
+      document.getElementById('confirmTitle').textContent = title;
+      document.getElementById('confirmMessage').textContent = message;
+      confirmCallback = onOk;
+      const modal = document.getElementById('confirmModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeConfirm() {
+      const modal = document.getElementById('confirmModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      confirmCallback = null;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+    }
+
+    function classifyScore(score) {
+      if (score >= 8.0) return 'Giỏi';
+      if (score >= 6.5) return 'Khá';
+      if (score >= 5.0) return 'Trung bình';
+      return 'Chưa đạt';
+    }
+
+    function updateHeaderBadge() {
+      document.getElementById('headerCountBadge').textContent = String(state.records.length);
+    }
+
+    function setView(viewName) {
+      state.view = viewName;
+      ['viewLogin', 'viewExam', 'viewResult', 'viewDashboard'].forEach(id => {
+        document.getElementById(id).classList.add('hidden');
+      });
+      if (viewName === 'login') document.getElementById('viewLogin').classList.remove('hidden');
+      if (viewName === 'exam') document.getElementById('viewExam').classList.remove('hidden');
+      if (viewName === 'result') document.getElementById('viewResult').classList.remove('hidden');
+      if (viewName === 'dashboard') {
+        document.getElementById('viewDashboard').classList.remove('hidden');
+        renderDashboard();
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function startExam(e) {
+      e.preventDefault();
+      const name = document.getElementById('inputName').value.trim();
+      const cls = document.getElementById('inputClass').value.trim().toUpperCase();
+      const errEl = document.getElementById('loginError');
+
+      if (!name || !cls) {
+        errEl.textContent = 'Vui lòng nhập đầy đủ Họ và tên và Lớp trước khi bắt đầu.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+      errEl.classList.add('hidden');
+
+      state.studentName = name;
+      state.studentClass = cls;
+      beginAttempt();
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function studentKey(name, cls) {
+      return name.trim().toLowerCase() + '|' + cls.trim().toUpperCase();
+    }
+
+    function saveSeenMap() {
+      try {
+        localStorage.setItem(SEEN_KEY, JSON.stringify(state.seenByStudent));
+      } catch (e) {
+        // Storage unavailable
+      }
+    }
+
+    function countPriorAttempts(name, cls) {
+      const n = name.trim().toLowerCase();
+      const c = cls.trim().toUpperCase();
+      return state.records.filter(r => r.name.trim().toLowerCase() === n && r.className.trim().toUpperCase() === c).length;
+    }
+
+    function pickDistinctQuestionsForStudent(name, cls) {
+      const key = studentKey(name, cls);
+      let seen = Array.isArray(state.seenByStudent[key]) ? state.seenByStudent[key] : [];
+      const seenSet = new Set(seen);
+
+      let unseenCh1 = QUESTIONS.filter(q => q.chapter === 'ch1' && !seenSet.has(q.id));
+      let unseenCh2 = QUESTIONS.filter(q => q.chapter === 'ch2' && !seenSet.has(q.id));
+
+      // If fewer than 30 unseen questions remain across the whole 153-question bank, reset cycle cleanly
+      if (unseenCh1.length + unseenCh2.length < EXAM_QUESTION_COUNT) {
+        seen = [];
+        unseenCh1 = QUESTIONS.filter(q => q.chapter === 'ch1');
+        unseenCh2 = QUESTIONS.filter(q => q.chapter === 'ch2');
+        showToast('Bạn đã ôn trọn bộ 153 câu trong ngân hàng! Bắt đầu vòng đề mới hoàn toàn.');
+      }
+
+      const takeCh1 = Math.min(15, unseenCh1.length);
+      const takeCh2 = Math.min(15, unseenCh2.length);
+      let pickedCh1 = shuffleArray(unseenCh1).slice(0, takeCh1);
+      let pickedCh2 = shuffleArray(unseenCh2).slice(0, takeCh2);
+      let selected = [...pickedCh1, ...pickedCh2];
+
+      // Fill any remaining slots up to 30 from whichever chapter still has unseen questions
+      if (selected.length < EXAM_QUESTION_COUNT) {
+        const pickedIds = new Set(selected.map(q => q.id));
+        const extraPool = shuffleArray([...unseenCh1, ...unseenCh2].filter(q => !pickedIds.has(q.id)));
+        selected = [...selected, ...extraPool.slice(0, EXAM_QUESTION_COUNT - selected.length)];
+      }
+
+      // Persist newly drawn IDs immediately so even reloading/re-logging draws a brand-new set
+      state.seenByStudent[key] = [...seen, ...selected.map(q => q.id)];
+      saveSeenMap();
+      return selected;
+    }
+
+    function beginAttempt() {
+      state.answers = {};
+      state.examFilter = 'all';
+      state.timeLeft = EXAM_DURATION_SEC;
+
+      const shouldShuffle = document.getElementById('toggleShuffle').checked;
+      let list = pickDistinctQuestionsForStudent(state.studentName, state.studentClass).map(q => ({
+        ...q,
+        options: { ...q.options }
+      }));
+
+      if (shouldShuffle) {
+        list = shuffleArray(list).map(q => {
+          const letters = ['A', 'B', 'C', 'D'];
+          const pairs = letters.map(k => ({ origKey: k, text: q.options[k] }));
+          const shuffledPairs = shuffleArray(pairs);
+          const newOptions = {};
+          let newAnswer = q.answer;
+          shuffledPairs.forEach((p, idx) => {
+            const newKey = letters[idx];
+            newOptions[newKey] = p.text;
+            if (p.origKey === q.answer) newAnswer = newKey;
+          });
+          return { ...q, options: newOptions, answer: newAnswer };
+        });
+      }
+
+      state.activeQuestions = list;
+      const attemptNum = countPriorAttempts(state.studentName, state.studentClass) + 1;
+      document.getElementById('examStudentName').textContent = `${state.studentName} (Lần ${attemptNum})`;
+      document.getElementById('examStudentClass').textContent = state.studentClass;
+
+      clearInterval(state.timerId);
+      updateTimerUI();
+      state.timerId = setInterval(() => {
+        state.timeLeft--;
+        updateTimerUI();
+        if (state.timeLeft <= 0) {
+          clearInterval(state.timerId);
+          showToast('Đã hết thời gian làm bài! Hệ thống tự động nộp bài.');
+          finalizeExam();
+        }
+      }, 1000);
+
+      setExamFilter('all');
+      renderNavGrid();
+      updateProgress();
+      setView('exam');
+    }
+
+    function updateTimerUI() {
+      const el = document.getElementById('timerDisplay');
+      el.textContent = formatTime(Math.max(0, state.timeLeft));
+      if (state.timeLeft <= 300) {
+        el.className = 'px-3.5 py-1.5 rounded-xl bg-red-50 border border-red-300 text-red-700 font-mono font-bold text-base animate-pulse';
+      } else {
+        el.className = 'px-3.5 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 font-mono font-bold text-base';
+      }
+    }
+
+    function updateProgress() {
+      const done = Object.keys(state.answers).length;
+      document.getElementById('examProgressText').textContent = done + '/' + state.activeQuestions.length;
+    }
+
+    function setExamFilter(filter) {
+      state.examFilter = filter;
+      document.querySelectorAll('.exam-filter-btn').forEach(btn => {
+        if (btn.dataset.filter === filter) {
+          btn.className = 'exam-filter-btn px-3 py-1.5 text-xs font-semibold rounded-lg bg-indigo-600 text-white';
+        } else {
+          btn.className = 'exam-filter-btn px-3 py-1.5 text-xs font-semibold rounded-lg bg-white border border-slate-200 text-slate-700 hover:bg-slate-100';
+        }
+      });
+      renderQuestions();
+    }
+
+    function renderQuestions() {
+      const container = document.getElementById('questionsContainer');
+      const filtered = state.activeQuestions
+        .map((q, idx) => ({ q, num: idx + 1 }))
+        .filter(item => {
+          if (state.examFilter === 'ch1') return item.q.chapter === 'ch1';
+          if (state.examFilter === 'ch2') return item.q.chapter === 'ch2';
+          if (state.examFilter === 'unanswered') return !state.answers[item.q.id];
+          return true;
+        });
+
+      if (filtered.length === 0) {
+        container.innerHTML = '<div class="bg-white rounded-2xl border border-slate-200 p-8 text-center text-slate-500 text-sm">Bạn đã trả lời hết tất cả câu hỏi trong mục này!</div>';
+        return;
+      }
+
+      container.innerHTML = filtered.map(({ q, num }) => {
+        const picked = state.answers[q.id];
+        const optsHtml = ['A', 'B', 'C', 'D'].map(letter => {
+          const selected = picked === letter;
+          return `
+            <button type="button" data-qid="${q.id}" data-opt="${letter}"
+              class="option-card w-full text-left flex items-start gap-3 p-3.5 rounded-xl border ${selected ? 'option-selected' : 'border-slate-200 bg-white'}">
+              <span class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold shrink-0 ${selected ? 'bg-indigo-600 text-white' : 'bg-slate-100 text-slate-700'}">
+                ${letter}
+              </span>
+              <span class="text-sm text-slate-800 leading-relaxed pt-0.5">${q.options[letter]}</span>
+            </button>
+          `;
+        }).join('');
+
+        return `
+          <article id="qcard-${q.id}" class="bg-white rounded-2xl border border-slate-200 shadow-xs p-5">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-50 text-indigo-700">
+                Câu ${num}
+              </span>
+              <span class="text-xs text-slate-400 font-medium">${q.lesson}</span>
+            </div>
+            <p class="text-sm sm:text-base font-semibold text-slate-900 leading-relaxed mb-4">${q.question}</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              ${optsHtml}
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderNavGrid() {
+      const grid = document.getElementById('questionNavGrid');
+      grid.innerHTML = state.activeQuestions.map((q, idx) => {
+        const done = Boolean(state.answers[q.id]);
+        return `
+          <button type="button" data-jump-qid="${q.id}"
+            class="nav-dot h-9 rounded-lg text-xs font-bold border ${done ? 'bg-indigo-600 text-white border-indigo-600' : 'bg-slate-50 text-slate-700 border-slate-200 hover:border-indigo-400'}">
+            ${idx + 1}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function requestSubmitExam() {
+      const done = Object.keys(state.answers).length;
+      const total = state.activeQuestions.length;
+      const msg = done < total
+        ? `Bạn mới hoàn thành ${done}/${total} câu hỏi (còn ${total - done} câu chưa chọn). Bạn có chắc chắn muốn nộp bài ngay bây giờ không?`
+        : `Bạn đã hoàn thành đủ ${total}/${total} câu hỏi. Xác nhận nộp bài để xem điểm và lời giải chi tiết?`;
+      openConfirm('Xác nhận nộp bài', msg, finalizeExam);
+    }
+
+    async function syncScoreToSheets(record) {
+      const badge = document.getElementById('resSyncBadge');
+      const targetUrl = state.webhookUrl || DEFAULT_WEBHOOK_URL;
+      if (!targetUrl || !targetUrl.startsWith('https://')) {
+        badge.textContent = 'Đã lưu cục bộ trên máy';
+        return;
+      }
+      badge.textContent = 'Đang gửi điểm về bảng tổng hợp...';
+      const payload = {
+        name: record.name,
+        hoTen: record.name,
+        className: record.className,
+        lop: record.className,
+        attempt: record.attempt || 1,
+        lanLam: record.attempt || 1,
+        correct: record.correct,
+        soCauDung: record.correct,
+        total: record.total,
+        tongSoCau: record.total,
+        score: record.score,
+        diem: record.score,
+        grade: record.grade,
+        xepLoai: record.grade,
+        timeUsed: record.timeUsed,
+        thoiGianLam: record.timeUsed,
+        submittedAt: record.submittedAt,
+        thoiGianNop: record.submittedAt,
+        examTitle: 'Vật Lý 11 - Cuối Kỳ I (30 câu Lý thuyết)'
+      };
+      try {
+        await fetch(targetUrl, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+        badge.textContent = 'Đã gửi điểm tự động lên Google Sheets';
+      } catch (e) {
+        badge.textContent = 'Đã lưu trên trình duyệt (chưa có mạng để đồng bộ)';
+      }
+    }
+
+    function finalizeExam() {
+      clearInterval(state.timerId);
+      const elapsedSec = Math.max(1, EXAM_DURATION_SEC - state.timeLeft);
+
+      let correct = 0;
+      let wrong = 0;
+      let blank = 0;
+      state.activeQuestions.forEach(q => {
+        const picked = state.answers[q.id];
+        if (!picked) blank++;
+        else if (picked === q.answer) correct++;
+        else wrong++;
+      });
+
+      const scoreNum = Number(((correct / state.activeQuestions.length) * 10).toFixed(2));
+      const now = new Date();
+      const submittedAt = now.toLocaleString('vi-VN');
+
+      const attemptNum = countPriorAttempts(state.studentName, state.studentClass) + 1;
+      const record = {
+        id: 'rec_' + Date.now(),
+        name: state.studentName,
+        className: state.studentClass,
+        attempt: attemptNum,
+        correct,
+        wrong,
+        blank,
+        total: state.activeQuestions.length,
+        score: scoreNum,
+        grade: classifyScore(scoreNum),
+        timeUsed: formatTime(elapsedSec),
+        submittedAt
+      };
+
+      state.lastResult = record;
+      state.records.unshift(record);
+      saveRecords();
+
+      renderResultView();
+      setView('result');
+      syncScoreToSheets(record);
+    }
+
+    function renderResultView() {
+      const r = state.lastResult;
+      if (!r) return;
+      document.getElementById('resStudentInfo').textContent = `${r.name} – Lớp ${r.className} (Lần làm thứ ${r.attempt || 1})`;
+      document.getElementById('resMetaInfo').textContent = `Nộp bài lúc ${r.submittedAt}`;
+      document.getElementById('resScoreBig').textContent = r.score.toFixed(2);
+      document.getElementById('resGradeBadge').textContent = 'Xếp loại: ' + r.grade;
+      document.getElementById('resCorrectCount').textContent = String(r.correct);
+      document.getElementById('resWrongCount').textContent = String(r.wrong);
+      document.getElementById('resBlankCount').textContent = String(r.blank);
+      document.getElementById('resTimeUsed').textContent = r.timeUsed;
+
+      setResultFilter('all');
+    }
+
+    function setResultFilter(filter) {
+      state.resultFilter = filter;
+      document.querySelectorAll('.res-filter-btn').forEach(btn => {
+        if (btn.dataset.resFilter === filter) {
+          btn.className = 'res-filter-btn px-3 py-1.5 text-xs font-semibold rounded-lg bg-indigo-600 text-white';
+        } else {
+          btn.className = 'res-filter-btn px-3 py-1.5 text-xs font-semibold rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200';
+        }
+      });
+      renderSolutions();
+    }
+
+    function renderSolutions() {
+      const container = document.getElementById('solutionsContainer');
+      const items = state.activeQuestions
+        .map((q, idx) => ({ q, num: idx + 1, picked: state.answers[q.id] || null }))
+        .filter(item => {
+          const isCorrect = item.picked === item.q.answer;
+          if (state.resultFilter === 'correct') return isCorrect;
+          if (state.resultFilter === 'wrong') return !isCorrect;
+          return true;
+        });
+
+      if (items.length === 0) {
+        container.innerHTML = '<div class="bg-white rounded-2xl border border-slate-200 p-8 text-center text-slate-500 text-sm">Không có câu hỏi nào thuộc bộ lọc này.</div>';
+        return;
+      }
+
+      container.innerHTML = items.map(({ q, num, picked }) => {
+        const isCorrect = picked === q.answer;
+        const badge = isCorrect
+          ? '<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-700">Đúng</span>'
+          : (picked
+            ? `<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-red-100 text-red-700">Sai (Chọn ${picked})</span>`
+            : '<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800">Bỏ trống</span>');
+
+        const optsHtml = ['A', 'B', 'C', 'D'].map(letter => {
+          let cls = 'border-slate-200 bg-white';
+          let pillCls = 'bg-slate-100 text-slate-700';
+          if (letter === q.answer) {
+            cls = 'option-correct';
+            pillCls = 'bg-emerald-600 text-white';
+          } else if (letter === picked && picked !== q.answer) {
+            cls = 'option-wrong';
+            pillCls = 'bg-red-600 text-white';
+          }
+          return `
+            <div class="disabled-opt flex items-start gap-3 p-3 rounded-xl border ${cls}">
+              <span class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold shrink-0 ${pillCls}">${letter}</span>
+              <span class="text-sm text-slate-800 leading-relaxed pt-0.5">${q.options[letter]}</span>
+            </div>
+          `;
+        }).join('');
+
+        return `
+          <article class="bg-white rounded-2xl border border-slate-200 shadow-xs p-5">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-slate-900 text-white">Câu ${num}</span>
+                ${badge}
+              </div>
+              <span class="text-xs text-slate-400 font-medium">${q.lesson}</span>
+            </div>
+            <p class="text-sm sm:text-base font-semibold text-slate-900 leading-relaxed mb-3.5">${q.question}</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-4">
+              ${optsHtml}
+            </div>
+            <div class="bg-indigo-50/80 border border-indigo-200 rounded-xl p-3.5 text-sm text-slate-800">
+              <div class="font-bold text-indigo-800 mb-1">Đáp án đúng: ${q.answer} · Lời giải chi tiết</div>
+              <p class="leading-relaxed">${q.explanation}</p>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderDashboard() {
+      const search = document.getElementById('searchStudent').value.trim().toLowerCase();
+      const classSelect = document.getElementById('filterClassSelect');
+      const currentClass = classSelect.value;
+
+      const classes = Array.from(new Set(state.records.map(r => r.className))).sort();
+      classSelect.innerHTML = '<option value="all">Tất cả các lớp</option>' +
+        classes.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
+      if (classes.includes(currentClass)) classSelect.value = currentClass;
+
+      const selectedClass = classSelect.value;
+      const filtered = state.records.filter(r => {
+        const okClass = selectedClass === 'all' || r.className === selectedClass;
+        const okName = !search || r.name.toLowerCase().includes(search);
+        return okClass && okName;
+      });
+
+      const total = filtered.length;
+      const avg = total ? (filtered.reduce((s, r) => s + r.score, 0) / total) : 0;
+      const max = total ? Math.max(...filtered.map(r => r.score)) : 0;
+      const passCount = filtered.filter(r => r.score >= 5.0).length;
+      const passRate = total ? Math.round((passCount / total) * 100) : 0;
+
+      document.getElementById('statTotal').textContent = String(total);
+      document.getElementById('statAvg').textContent = avg.toFixed(2);
+      document.getElementById('statMax').textContent = max.toFixed(2);
+      document.getElementById('statPassRate').textContent = passRate + '%';
+
+      const tbody = document.getElementById('recordsTableBody');
+      if (filtered.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="9" class="px-4 py-8 text-center text-slate-400">Chưa có dữ liệu bài nộp nào. Học sinh hoàn thành bài thi sẽ tự động hiển thị tại đây và gửi về Google Sheets.</td></tr>';
+      } else {
+        tbody.innerHTML = filtered.map((r, i) => `
+          <tr class="hover:bg-slate-50">
+            <td class="px-4 py-3 font-medium text-slate-500">${i + 1}</td>
+            <td class="px-4 py-3 font-semibold text-slate-900">${escapeHtml(r.name)}</td>
+            <td class="px-4 py-3"><span class="px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-700 font-semibold text-xs">${escapeHtml(r.className)}</span></td>
+            <td class="px-4 py-3 text-center text-xs font-semibold text-slate-600">Lần ${r.attempt || 1}</td>
+            <td class="px-4 py-3 text-center font-medium">${r.correct}/${r.total}</td>
+            <td class="px-4 py-3 text-center font-extrabold ${r.score >= 8 ? 'text-emerald-600' : (r.score >= 5 ? 'text-indigo-700' : 'text-red-600')}">${r.score.toFixed(2)}</td>
+            <td class="px-4 py-3 text-center text-xs font-semibold">${escapeHtml(r.grade)}</td>
+            <td class="px-4 py-3 text-center text-slate-600">${escapeHtml(r.timeUsed)}</td>
+            <td class="px-4 py-3 text-xs text-slate-500">${escapeHtml(r.submittedAt)}</td>
+          </tr>
+        `).join('');
+      }
+
+      document.getElementById('inputWebhookUrl').value = state.webhookUrl || DEFAULT_WEBHOOK_URL;
+      document.getElementById('webhookStatus').textContent = 'Đang bật đồng bộ tự động tới URL Google Apps Script của bạn.';
+    }
+
+    function exportToExcel() {
+      if (state.records.length === 0) {
+        showToast('Chưa có dữ liệu điểm để xuất Excel.');
+        return;
+      }
+      const rows = state.records.map((r, idx) => `
+        <tr>
+          <td style="text-align:center;">${idx + 1}</td>
+          <td>${escapeHtml(r.name)}</td>
+          <td style="text-align:center;">${escapeHtml(r.className)}</td>
+          <td style="text-align:center;">Lần ${r.attempt || 1}</td>
+          <td style="text-align:center;">${r.correct}/${r.total}</td>
+          <td style="text-align:center;font-weight:bold;">${r.score.toFixed(2)}</td>
+          <td style="text-align:center;">${escapeHtml(r.grade)}</td>
+          <td style="text-align:center;">${escapeHtml(r.timeUsed)}</td>
+          <td>${escapeHtml(r.submittedAt)}</td>
+        </tr>
+      `).join('');
+
+      const htmlTable = `
+        <html xmlns:o="urn:schemas-microsoft-com:office:office"
+              xmlns:x="urn:schemas-microsoft-com:office:excel"
+              xmlns="http://www.w3.org/TR/REC-html40">
+        <head><meta charset="UTF-8" /></head>
+        <body>
+          <h3>BẢNG TỔNG HỢP ĐIỂM LÝ THUYẾT VẬT LÝ 11 – CUỐI KỲ I (30 CÂU)</h3>
+          <table border="1" cellspacing="0" cellpadding="6">
+            <thead>
+              <tr style="background:#312e81;color:#ffffff;font-weight:bold;">
+                <th>STT</th>
+                <th>Họ và tên</th>
+                <th>Lớp</th>
+                <th>Lần làm</th>
+                <th>Số câu đúng</th>
+                <th>Điểm (thang 10)</th>
+                <th>Xếp loại</th>
+                <th>Thời gian làm</th>
+                <th>Ngày giờ nộp</th>
+              </tr>
+            </thead>
+            <tbody>${rows}</tbody>
+          </table>
+        </body>
+        </html>
+      `;
+
+      const blob = new Blob(['\ufeff' + htmlTable], { type: 'application/vnd.ms-excel;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Bang_Diem_Ly_Thuyet_Vat_Ly_11_CK1.xls';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Đã xuất file Excel (.xls) thành công!');
+    }
+
+    function exportToCsv() {
+      if (state.records.length === 0) {
+        showToast('Chưa có dữ liệu điểm để xuất CSV.');
+        return;
+      }
+      const header = ['STT', 'Họ và tên', 'Lớp', 'Lần làm', 'Số câu đúng', 'Tổng số câu', 'Điểm', 'Xếp loại', 'Thời gian làm', 'Ngày giờ nộp'];
+      const lines = [header.join(',')];
+      state.records.forEach((r, idx) => {
+        const cols = [
+          idx + 1,
+          '"' + String(r.name).replace(/"/g, '""') + '"',
+          '"' + String(r.className).replace(/"/g, '""') + '"',
+          r.attempt || 1,
+          r.correct,
+          r.total,
+          r.score.toFixed(2),
+          '"' + r.grade + '"',
+          '"' + r.timeUsed + '"',
+          '"' + r.submittedAt + '"'
+        ];
+        lines.push(cols.join(','));
+      });
+
+      const blob = new Blob(['\ufeff' + lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Bang_Diem_Ly_Thuyet_Vat_Ly_11_CK1.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Đã xuất file CSV thành công!');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      loadStorage();
+      updateHeaderBadge();
+
+      document.getElementById('loginForm').addEventListener('submit', startExam);
+
+      document.getElementById('btnNavHome').addEventListener('click', () => {
+        if (state.view === 'exam') {
+          showToast('Bạn đang trong giờ làm bài. Hãy nộp bài trước khi rời trang.');
+          return;
+        }
+        setView('login');
+      });
+
+      document.getElementById('btnNavDashboard').addEventListener('click', () => {
+        if (state.view === 'exam') {
+          openConfirm(
+            'Rời khỏi bài làm?',
+            'Bạn đang làm bài dở dang. Chuyển sang bảng điểm sẽ dừng đồng hồ hiện tại. Bạn có muốn tiếp tục?',
+            () => {
+              clearInterval(state.timerId);
+              setView('dashboard');
+            }
+          );
+          return;
+        }
+        setView('dashboard');
+      });
+
+      document.getElementById('btnSubmitExam').addEventListener('click', requestSubmitExam);
+      document.getElementById('btnSubmitExamSide').addEventListener('click', requestSubmitExam);
+
+      document.getElementById('btnConfirmCancel').addEventListener('click', closeConfirm);
+      document.getElementById('btnConfirmOk').addEventListener('click', () => {
+        const fn = confirmCallback;
+        closeConfirm();
+        if (typeof fn === 'function') fn();
+      });
+
+      document.getElementById('questionsContainer').addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-qid]');
+        if (!btn) return;
+        const qid = Number(btn.dataset.qid);
+        const opt = btn.dataset.opt;
+        state.answers[qid] = opt;
+        renderQuestions();
+        renderNavGrid();
+        updateProgress();
+      });
+
+      document.getElementById('questionNavGrid').addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-jump-qid]');
+        if (!btn) return;
+        const qid = Number(btn.dataset.jumpQid);
+        if (state.examFilter !== 'all') setExamFilter('all');
+        const el = document.getElementById('qcard-' + qid);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
+
+      document.querySelectorAll('.exam-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => setExamFilter(btn.dataset.filter));
+      });
+
+      document.querySelectorAll('.res-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => setResultFilter(btn.dataset.resFilter));
+      });
+
+      document.getElementById('btnGoDashboardFromResult').addEventListener('click', () => setView('dashboard'));
+      document.getElementById('btnRetakeSameStudent').addEventListener('click', () => {
+        showToast('Đang rút 30 câu hỏi lý thuyết hoàn toàn mới từ ngân hàng 153 câu...');
+        beginAttempt();
+      });
+
+      document.getElementById('btnNewStudent').addEventListener('click', () => {
+        document.getElementById('inputName').value = '';
+        document.getElementById('inputClass').value = '';
+        setView('login');
+      });
+
+      document.getElementById('searchStudent').addEventListener('input', renderDashboard);
+      document.getElementById('filterClassSelect').addEventListener('change', renderDashboard);
+      document.getElementById('btnExportExcel').addEventListener('click', exportToExcel);
+      document.getElementById('btnExportCsv').addEventListener('click', exportToCsv);
+
+      document.getElementById('btnClearRecords').addEventListener('click', () => {
+        if (state.records.length === 0) {
+          showToast('Danh sách điểm hiện đang trống.');
+          return;
+        }
+        openConfirm(
+          'Xóa toàn bộ bảng điểm trên máy?',
+          'Thao tác này chỉ xóa danh sách lưu tạm trên trình duyệt này (dữ liệu đã gửi lên Google Sheets vẫn giữ nguyên).',
+          () => {
+            state.records = [];
+            saveRecords();
+            renderDashboard();
+            showToast('Đã xóa danh sách điểm trên máy.');
+          }
+        );
+      });
+
+      document.getElementById('btnToggleGuide').addEventListener('click', () => {
+        document.getElementById('syncGuideBox').classList.toggle('hidden');
+      });
+
+      document.getElementById('btnSaveWebhook').addEventListener('click', () => {
+        const val = document.getElementById('inputWebhookUrl').value.trim();
+        if (val && !val.startsWith('https://')) {
+          showToast('Đường link đồng bộ phải bắt đầu bằng https://');
+          return;
+        }
+        saveWebhook(val);
+        renderDashboard();
+        showToast('Đã cập nhật liên kết đồng bộ Google Sheets!');
+      });
+    });
+  </script>
+</body>
+</html>
