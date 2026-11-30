@@ -223,7 +223,7 @@
           </div>
         </div>
 
-        <div class="p-5 grid grid-cols-2 sm:grid-cols-4 gap-3 border-b border-slate-200 bg-slate-50">
+        <div class="p-5 grid grid-cols-2 sm:grid-cols-5 gap-3 border-b border-slate-200 bg-slate-50">
           <div class="bg-white rounded-xl p-3 border border-slate-200 text-center">
             <div id="resCorrectCount" class="text-xl font-extrabold text-emerald-600">0</div>
             <div class="text-xs text-slate-500 font-medium">Câu đúng</div>
@@ -240,7 +240,12 @@
             <div id="resTimeUsed" class="text-xl font-extrabold text-indigo-700">00:00</div>
             <div class="text-xs text-slate-500 font-medium">Thời gian làm</div>
           </div>
+          <div class="col-span-2 sm:col-span-1 bg-indigo-50 rounded-xl p-3 border border-indigo-200 text-center">
+            <div id="resStudentAvg" class="text-xl font-extrabold text-indigo-800">0.00</div>
+            <div id="resStudentAvgMeta" class="text-xs text-indigo-700 font-semibold">Điểm TB (1 lần)</div>
+          </div>
         </div>
+        <div id="resAttemptHistoryBar" class="hidden px-5 py-3 border-b border-slate-200 bg-indigo-50/40 text-xs sm:text-sm text-slate-700 flex flex-wrap items-center gap-2"></div>
 
         <div class="p-4 flex flex-wrap items-center justify-between gap-3">
           <div class="flex flex-wrap gap-2">
@@ -305,15 +310,43 @@
           </div>
         </div>
 
-        <div class="flex flex-wrap items-center gap-3 mb-4">
-          <input id="searchStudent" type="text" placeholder="Tìm theo họ tên học sinh..."
-            class="flex-1 min-w-[200px] px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-          <select id="filterClassSelect" class="px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
-            <option value="all">Tất cả các lớp</option>
-          </select>
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200">
+            <button id="btnDashTabAvg" type="button" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-indigo-600 text-white shadow-xs transition">
+              Điểm TB theo học sinh
+            </button>
+            <button id="btnDashTabDetail" type="button" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition">
+              Chi tiết từng lượt nộp
+            </button>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 flex-1 sm:flex-initial justify-end">
+            <input id="searchStudent" type="text" placeholder="Tìm theo họ tên học sinh..."
+              class="flex-1 sm:w-60 px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            <select id="filterClassSelect" class="px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <option value="all">Tất cả các lớp</option>
+            </select>
+          </div>
         </div>
 
-        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+        <div id="dashAvgTableWrap" class="overflow-x-auto border border-slate-200 rounded-xl">
+          <table class="w-full text-sm text-left">
+            <thead class="bg-indigo-50 text-indigo-950 text-xs uppercase font-bold">
+              <tr>
+                <th class="px-4 py-3">STT</th>
+                <th class="px-4 py-3">Họ và tên</th>
+                <th class="px-4 py-3">Lớp</th>
+                <th class="px-4 py-3 text-center">Số lần làm</th>
+                <th class="px-4 py-3">Điểm các lần làm</th>
+                <th class="px-4 py-3 text-center">Điểm TB (/10)</th>
+                <th class="px-4 py-3 text-center">Cao nhất</th>
+                <th class="px-4 py-3 text-center">Xếp loại TB</th>
+              </tr>
+            </thead>
+            <tbody id="studentAvgTableBody" class="divide-y divide-slate-200 bg-white"></tbody>
+          </table>
+        </div>
+
+        <div id="dashDetailTableWrap" class="hidden overflow-x-auto border border-slate-200 rounded-xl">
           <table class="w-full text-sm text-left">
             <thead class="bg-slate-100 text-slate-700 text-xs uppercase font-bold">
               <tr>
@@ -361,7 +394,7 @@
   </main>
 
   <script>
-    const DEFAULT_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbyZF3vVPYeXdqWhKopUpQJjnjZvBEd9Nb9lEbjBFwkmmheO7ykiCrgmXheNvL7NU4Q/exec';
+    const DEFAULT_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbwLkJd3Hu3LclTetKco1-lLsaKWqGFeO2BycESk7qzOb7t9VN_1CdRMWDGbUCweckc/exec';
 
     const QUESTIONS = [
   {
@@ -2511,7 +2544,7 @@
     const STORAGE_KEY = 'ly11_ck1_lythuyet_records_v1';
     const SEEN_KEY = 'ly11_ck1_lythuyet_seen_v1';
     const EXAM_QUESTION_COUNT = 30;
-    const WEBHOOK_KEY = 'ly11_ck1_lythuyet_webhook_v1';
+    const WEBHOOK_KEY = 'ly11_ck1_lythuyet_webhook_v2';
     const EXAM_DURATION_SEC = 30 * 60;
 
     let state = {
@@ -2945,6 +2978,62 @@
       syncScoreToSheets(record);
     }
 
+    let dashboardTab = 'avg';
+
+    function classifyScore(score) {
+      if (score >= 9.0) return 'Xuất sắc';
+      if (score >= 8.0) return 'Giỏi';
+      if (score >= 6.5) return 'Khá';
+      if (score >= 5.0) return 'Trung bình';
+      return 'Chưa đạt';
+    }
+
+    function getStudentSummaries(records) {
+      const map = new Map();
+      records.forEach(r => {
+        const key = (r.name || '').trim().toLowerCase() + '||' + (r.className || '').trim().toLowerCase();
+        if (!map.has(key)) {
+          map.set(key, { name: r.name, className: r.className, attempts: [] });
+        }
+        map.get(key).attempts.push(r);
+      });
+      return Array.from(map.values()).map(item => {
+        const sorted = item.attempts.slice().sort((a, b) => (a.attempt || 1) - (b.attempt || 1));
+        const count = sorted.length;
+        const sum = sorted.reduce((s, x) => s + Number(x.score || 0), 0);
+        const avgScore = count ? sum / count : 0;
+        const maxScore = count ? Math.max(...sorted.map(x => Number(x.score || 0))) : 0;
+        return {
+          name: item.name,
+          className: item.className,
+          attempts: sorted,
+          count,
+          avgScore,
+          maxScore,
+          avgGrade: classifyScore(avgScore)
+        };
+      });
+    }
+
+    function setDashboardTab(tab) {
+      dashboardTab = tab;
+      const btnAvg = document.getElementById('btnDashTabAvg');
+      const btnDetail = document.getElementById('btnDashTabDetail');
+      const wrapAvg = document.getElementById('dashAvgTableWrap');
+      const wrapDetail = document.getElementById('dashDetailTableWrap');
+      if (tab === 'avg') {
+        btnAvg.className = 'px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-indigo-600 text-white shadow-xs transition';
+        btnDetail.className = 'px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition';
+        wrapAvg.classList.remove('hidden');
+        wrapDetail.classList.add('hidden');
+      } else {
+        btnDetail.className = 'px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-indigo-600 text-white shadow-xs transition';
+        btnAvg.className = 'px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition';
+        wrapDetail.classList.remove('hidden');
+        wrapAvg.classList.add('hidden');
+      }
+    }
+
     function renderResultView() {
       const r = state.lastResult;
       if (!r) return;
@@ -2956,6 +3045,34 @@
       document.getElementById('resWrongCount').textContent = String(r.wrong);
       document.getElementById('resBlankCount').textContent = String(r.blank);
       document.getElementById('resTimeUsed').textContent = r.timeUsed;
+
+      const normName = (r.name || '').trim().toLowerCase();
+      const normCls = (r.className || '').trim().toLowerCase();
+      const myAttempts = state.records
+        .filter(x => (x.name || '').trim().toLowerCase() === normName && (x.className || '').trim().toLowerCase() === normCls)
+        .sort((a, b) => (a.attempt || 1) - (b.attempt || 1));
+      const myCount = myAttempts.length || 1;
+      const myAvg = myAttempts.length
+        ? myAttempts.reduce((s, x) => s + Number(x.score || 0), 0) / myAttempts.length
+        : r.score;
+
+      document.getElementById('resStudentAvg').textContent = myAvg.toFixed(2);
+      document.getElementById('resStudentAvgMeta').textContent = `Điểm TB (${myCount} lần làm)`;
+
+      const historyBar = document.getElementById('resAttemptHistoryBar');
+      if (myAttempts.length > 1) {
+        const pills = myAttempts.map(x =>
+          `<span class="px-2 py-0.5 rounded-md bg-white border border-indigo-200 text-indigo-900 font-semibold">Lần ${x.attempt || 1}: ${Number(x.score).toFixed(2)}</span>`
+        ).join('');
+        historyBar.innerHTML = `
+          <span class="font-bold text-indigo-900">Các lần làm của bạn:</span>
+          ${pills}
+          <span class="ml-auto font-extrabold text-indigo-800">Trung bình: ${myAvg.toFixed(2)} / 10 (${classifyScore(myAvg)})</span>
+        `;
+        historyBar.classList.remove('hidden');
+      } else {
+        historyBar.classList.add('hidden');
+      }
 
       setResultFilter('all');
     }
@@ -3064,6 +3181,31 @@
       document.getElementById('statMax').textContent = max.toFixed(2);
       document.getElementById('statPassRate').textContent = passRate + '%';
 
+      const summaries = getStudentSummaries(filtered);
+      const avgTbody = document.getElementById('studentAvgTableBody');
+      if (summaries.length === 0) {
+        avgTbody.innerHTML = '<tr><td colspan="8" class="px-4 py-8 text-center text-slate-400">Chưa có dữ liệu bài nộp nào. Khi học sinh làm nhiều lần, hệ thống sẽ tự động tính điểm trung bình các lần làm tại đây.</td></tr>';
+      } else {
+        avgTbody.innerHTML = summaries.map((s, i) => {
+          const scorePills = s.attempts.map(a =>
+            `<span class="inline-block px-2 py-0.5 mr-1 mb-1 rounded-md bg-slate-100 border border-slate-200 text-xs font-semibold text-slate-700">L${a.attempt || 1}: ${Number(a.score).toFixed(2)}</span>`
+          ).join('');
+          const avgCls = s.avgScore >= 8 ? 'text-emerald-600' : (s.avgScore >= 5 ? 'text-indigo-700' : 'text-red-600');
+          return `
+            <tr class="hover:bg-slate-50">
+              <td class="px-4 py-3 font-medium text-slate-500">${i + 1}</td>
+              <td class="px-4 py-3 font-semibold text-slate-900">${escapeHtml(s.name)}</td>
+              <td class="px-4 py-3"><span class="px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-700 font-semibold text-xs">${escapeHtml(s.className)}</span></td>
+              <td class="px-4 py-3 text-center font-bold text-slate-700">${s.count} lần</td>
+              <td class="px-4 py-3">${scorePills}</td>
+              <td class="px-4 py-3 text-center text-base font-extrabold ${avgCls}">${s.avgScore.toFixed(2)}</td>
+              <td class="px-4 py-3 text-center font-bold text-emerald-700">${s.maxScore.toFixed(2)}</td>
+              <td class="px-4 py-3 text-center text-xs font-semibold">${escapeHtml(s.avgGrade)}</td>
+            </tr>
+          `;
+        }).join('');
+      }
+
       const tbody = document.getElementById('recordsTableBody');
       if (filtered.length === 0) {
         tbody.innerHTML = '<tr><td colspan="9" class="px-4 py-8 text-center text-slate-400">Chưa có dữ liệu bài nộp nào. Học sinh hoàn thành bài thi sẽ tự động hiển thị tại đây và gửi về Google Sheets.</td></tr>';
@@ -3092,6 +3234,20 @@
         showToast('Chưa có dữ liệu điểm để xuất Excel.');
         return;
       }
+      const summaries = getStudentSummaries(state.records);
+      const summaryRows = summaries.map((s, idx) => `
+        <tr>
+          <td style="text-align:center;">${idx + 1}</td>
+          <td>${escapeHtml(s.name)}</td>
+          <td style="text-align:center;">${escapeHtml(s.className)}</td>
+          <td style="text-align:center;">${s.count}</td>
+          <td>${escapeHtml(s.attempts.map(a => `L${a.attempt || 1}: ${Number(a.score).toFixed(2)}`).join(' | '))}</td>
+          <td style="text-align:center;font-weight:bold;">${s.avgScore.toFixed(2)}</td>
+          <td style="text-align:center;">${s.maxScore.toFixed(2)}</td>
+          <td style="text-align:center;">${escapeHtml(s.avgGrade)}</td>
+        </tr>
+      `).join('');
+
       const rows = state.records.map((r, idx) => `
         <tr>
           <td style="text-align:center;">${idx + 1}</td>
@@ -3112,10 +3268,27 @@
               xmlns="http://www.w3.org/TR/REC-html40">
         <head><meta charset="UTF-8" /></head>
         <body>
-          <h3>BẢNG TỔNG HỢP ĐIỂM LÝ THUYẾT VẬT LÝ 11 – CUỐI KỲ I (30 CÂU)</h3>
+          <h3>BẢNG 1: ĐIỂM TRUNG BÌNH CÁC LẦN LÀM THEO HỌC SINH – VẬT LÝ 11 CUỐI KỲ I</h3>
           <table border="1" cellspacing="0" cellpadding="6">
             <thead>
               <tr style="background:#312e81;color:#ffffff;font-weight:bold;">
+                <th>STT</th>
+                <th>Họ và tên</th>
+                <th>Lớp</th>
+                <th>Số lần làm</th>
+                <th>Điểm các lần làm</th>
+                <th>Điểm TB (thang 10)</th>
+                <th>Điểm cao nhất</th>
+                <th>Xếp loại TB</th>
+              </tr>
+            </thead>
+            <tbody>${summaryRows}</tbody>
+          </table>
+          <br />
+          <h3>BẢNG 2: CHI TIẾT TỪNG LƯỢT NỘP BÀI (30 CÂU LÝ THUYẾT)</h3>
+          <table border="1" cellspacing="0" cellpadding="6">
+            <thead>
+              <tr style="background:#334155;color:#ffffff;font-weight:bold;">
                 <th>STT</th>
                 <th>Họ và tên</th>
                 <th>Lớp</th>
@@ -3259,6 +3432,8 @@
         setView('login');
       });
 
+      document.getElementById('btnDashTabAvg').addEventListener('click', () => setDashboardTab('avg'));
+      document.getElementById('btnDashTabDetail').addEventListener('click', () => setDashboardTab('detail'));
       document.getElementById('searchStudent').addEventListener('input', renderDashboard);
       document.getElementById('filterClassSelect').addEventListener('change', renderDashboard);
       document.getElementById('btnExportExcel').addEventListener('click', exportToExcel);
