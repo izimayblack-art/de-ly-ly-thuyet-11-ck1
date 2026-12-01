@@ -144,7 +144,7 @@
           <div class="flex items-center justify-between bg-indigo-50/70 border border-indigo-200 rounded-xl px-4 py-3">
             <div>
               <p class="text-sm font-semibold text-indigo-950">Tự động đảo trộn ngẫu nhiên câu hỏi &amp; đáp án</p>
-              <p class="text-xs text-indigo-700">Mỗi lượt làm bài đều xáo trộn thứ tự câu và phương án A/B/C/D</p>
+              <p class="text-xs text-indigo-700">Xáo trộn câu &amp; đáp án A/B/C/D · Mỗi câu chỉ được chọn 1 lần duy nhất (không đổi được)</p>
             </div>
             <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-indigo-100 text-indigo-800 border border-indigo-200 shrink-0">
               🔒 Luôn bật
@@ -2962,11 +2962,15 @@
 
       container.innerHTML = filtered.map(({ q, num }) => {
         const picked = state.answers[q.id];
+        const isLocked = Boolean(picked);
         const optsHtml = ['A', 'B', 'C', 'D'].map(letter => {
           const selected = picked === letter;
+          const lockedCls = isLocked
+            ? (selected ? 'option-selected cursor-not-allowed' : 'border-slate-200 bg-slate-50/70 opacity-60 cursor-not-allowed')
+            : 'border-slate-200 bg-white';
           return `
-            <button type="button" data-qid="${q.id}" data-opt="${letter}"
-              class="option-card w-full text-left flex items-start gap-3 p-3.5 rounded-xl border ${selected ? 'option-selected' : 'border-slate-200 bg-white'}">
+            <button type="button" data-qid="${q.id}" data-opt="${letter}" ${isLocked ? 'disabled' : ''}
+              class="option-card w-full text-left flex items-start gap-3 p-3.5 rounded-xl border ${lockedCls}">
               <span class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold shrink-0 ${selected ? 'bg-indigo-600 text-white' : 'bg-slate-100 text-slate-700'}">
                 ${letter}
               </span>
@@ -2978,9 +2982,12 @@
         return `
           <article id="qcard-${q.id}" class="bg-white rounded-2xl border border-slate-200 shadow-xs p-5">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
-              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-50 text-indigo-700">
-                Câu ${num}
-              </span>
+              <div class="flex items-center gap-2">
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-50 text-indigo-700">
+                  Câu ${num}
+                </span>
+                ${isLocked ? '<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-600 border border-slate-200">🔒 Đã chốt</span>' : ''}
+              </div>
               <span class="text-xs text-slate-400 font-medium">${q.lesson}</span>
             </div>
             <p class="text-sm sm:text-base font-semibold text-slate-900 leading-relaxed mb-4">${q.question}</p>
@@ -3522,6 +3529,7 @@
         if (!btn) return;
         const qid = Number(btn.dataset.qid);
         const opt = btn.dataset.opt;
+        if (state.answers[qid]) return;
         state.answers[qid] = opt;
         const matchedQ = state.activeQuestions.find(q => q.id === qid);
         if (matchedQ) {
