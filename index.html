@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Đề Thi Online Lý Thuyết Vật Lý 11 – Cuối Kỳ I (30 Câu)</title>
+  <title>Đề Thi Online Lý Thuyết Vật Lý 11 – Cuối Kỳ I (30 TN + 2 Đ/S)</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -111,15 +111,15 @@
           </div>
           <h2 class="text-2xl font-extrabold tracking-tight">Đề Ôn Tập Lý Thuyết Cuối Kỳ I – Vật Lý 11</h2>
           <p class="text-indigo-100 text-sm mt-1.5">
-            Trọn bộ ngân hàng 153 câu lý thuyết (Chương I &amp; Chương II) · Mỗi lượt thi rút ngẫu nhiên 30 câu hoàn toàn mới không trùng lượt trước · Làm được 5 lượt liên tiếp không trùng câu nào
+            Ngân hàng 153 câu Trắc nghiệm lý thuyết (Chương I &amp; II) + 40 câu Đúng/Sai theo ma trận KTCK I (20 câu Giao thoa sóng &amp; 20 câu Dao động điều hòa). Mỗi lượt thi rút ngẫu nhiên không trùng: <strong>30 câu Trắc nghiệm</strong> (8,0đ) + <strong>2 câu Đúng/Sai</strong> (1 câu Dạng 1 + 1 câu Dạng 2 · 2,0đ theo thang BGD&amp;ĐT 2025).
           </p>
         </div>
 
         <form id="loginForm" class="p-6 space-y-5">
           <div class="grid grid-cols-3 gap-3 text-center">
             <div class="bg-slate-50 border border-slate-200 rounded-xl p-3">
-              <div class="text-xl font-extrabold text-indigo-700">30</div>
-              <div class="text-xs text-slate-500 font-medium">Câu lý thuyết</div>
+              <div class="text-xl font-extrabold text-indigo-700">30 + 2</div>
+              <div class="text-xs text-slate-500 font-medium">TN (8đ) + Đ/S (2đ)</div>
             </div>
             <div class="bg-slate-50 border border-slate-200 rounded-xl p-3">
               <div class="text-xl font-extrabold text-blue-700">30'</div>
@@ -150,7 +150,7 @@
           <div class="flex items-center justify-between bg-indigo-50/70 border border-indigo-200 rounded-xl px-4 py-3">
             <div>
               <p class="text-sm font-semibold text-indigo-950">Tự động đảo trộn ngẫu nhiên câu hỏi &amp; đáp án</p>
-              <p class="text-xs text-indigo-700">Xáo trộn câu &amp; đáp án A/B/C/D · Mỗi câu chỉ được chọn 1 lần duy nhất (không đổi được)</p>
+              <p class="text-xs text-indigo-700">Xáo trộn câu &amp; đáp án A/B/C/D · Mỗi câu TN và từng ý Đúng/Sai chỉ được chọn 1 lần (không đổi được)</p>
             </div>
             <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-indigo-100 text-indigo-800 border border-indigo-200 shrink-0">
               🔒 Luôn bật
@@ -183,7 +183,7 @@
         <div class="flex flex-wrap items-center gap-x-5 gap-y-1 text-sm">
           <div><span class="text-slate-500">Học sinh:</span> <strong id="examStudentName" class="text-slate-900"></strong></div>
           <div><span class="text-slate-500">Lớp:</span> <strong id="examStudentClass" class="text-indigo-700"></strong></div>
-          <div><span class="text-slate-500">Đã làm:</span> <strong id="examProgressText" class="text-emerald-700">0/30</strong></div>
+          <div><span class="text-slate-500">Đã làm:</span> <strong id="examProgressText" class="text-emerald-700">0/30 TN · 0/8 ý Đ/S</strong></div>
         </div>
         <div class="flex flex-wrap items-center gap-2.5">
           <button id="btnToggleAiVoice" type="button" class="px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-800 font-semibold text-xs sm:text-sm transition">
@@ -201,7 +201,9 @@
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         <div class="lg:col-span-8 xl:col-span-9 space-y-4">
           <div class="flex flex-wrap items-center gap-2 mb-1">
-            <button type="button" data-filter="all" class="exam-filter-btn px-3 py-1.5 text-xs font-semibold rounded-lg bg-indigo-600 text-white">Tất cả (30)</button>
+            <button type="button" data-filter="all" class="exam-filter-btn px-3 py-1.5 text-xs font-semibold rounded-lg bg-indigo-600 text-white">Tất cả (32)</button>
+            <button type="button" data-filter="mc" class="exam-filter-btn px-3 py-1.5 text-xs font-semibold rounded-lg bg-white border border-slate-200 text-slate-700 hover:bg-slate-100">Phần I · TN (30)</button>
+            <button type="button" data-filter="tf" class="exam-filter-btn px-3 py-1.5 text-xs font-semibold rounded-lg bg-white border border-slate-200 text-slate-700 hover:bg-slate-100">Phần II · Đúng/Sai (2)</button>
             <button type="button" data-filter="ch1" class="exam-filter-btn px-3 py-1.5 text-xs font-semibold rounded-lg bg-white border border-slate-200 text-slate-700 hover:bg-slate-100">Chương I – Dao động</button>
             <button type="button" data-filter="ch2" class="exam-filter-btn px-3 py-1.5 text-xs font-semibold rounded-lg bg-white border border-slate-200 text-slate-700 hover:bg-slate-100">Chương II – Sóng</button>
             <button type="button" data-filter="unanswered" class="exam-filter-btn px-3 py-1.5 text-xs font-semibold rounded-lg bg-white border border-slate-200 text-slate-700 hover:bg-slate-100">Chưa làm</button>
@@ -210,8 +212,10 @@
         </div>
 
         <aside class="lg:col-span-4 xl:col-span-3 lg:sticky lg:top-20 bg-white rounded-2xl border border-slate-200 shadow-sm p-4">
-          <h3 class="text-sm font-bold text-slate-900 mb-3">Danh sách câu hỏi</h3>
+          <h3 class="text-sm font-bold text-slate-900 mb-2">Phần I · Trắc nghiệm (30 câu)</h3>
           <div id="questionNavGrid" class="grid grid-cols-6 sm:grid-cols-10 lg:grid-cols-5 gap-2 mb-4"></div>
+          <h3 class="text-sm font-bold text-teal-900 mb-2 pt-3 border-t border-slate-100">Phần II · Đúng / Sai (2 câu)</h3>
+          <div id="tfNavGrid" class="grid grid-cols-2 gap-2 mb-4"></div>
           <div class="flex items-center justify-between text-xs text-slate-500 pt-3 border-t border-slate-100">
             <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-indigo-600 inline-block"></span> Đã chọn</span>
             <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-slate-100 border border-slate-300 inline-block"></span> Chưa chọn</span>
@@ -264,20 +268,22 @@
             <div id="resStudentAvgMeta" class="text-xs text-indigo-700 font-semibold">Điểm TB (1 lần)</div>
           </div>
         </div>
+        <div id="resPartBreakdownBar" class="px-5 py-3 border-b border-slate-200 bg-teal-50/50 text-xs sm:text-sm text-slate-800 flex flex-wrap items-center gap-3"></div>
         <div id="resAttemptHistoryBar" class="hidden px-5 py-3 border-b border-slate-200 bg-indigo-50/40 text-xs sm:text-sm text-slate-700 flex flex-wrap items-center gap-2"></div>
 
         <div class="p-4 flex flex-wrap items-center justify-between gap-3">
           <div class="flex flex-wrap gap-2">
-            <button type="button" data-res-filter="all" class="res-filter-btn px-3 py-1.5 text-xs font-semibold rounded-lg bg-indigo-600 text-white">Tất cả (30)</button>
-            <button type="button" data-res-filter="wrong" class="res-filter-btn px-3 py-1.5 text-xs font-semibold rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200">Chỉ xem câu sai / bỏ trống</button>
-            <button type="button" data-res-filter="correct" class="res-filter-btn px-3 py-1.5 text-xs font-semibold rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200">Chỉ xem câu đúng</button>
+            <button type="button" data-res-filter="all" class="res-filter-btn px-3 py-1.5 text-xs font-semibold rounded-lg bg-indigo-600 text-white">Tất cả (32)</button>
+            <button type="button" data-res-filter="tf" class="res-filter-btn px-3 py-1.5 text-xs font-semibold rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200">Phần II · Đúng/Sai (2)</button>
+            <button type="button" data-res-filter="wrong" class="res-filter-btn px-3 py-1.5 text-xs font-semibold rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200">Câu sai / chưa trọn điểm</button>
+            <button type="button" data-res-filter="correct" class="res-filter-btn px-3 py-1.5 text-xs font-semibold rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200">Câu đúng trọn vẹn</button>
           </div>
           <div class="flex flex-wrap gap-2">
             <button id="btnGoDashboardFromResult" type="button" class="px-4 py-2 rounded-xl bg-indigo-50 text-indigo-700 border border-indigo-200 hover:bg-indigo-100 text-xs sm:text-sm font-semibold transition">
               Xem bảng điểm &amp; Xuất Excel
             </button>
             <button id="btnRetakeSameStudent" type="button" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold shadow-sm transition">
-              Làm lại (30 câu mới hoàn toàn)
+              Làm lại (30 TN + 2 Đ/S mới)
             </button>
             <button id="btnNewStudent" type="button" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-semibold transition">
               Học sinh khác làm bài
@@ -2568,7 +2574,10 @@
 ];
 
     const STORAGE_KEY = 'ly11_ck1_lythuyet_records_v1';
+    const TF_QUESTIONS = [{"id": "tf11_q1_1", "qtype": "q1", "chapter": "ch2", "lesson": "Dạng Câu 1 · Giao thoa sóng (u₁, u₂ cùng pha)", "stem": "Trong thí nghiệm giao thoa sóng trên mặt nước với hai nguồn kết hợp S<sub>1</sub>, S<sub>2</sub> dao động cùng pha theo phương trình u<sub>1</sub> = u<sub>2</sub> = 2cos(40πt) (cm). Tại điểm M trên mặt nước có khoảng cách đến hai nguồn lần lượt là d<sub>1</sub> = 16,0 cm và d<sub>2</sub> = 22,0 cm là một cực đại giao thoa, giữa M và đường trung trực của S<sub>1</sub>S<sub>2</sub> có 2 dãy cực đại khác.", "statements": ["Hai nguồn S<sub>1</sub>, S<sub>2</sub> là hai nguồn kết hợp vì chúng dao động cùng tần số và có hiệu số pha không đổi theo thời gian.", "Đường trung trực của đoạn thẳng S<sub>1</sub>S<sub>2</sub> là tập hợp các điểm dao động với biên độ cực tiểu bằng 0.", "Tốc độ truyền sóng trên mặt nước là 40,0 cm/s.", "Khoảng cách giữa 5 cực đại liên tiếp trên đoạn thẳng nối hai nguồn là 5,00 cm."], "answers": [true, false, true, false], "explanation": "a) Đúng; b) Sai (theo lí thuyết giao thoa sóng cơ hai nguồn cùng pha). c) Vì M là cực đại và giữa M với đường trung trực có 2 cực đại khác nên d₂ − d₁ = 3λ ⇒ λ = 6 / 3 = 2 cm. Tốc độ truyền sóng v = λ·f = 2 × 20 = 40 cm/s ⇒ Đúng. d) Khoảng cách giữa 5 cực đại liên tiếp: L = (5 − 1)·λ/2 = 4 × 1 = 4 cm ⇒ Sai."}, {"id": "tf11_q1_2", "qtype": "q1", "chapter": "ch2", "lesson": "Dạng Câu 1 · Giao thoa sóng (u₁, u₂ cùng pha)", "stem": "Trên mặt thoáng chất lỏng có hai nguồn sóng kết hợp S<sub>1</sub>, S<sub>2</sub> dao động cùng pha với tần số f = 25,0 Hz và biên độ mỗi nguồn là 3,0 cm. Điểm M cách S<sub>1</sub>, S<sub>2</sub> lần lượt d<sub>1</sub> = 18,0 cm và d<sub>2</sub> = 23,0 cm là cực tiểu giao thoa, giữa M và đường trung trực của S<sub>1</sub>S<sub>2</sub> có 2 dãy cực đại khác.", "statements": ["Biên độ dao động của các phần tử tại vị trí cực đại giao thoa là 6,0 cm.", "Tại các điểm cực tiểu giao thoa, hai sóng truyền từ hai nguồn tới dao động ngược pha nhau.", "Tốc độ truyền sóng trên mặt nước là 50,0 cm/s.", "Khoảng cách giữa 4 cực tiểu liên tiếp trên đoạn thẳng nối hai nguồn là 3,00 cm."], "answers": [true, true, true, true], "explanation": "a) Đúng; b) Đúng (theo lí thuyết giao thoa sóng cơ hai nguồn cùng pha). c) Vì M là cực tiểu và giữa M với đường trung trực có 2 cực đại khác nên d₂ − d₁ = 2,5λ ⇒ λ = 5 / 2,5 = 2 cm. Tốc độ truyền sóng v = λ·f = 2 × 25 = 50 cm/s ⇒ Đúng. d) Khoảng cách giữa 4 cực tiểu liên tiếp: L = (4 − 1)·λ/2 = 3 × 1 = 3 cm ⇒ Đúng."}, {"id": "tf11_q1_3", "qtype": "q1", "chapter": "ch2", "lesson": "Dạng Câu 1 · Giao thoa sóng (u₁, u₂ cùng pha)", "stem": "Thực hiện giao thoa sóng cơ trên mặt nước với hai nguồn S<sub>1</sub>, S<sub>2</sub> dao động cùng pha theo phương trình u<sub>1</sub> = u<sub>2</sub> = 4cos(20πt) (mm). Điểm M trên mặt nước cách hai nguồn d<sub>1</sub> = 15,0 cm và d<sub>2</sub> = 27,0 cm dao động với biên độ cực đại, giữa M và đường trung trực của S<sub>1</sub>S<sub>2</sub> có 3 dãy cực đại khác.", "statements": ["Tại các điểm nằm trên đường trung trực của S<sub>1</sub>S<sub>2</sub>, hai sóng truyền tới luôn cùng pha với nhau.", "Các đường cực đại và cực tiểu giao thoa đều là các đường thẳng song song cách đều nhau.", "Tốc độ truyền sóng trên mặt nước là 40,0 cm/s.", "Khoảng cách ngắn nhất giữa một cực đại và một cực tiểu trên đoạn thẳng nối hai nguồn là 0,75 cm."], "answers": [true, false, false, true], "explanation": "a) Đúng; b) Sai (theo lí thuyết giao thoa sóng cơ hai nguồn cùng pha). c) Vì M là cực đại và giữa M với đường trung trực có 3 cực đại khác nên d₂ − d₁ = 4λ ⇒ λ = 12 / 4 = 3 cm. Tốc độ truyền sóng v = λ·f = 3 × 10 = 30 cm/s ⇒ Sai. d) Khoảng cách ngắn nhất giữa một cực đại và một cực tiểu liên tiếp: L = λ/4 = 3/4 = 0,75 cm ⇒ Đúng."}, {"id": "tf11_q1_4", "qtype": "q1", "chapter": "ch2", "lesson": "Dạng Câu 1 · Giao thoa sóng (u₁, u₂ cùng pha)", "stem": "Trong thí nghiệm giao thoa sóng nước, hai nguồn kết hợp S<sub>1</sub>, S<sub>2</sub> dao động cùng pha với tốc độ truyền sóng trên mặt nước là v = 60,0 cm/s. Điểm M có d<sub>1</sub> = 20,0 cm và d<sub>2</sub> = 29,0 cm là một cực đại giao thoa, giữa M và đường trung trực của S<sub>1</sub>S<sub>2</sub> có 2 dãy cực đại khác.", "statements": ["Hiện tượng giao thoa sóng chỉ xảy ra khi hai sóng gặp nhau là hai sóng kết hợp.", "Hiệu đường đi từ hai nguồn tới một điểm cực đại giao thoa thỏa mãn d<sub>2</sub> − d<sub>1</sub> = (k + 0,5)λ với k ∈ Z.", "Tần số dao động của hai nguồn sóng là 20,0 Hz.", "Khoảng cách giữa 6 cực đại liên tiếp trên đoạn thẳng nối hai nguồn là 7,50 cm."], "answers": [true, false, true, true], "explanation": "a) Đúng; b) Sai (theo lí thuyết giao thoa sóng cơ hai nguồn cùng pha). c) Ta có d₂ − d₁ = 3λ ⇒ λ = 9 / 3 = 3 cm. Tần số f = v / λ = 60 / 3 = 20 Hz ⇒ Đúng. d) Khoảng cách giữa 6 cực đại liên tiếp: L = (6 − 1)·λ/2 = 5 × 1,5 = 7,5 cm ⇒ Đúng."}, {"id": "tf11_q1_5", "qtype": "q1", "chapter": "ch2", "lesson": "Dạng Câu 1 · Giao thoa sóng (u₁, u₂ cùng pha)", "stem": "Hai nguồn sóng kết hợp S<sub>1</sub>, S<sub>2</sub> trên mặt nước dao động cùng pha theo phương trình u<sub>1</sub> = u<sub>2</sub> = A cos(50πt) (cm). Tại điểm M có d<sub>1</sub> = 14,5 cm và d<sub>2</sub> = 20,1 cm là một cực tiểu giao thoa, giữa M và đường trung trực của S<sub>1</sub>S<sub>2</sub> có 3 dãy cực đại khác.", "statements": ["Khi hai sóng kết hợp gặp nhau, năng lượng sóng bị triệt tiêu hoàn toàn tại mọi điểm trong vùng giao thoa.", "Trên đoạn thẳng nối hai nguồn, các điểm cực đại và cực tiểu nằm xen kẽ và cách đều nhau.", "Tốc độ truyền sóng trên mặt nước là 40,0 cm/s.", "Khoảng cách giữa 5 cực tiểu liên tiếp trên đoạn thẳng nối hai nguồn là 4,00 cm."], "answers": [false, true, true, false], "explanation": "a) Sai; b) Đúng (theo lí thuyết giao thoa sóng cơ hai nguồn cùng pha). c) Vì M là cực tiểu và giữa M với đường trung trực có 3 cực đại khác nên d₂ − d₁ = 3,5λ ⇒ λ = 5,6 / 3,5 = 1,6 cm. Tốc độ truyền sóng v = λ·f = 1,6 × 25 = 40 cm/s ⇒ Đúng. d) Khoảng cách giữa 5 cực tiểu liên tiếp: L = (5 − 1)·λ/2 = 4 × 0,8 = 3,2 cm ⇒ Sai."}, {"id": "tf11_q1_6", "qtype": "q1", "chapter": "ch2", "lesson": "Dạng Câu 1 · Giao thoa sóng (u₁, u₂ cùng pha)", "stem": "Ở mặt chất lỏng có hai nguồn kết hợp S<sub>1</sub>, S<sub>2</sub> dao động cùng pha với tốc độ truyền sóng là v = 48,0 cm/s. Điểm M cách S<sub>1</sub>, S<sub>2</sub> các khoảng d<sub>1</sub> = 12,0 cm và d<sub>2</sub> = 19,2 cm là cực tiểu giao thoa, giữa M và đường trung trực của S<sub>1</sub>S<sub>2</sub> có 4 dãy cực đại khác.", "statements": ["Tại điểm M, phần tử chất lỏng hầu như đứng yên (biên độ cực tiểu bằng 0).", "Nếu tăng tần số dao động của hai nguồn (giữ nguyên tốc độ truyền sóng) thì khoảng cách giữa hai cực đại liên tiếp trên S<sub>1</sub>S<sub>2</sub> tăng lên.", "Tần số dao động của hai nguồn sóng là 25,0 Hz.", "Khoảng cách giữa 7 cực đại liên tiếp trên đoạn thẳng nối hai nguồn là 4,80 cm."], "answers": [true, false, false, true], "explanation": "a) Đúng; b) Sai (theo lí thuyết giao thoa sóng cơ hai nguồn cùng pha). c) Ta có d₂ − d₁ = 4,5λ ⇒ λ = 7,2 / 4,5 = 1,6 cm. Tần số f = v / λ = 48 / 1,6 = 30 Hz ⇒ Sai. d) Khoảng cách giữa 7 cực đại liên tiếp: L = (7 − 1)·λ/2 = 6 × 0,8 = 4,8 cm ⇒ Đúng."}, {"id": "tf11_q1_7", "qtype": "q1", "chapter": "ch2", "lesson": "Dạng Câu 1 · Giao thoa sóng (u₁, u₂ cùng pha)", "stem": "Trong thí nghiệm giao thoa sóng trên mặt nước, hai nguồn S<sub>1</sub>, S<sub>2</sub> dao động cùng pha theo phương trình u<sub>1</sub> = u<sub>2</sub> = 2,5cos(30πt) (mm). Điểm M có d<sub>1</sub> = 19,0 cm và d<sub>2</sub> = 29,0 cm là cực đại giao thoa, giữa M và đường trung trực của S<sub>1</sub>S<sub>2</sub> có 4 dãy cực đại khác.", "statements": ["Biên độ cực đại của phần tử nước tại M là 5,0 mm.", "Điểm M nằm trên đường cực đại giao thoa bậc 4 kể từ đường trung trực.", "Tốc độ truyền sóng trên mặt nước là 30,0 cm/s.", "Trên đoạn thẳng nối hai nguồn, khoảng cách từ một cực đại đến cực tiểu thứ 3 liên tiếp kể từ nó là 2,50 cm."], "answers": [true, false, true, true], "explanation": "a) Đúng; b) Sai (theo lí thuyết giao thoa sóng cơ hai nguồn cùng pha). c) Vì M là cực đại và giữa M với đường trung trực có 4 cực đại khác nên d₂ − d₁ = 5λ ⇒ λ = 10 / 5 = 2 cm. Tốc độ truyền sóng v = λ·f = 2 × 15 = 30 cm/s ⇒ Đúng. d) Khoảng cách từ một cực đại đến cực tiểu thứ 3 liên tiếp: L = (2·3 − 1)·λ/4 = 5 × 0,5 = 2,5 cm ⇒ Đúng."}, {"id": "tf11_q1_8", "qtype": "q1", "chapter": "ch2", "lesson": "Dạng Câu 1 · Giao thoa sóng (u₁, u₂ cùng pha)", "stem": "Hai nguồn sóng kết hợp S<sub>1</sub>, S<sub>2</sub> trên mặt nước dao động cùng pha với tần số f = 40,0 Hz. Tại điểm M có d<sub>1</sub> = 17,5 cm và d<sub>2</sub> = 21,7 cm là một cực tiểu giao thoa, giữa M và đường trung trực của S<sub>1</sub>S<sub>2</sub> có 1 dãy cực đại khác.", "statements": ["Trên mặt nước, tập hợp các điểm cực đại giao thoa (trừ đường trung trực) là các nhánh hypebol nhận S<sub>1</sub>, S<sub>2</sub> làm tiêu điểm.", "Khoảng cách giữa hai cực tiểu liên tiếp trên đoạn thẳng nối hai nguồn bằng một bước sóng λ.", "Tốc độ truyền sóng trên mặt nước là 96,0 cm/s.", "Khoảng cách giữa 6 cực tiểu liên tiếp trên đoạn thẳng nối hai nguồn là 7,00 cm."], "answers": [true, false, false, true], "explanation": "a) Đúng; b) Sai (theo lí thuyết giao thoa sóng cơ hai nguồn cùng pha). c) Vì M là cực tiểu và giữa M với đường trung trực có 1 cực đại khác nên d₂ − d₁ = 1,5λ ⇒ λ = 4,2 / 1,5 = 2,8 cm. Tốc độ truyền sóng v = λ·f = 2,8 × 40 = 112 cm/s ⇒ Sai. d) Khoảng cách giữa 6 cực tiểu liên tiếp: L = (6 − 1)·λ/2 = 5 × 1,4 = 7 cm ⇒ Đúng."}, {"id": "tf11_q1_9", "qtype": "q1", "chapter": "ch2", "lesson": "Dạng Câu 1 · Giao thoa sóng (u₁, u₂ cùng pha)", "stem": "Cho hai nguồn sóng cơ S<sub>1</sub>, S<sub>2</sub> trên mặt nước dao động cùng pha với tốc độ truyền sóng v = 90,0 cm/s. Điểm M cách S<sub>1</sub>, S<sub>2</sub> lần lượt d<sub>1</sub> = 21,0 cm và d<sub>2</sub> = 33,0 cm là cực đại giao thoa, giữa M và đường trung trực của S<sub>1</sub>S<sub>2</sub> có 3 dãy cực đại khác.", "statements": ["Hiện tượng giao thoa là một tính chất đặc trưng của sóng.", "Hai nguồn S<sub>1</sub>, S<sub>2</sub> dao động cùng pha nên trung điểm O của đoạn S<sub>1</sub>S<sub>2</sub> luôn là điểm cực đại giao thoa.", "Tần số dao động của hai nguồn sóng là 30,0 Hz.", "Khoảng cách giữa 8 cực đại liên tiếp trên đoạn thẳng nối hai nguồn là 12,0 cm."], "answers": [true, true, true, false], "explanation": "a) Đúng; b) Đúng (theo lí thuyết giao thoa sóng cơ hai nguồn cùng pha). c) Ta có d₂ − d₁ = 4λ ⇒ λ = 12 / 4 = 3 cm. Tần số f = v / λ = 90 / 3 = 30 Hz ⇒ Đúng. d) Khoảng cách giữa 8 cực đại liên tiếp: L = (8 − 1)·λ/2 = 7 × 1,5 = 10,5 cm ⇒ Sai."}, {"id": "tf11_q1_10", "qtype": "q1", "chapter": "ch2", "lesson": "Dạng Câu 1 · Giao thoa sóng (u₁, u₂ cùng pha)", "stem": "Trong thí nghiệm giao thoa sóng trên mặt nước, hai nguồn S<sub>1</sub>, S<sub>2</sub> dao động cùng pha theo phương trình u<sub>1</sub> = u<sub>2</sub> = 3cos(60πt) (mm). Tại điểm M có d<sub>1</sub> = 13,0 cm và d<sub>2</sub> = 20,0 cm là một cực tiểu giao thoa, giữa M và đường trung trực của S<sub>1</sub>S<sub>2</sub> có 3 dãy cực đại khác.", "statements": ["Tần số dao động của mỗi nguồn sóng là 60,0 Hz.", "Tại điểm M, hiệu đường đi của hai sóng thỏa mãn d<sub>2</sub> − d<sub>1</sub> = 3,5λ.", "Tốc độ truyền sóng trên mặt nước là 60,0 cm/s.", "Khoảng cách ngắn nhất giữa một cực đại và một cực tiểu trên đoạn thẳng nối hai nguồn là 1,00 cm."], "answers": [false, true, true, false], "explanation": "a) Sai; b) Đúng (theo lí thuyết giao thoa sóng cơ hai nguồn cùng pha). c) Vì M là cực tiểu và giữa M với đường trung trực có 3 cực đại khác nên d₂ − d₁ = 3,5λ ⇒ λ = 7 / 3,5 = 2 cm. Tốc độ truyền sóng v = λ·f = 2 × 30 = 60 cm/s ⇒ Đúng. d) Khoảng cách ngắn nhất giữa một cực đại và một cực tiểu liên tiếp: L = λ/4 = 2/4 = 0,5 cm ⇒ Sai."}, {"id": "tf11_q1_11", "qtype": "q1", "chapter": "ch2", "lesson": "Dạng Câu 1 · Giao thoa sóng (u₁, u₂ cùng pha)", "stem": "Trên mặt thoáng chất lỏng, hai nguồn kết hợp S<sub>1</sub>, S<sub>2</sub> dao động cùng pha với tần số f = 16,0 Hz. Điểm M có d<sub>1</sub> = 18,0 cm và d<sub>2</sub> = 25,5 cm là cực đại giao thoa, giữa M và đường trung trực của S<sub>1</sub>S<sub>2</sub> có 2 dãy cực đại khác.", "statements": ["Độ lệch pha của hai sóng kết hợp truyền tới một điểm cực đại luôn là số chẵn lần π (Δφ = 2kπ).", "Khi truyền qua nhau, hai sóng kết hợp làm biến dạng nhau và thay đổi hướng truyền sau khi gặp nhau.", "Tốc độ truyền sóng trên mặt nước là 40,0 cm/s.", "Khoảng cách giữa 5 cực đại liên tiếp trên đoạn thẳng nối hai nguồn là 5,00 cm."], "answers": [true, false, true, true], "explanation": "a) Đúng; b) Sai (theo lí thuyết giao thoa sóng cơ hai nguồn cùng pha). c) Vì M là cực đại và giữa M với đường trung trực có 2 cực đại khác nên d₂ − d₁ = 3λ ⇒ λ = 7,5 / 3 = 2,5 cm. Tốc độ truyền sóng v = λ·f = 2,5 × 16 = 40 cm/s ⇒ Đúng. d) Khoảng cách giữa 5 cực đại liên tiếp: L = (5 − 1)·λ/2 = 4 × 1,25 = 5 cm ⇒ Đúng."}, {"id": "tf11_q1_12", "qtype": "q1", "chapter": "ch2", "lesson": "Dạng Câu 1 · Giao thoa sóng (u₁, u₂ cùng pha)", "stem": "Hai nguồn sóng nước S<sub>1</sub>, S<sub>2</sub> dao động cùng pha với tốc độ truyền sóng trên mặt nước là v = 50,0 cm/s. Điểm M cách S<sub>1</sub> và S<sub>2</sub> lần lượt d<sub>1</sub> = 16,5 cm và d<sub>2</sub> = 21,5 cm là cực tiểu giao thoa, giữa M và đường trung trực của S<sub>1</sub>S<sub>2</sub> có 2 dãy cực đại khác.", "statements": ["Trên đoạn thẳng nối hai nguồn, khoảng cách ngắn nhất từ một cực đại đến một cực tiểu là λ/4.", "Số cực đại giao thoa trên đoạn thẳng nối hai nguồn luôn là một số chẵn.", "Tần số dao động của hai nguồn sóng là 25,0 Hz.", "Khoảng cách giữa 7 cực tiểu liên tiếp trên đoạn thẳng nối hai nguồn là 7,00 cm."], "answers": [true, false, true, false], "explanation": "a) Đúng; b) Sai (theo lí thuyết giao thoa sóng cơ hai nguồn cùng pha). c) Ta có d₂ − d₁ = 2,5λ ⇒ λ = 5 / 2,5 = 2 cm. Tần số f = v / λ = 50 / 2 = 25 Hz ⇒ Đúng. d) Khoảng cách giữa 7 cực tiểu liên tiếp: L = (7 − 1)·λ/2 = 6 × 1 = 6 cm ⇒ Sai."}, {"id": "tf11_q1_13", "qtype": "q1", "chapter": "ch2", "lesson": "Dạng Câu 1 · Giao thoa sóng (u₁, u₂ cùng pha)", "stem": "Trong thí nghiệm giao thoa sóng nước với hai nguồn S<sub>1</sub>, S<sub>2</sub> dao động cùng pha theo phương trình u<sub>1</sub> = u<sub>2</sub> = 2cos(36πt) (cm). Tại điểm M có d<sub>1</sub> = 20,0 cm và d<sub>2</sub> = 34,4 cm là một cực đại giao thoa, giữa M và đường trung trực của S<sub>1</sub>S<sub>2</sub> có 5 dãy cực đại khác.", "statements": ["Giữa hai cực đại liên tiếp trên đoạn thẳng nối hai nguồn có đúng một cực tiểu giao thoa.", "Biên độ dao động tổng hợp tại điểm cực tiểu luôn bằng 4,0 cm.", "Tốc độ truyền sóng trên mặt nước là 54,0 cm/s.", "Khoảng cách giữa 4 cực đại liên tiếp trên đoạn thẳng nối hai nguồn là 3,60 cm."], "answers": [true, false, false, true], "explanation": "a) Đúng; b) Sai (theo lí thuyết giao thoa sóng cơ hai nguồn cùng pha). c) Vì M là cực đại và giữa M với đường trung trực có 5 cực đại khác nên d₂ − d₁ = 6λ ⇒ λ = 14,4 / 6 = 2,4 cm. Tốc độ truyền sóng v = λ·f = 2,4 × 18 = 43,2 cm/s ⇒ Sai. d) Khoảng cách giữa 4 cực đại liên tiếp: L = (4 − 1)·λ/2 = 3 × 1,2 = 3,6 cm ⇒ Đúng."}, {"id": "tf11_q1_14", "qtype": "q1", "chapter": "ch2", "lesson": "Dạng Câu 1 · Giao thoa sóng (u₁, u₂ cùng pha)", "stem": "Hai nguồn kết hợp S<sub>1</sub>, S<sub>2</sub> trên mặt nước dao động cùng pha với tốc độ truyền sóng v = 72,0 cm/s. Điểm M có d<sub>1</sub> = 15,0 cm và d<sub>2</sub> = 22,2 cm là cực đại giao thoa, giữa M và đường trung trực của S<sub>1</sub>S<sub>2</sub> có 1 dãy cực đại khác.", "statements": ["Vì giữa M và đường trung trực có 1 dãy cực đại nên M thuộc đường cực đại bậc 2.", "Khi hai nguồn dao động cùng pha, số điểm cực tiểu trên đoạn nối hai nguồn luôn là số lẻ.", "Tần số dao động của hai nguồn sóng là 20,0 Hz.", "Trên đoạn thẳng nối hai nguồn, khoảng cách từ một cực đại đến cực tiểu thứ 2 liên tiếp kể từ nó là 2,70 cm."], "answers": [true, false, true, true], "explanation": "a) Đúng; b) Sai (theo lí thuyết giao thoa sóng cơ hai nguồn cùng pha). c) Ta có d₂ − d₁ = 2λ ⇒ λ = 7,2 / 2 = 3,6 cm. Tần số f = v / λ = 72 / 3,6 = 20 Hz ⇒ Đúng. d) Khoảng cách từ một cực đại đến cực tiểu thứ 2 liên tiếp: L = (2·2 − 1)·λ/4 = 3 × 0,9 = 2,7 cm ⇒ Đúng."}, {"id": "tf11_q1_15", "qtype": "q1", "chapter": "ch2", "lesson": "Dạng Câu 1 · Giao thoa sóng (u₁, u₂ cùng pha)", "stem": "Ở mặt nước có hai nguồn sóng kết hợp S<sub>1</sub>, S<sub>2</sub> dao động cùng pha theo phương trình u<sub>1</sub> = u<sub>2</sub> = 5cos(24πt) (mm). Tại điểm M có d<sub>1</sub> = 17,0 cm và d<sub>2</sub> = 25,1 cm là cực tiểu giao thoa, giữa M và đường trung trực của S<sub>1</sub>S<sub>2</sub> có 4 dãy cực đại khác.", "statements": ["Tần số của sóng truyền trên mặt nước là 12,0 Hz.", "Tại các điểm cực đại giao thoa, độ lệch pha của hai sóng thành phần bằng (2k + 1)π.", "Tốc độ truyền sóng trên mặt nước là 21,6 cm/s.", "Khoảng cách giữa 6 cực tiểu liên tiếp trên đoạn thẳng nối hai nguồn là 4,50 cm."], "answers": [true, false, true, true], "explanation": "a) Đúng; b) Sai (theo lí thuyết giao thoa sóng cơ hai nguồn cùng pha). c) Vì M là cực tiểu và giữa M với đường trung trực có 4 cực đại khác nên d₂ − d₁ = 4,5λ ⇒ λ = 8,1 / 4,5 = 1,8 cm. Tốc độ truyền sóng v = λ·f = 1,8 × 12 = 21,6 cm/s ⇒ Đúng. d) Khoảng cách giữa 6 cực tiểu liên tiếp: L = (6 − 1)·λ/2 = 5 × 0,9 = 4,5 cm ⇒ Đúng."}, {"id": "tf11_q1_16", "qtype": "q1", "chapter": "ch2", "lesson": "Dạng Câu 1 · Giao thoa sóng (u₁, u₂ cùng pha)", "stem": "Trong thí nghiệm giao thoa sóng cơ trên mặt nước, hai nguồn S<sub>1</sub>, S<sub>2</sub> dao động cùng pha với tốc độ truyền sóng v = 80,0 cm/s. Điểm M có d<sub>1</sub> = 14,0 cm và d<sub>2</sub> = 24,0 cm là cực đại giao thoa, giữa M và đường trung trực của S<sub>1</sub>S<sub>2</sub> có 4 dãy cực đại khác.", "statements": ["Bước sóng là khoảng cách ngắn nhất giữa hai điểm dao động cùng pha trên cùng một phương truyền sóng.", "Trên đoạn thẳng S<sub>1</sub>S<sub>2</sub>, khoảng cách giữa 2 cực đại liên tiếp bằng đúng một bước sóng.", "Tần số dao động của hai nguồn sóng là 32,0 Hz.", "Khoảng cách giữa 9 cực đại liên tiếp trên đoạn thẳng nối hai nguồn là 8,00 cm."], "answers": [true, false, false, true], "explanation": "a) Đúng; b) Sai (theo lí thuyết giao thoa sóng cơ hai nguồn cùng pha). c) Ta có d₂ − d₁ = 5λ ⇒ λ = 10 / 5 = 2 cm. Tần số f = v / λ = 80 / 2 = 40 Hz ⇒ Sai. d) Khoảng cách giữa 9 cực đại liên tiếp: L = (9 − 1)·λ/2 = 8 × 1 = 8 cm ⇒ Đúng."}, {"id": "tf11_q1_17", "qtype": "q1", "chapter": "ch2", "lesson": "Dạng Câu 1 · Giao thoa sóng (u₁, u₂ cùng pha)", "stem": "Hai nguồn kết hợp S<sub>1</sub>, S<sub>2</sub> trên mặt chất lỏng dao động cùng pha với tần số f = 15,0 Hz. Điểm M có d<sub>1</sub> = 19,5 cm và d<sub>2</sub> = 24,75 cm là cực tiểu giao thoa, giữa M và đường trung trực của S<sub>1</sub>S<sub>2</sub> có 1 dãy cực đại khác.", "statements": ["M là cực tiểu giao thoa thứ 2 kể từ đường trung trực của S<sub>1</sub>S<sub>2</sub>.", "Tại mọi điểm nằm trên đường trung trực của S<sub>1</sub>S<sub>2</sub>, hai sóng truyền tới luôn triệt tiêu lẫn nhau.", "Tốc độ truyền sóng trên mặt nước là 52,5 cm/s.", "Khoảng cách ngắn nhất giữa một cực đại và một cực tiểu trên đoạn thẳng nối hai nguồn là 0,88 cm."], "answers": [true, false, true, true], "explanation": "a) Đúng; b) Sai (theo lí thuyết giao thoa sóng cơ hai nguồn cùng pha). c) Vì M là cực tiểu và giữa M với đường trung trực có 1 cực đại khác nên d₂ − d₁ = 1,5λ ⇒ λ = 5,25 / 1,5 = 3,5 cm. Tốc độ truyền sóng v = λ·f = 3,5 × 15 = 52,5 cm/s ⇒ Đúng. d) Khoảng cách ngắn nhất giữa một cực đại và một cực tiểu liên tiếp: L = λ/4 = 3,5/4 = 0,875 cm ⇒ Đúng."}, {"id": "tf11_q1_18", "qtype": "q1", "chapter": "ch2", "lesson": "Dạng Câu 1 · Giao thoa sóng (u₁, u₂ cùng pha)", "stem": "Thực hiện giao thoa sóng trên mặt nước với hai nguồn kết hợp S<sub>1</sub>, S<sub>2</sub> dao động cùng pha theo phương trình u<sub>1</sub> = u<sub>2</sub> = 4cos(80πt) (mm). Tại điểm M có d<sub>1</sub> = 11,5 cm và d<sub>2</sub> = 18,7 cm là một cực đại giao thoa, giữa M và đường trung trực của S<sub>1</sub>S<sub>2</sub> có 3 dãy cực đại khác.", "statements": ["Biên độ dao động của phần tử nước tại điểm M là 8,0 mm.", "Nếu giảm tần số của hai nguồn xuống một nửa (v không đổi) thì bước sóng trên mặt nước tăng lên gấp đôi.", "Tốc độ truyền sóng trên mặt nước là 72,0 cm/s.", "Khoảng cách giữa 6 cực đại liên tiếp trên đoạn thẳng nối hai nguồn là 5,40 cm."], "answers": [true, true, true, false], "explanation": "a) Đúng; b) Đúng (theo lí thuyết giao thoa sóng cơ hai nguồn cùng pha). c) Vì M là cực đại và giữa M với đường trung trực có 3 cực đại khác nên d₂ − d₁ = 4λ ⇒ λ = 7,2 / 4 = 1,8 cm. Tốc độ truyền sóng v = λ·f = 1,8 × 40 = 72 cm/s ⇒ Đúng. d) Khoảng cách giữa 6 cực đại liên tiếp: L = (6 − 1)·λ/2 = 5 × 0,9 = 4,5 cm ⇒ Sai."}, {"id": "tf11_q1_19", "qtype": "q1", "chapter": "ch2", "lesson": "Dạng Câu 1 · Giao thoa sóng (u₁, u₂ cùng pha)", "stem": "Hai nguồn sóng kết hợp S<sub>1</sub>, S<sub>2</sub> trên mặt nước dao động cùng pha với tốc độ truyền sóng v = 45,0 cm/s. Điểm M cách S<sub>1</sub>, S<sub>2</sub> lần lượt d<sub>1</sub> = 16,0 cm và d<sub>2</sub> = 23,5 cm là cực tiểu giao thoa, giữa M và đường trung trực của S<sub>1</sub>S<sub>2</sub> có 2 dãy cực đại khác.", "statements": ["Trong hiện tượng giao thoa sóng, có những điểm luôn dao động với biên độ cực đại và những điểm luôn đứng yên xen kẽ nhau.", "Giữa điểm M và đường trung trực của S<sub>1</sub>S<sub>2</sub> có 2 dãy cực tiểu khác.", "Tần số dao động của hai nguồn sóng là 15,0 Hz.", "Khoảng cách giữa 5 cực tiểu liên tiếp trên đoạn thẳng nối hai nguồn là 6,00 cm."], "answers": [true, true, true, true], "explanation": "a) Đúng; b) Đúng (theo lí thuyết giao thoa sóng cơ hai nguồn cùng pha). c) Ta có d₂ − d₁ = 2,5λ ⇒ λ = 7,5 / 2,5 = 3 cm. Tần số f = v / λ = 45 / 3 = 15 Hz ⇒ Đúng. d) Khoảng cách giữa 5 cực tiểu liên tiếp: L = (5 − 1)·λ/2 = 4 × 1,5 = 6 cm ⇒ Đúng."}, {"id": "tf11_q1_20", "qtype": "q1", "chapter": "ch2", "lesson": "Dạng Câu 1 · Giao thoa sóng (u₁, u₂ cùng pha)", "stem": "Trong thí nghiệm giao thoa sóng trên mặt nước, hai nguồn S<sub>1</sub>, S<sub>2</sub> dao động cùng pha theo phương trình u<sub>1</sub> = u<sub>2</sub> = 3cos(44πt) (mm). Tại điểm M có d<sub>1</sub> = 18,0 cm và d<sub>2</sub> = 28,0 cm là cực đại giao thoa, giữa M và đường trung trực của S<sub>1</sub>S<sub>2</sub> có 3 dãy cực đại khác.", "statements": ["Chu kì dao động của sóng nước là T = 1/22 s.", "Hai sóng có cùng phương dao động và cùng tần số nhưng hiệu số pha thay đổi liên tục theo thời gian vẫn tạo ra hình ảnh giao thoa ổn định.", "Tốc độ truyền sóng trên mặt nước là 55,0 cm/s.", "Trên đoạn thẳng nối hai nguồn, khoảng cách từ một cực đại đến cực tiểu thứ 3 liên tiếp kể từ nó là 4,50 cm."], "answers": [true, false, true, false], "explanation": "a) Đúng; b) Sai (theo lí thuyết giao thoa sóng cơ hai nguồn cùng pha). c) Vì M là cực đại và giữa M với đường trung trực có 3 cực đại khác nên d₂ − d₁ = 4λ ⇒ λ = 10 / 4 = 2,5 cm. Tốc độ truyền sóng v = λ·f = 2,5 × 22 = 55 cm/s ⇒ Đúng. d) Khoảng cách từ một cực đại đến cực tiểu thứ 3 liên tiếp: L = (2·3 − 1)·λ/4 = 5 × 0,625 = 3,125 cm ⇒ Sai."}, {"id": "tf11_q2_21", "qtype": "q2", "chapter": "ch1", "lesson": "Dạng Câu 2 · Dao động điều hòa", "stem": "Một vật có khối lượng m = 200 g dao động điều hòa theo phương trình x = 8cos(2πt −π/3) (cm) (lấy π<sup>2</sup> = 10 ⇒ π = √10).", "statements": ["Chiều dài quỹ đạo chuyển động của vật là 16,0 cm.", "Trong dao động điều hòa, vận tốc biến thiên trễ pha π/2 so với li độ.", "Tại thời điểm t = 0 s, vận tốc của vật là 43,8 cm/s (làm tròn đến 1 chữ số sau dấu phẩy).", "Cơ năng của vật dao động điều hòa là 25,6 mJ."], "answers": [true, false, true, true], "explanation": "a) Đúng; b) Sai (theo lí thuyết dao động điều hòa). c) Tại t = 0 s: v = −ωA·sin(ωt + φ) = −(2π)·8·sin(−π/3) ≈ 43,8 cm/s (với π = √10) ⇒ Đúng. d) Cơ năng W = ½mω²A² = ½ × 0,2 × 40 × (0,08)² = 0,0256 J = 25,6 mJ ⇒ Đúng."}, {"id": "tf11_q2_22", "qtype": "q2", "chapter": "ch1", "lesson": "Dạng Câu 2 · Dao động điều hòa", "stem": "Một vật có khối lượng m = 100 g dao động điều hòa theo phương trình x = 5cos(4πt −π/2) (cm) (lấy π<sup>2</sup> = 10 ⇒ π = √10).", "statements": ["Chu kì dao động của vật là 0,50 s.", "Tại vị trí cân bằng, vật có tốc độ cực đại và gia tốc bằng 0.", "Tại thời điểm t = 0 s, vận tốc của vật là 31,6 cm/s (làm tròn đến 1 chữ số sau dấu phẩy).", "Khi vật ở li độ x = 3 cm, động năng của vật là 12,8 mJ."], "answers": [true, true, false, true], "explanation": "a) Đúng; b) Đúng (theo lí thuyết dao động điều hòa). c) Tại t = 0 s: v = −ωA·sin(ωt + φ) = −(4π)·5·sin(−π/2) ≈ 63,2 cm/s (với π = √10) ⇒ Sai. d) W = 20 mJ; W<sub>t</sub> = W·(x/A)² = 7,2 mJ ⇒ W<sub>đ</sub> = W − W<sub>t</sub> = 12,8 mJ ⇒ Đúng."}, {"id": "tf11_q2_23", "qtype": "q2", "chapter": "ch1", "lesson": "Dạng Câu 2 · Dao động điều hòa", "stem": "Một vật có khối lượng m = 250 g dao động điều hòa theo phương trình x = 6cos(5πt −π/3) (cm) (lấy π<sup>2</sup> = 10 ⇒ π = √10).", "statements": ["Gia tốc của vật dao động điều hòa luôn ngược pha với li độ.", "Tần số dao động của vật là 5,0 Hz.", "Tại thời điểm t = 0 s, độ lớn gia tốc của vật là 7,50 m/s<sup>2</sup>.", "Khi vật ở li độ x = 3 cm, thế năng của vật là 56,3 mJ (làm tròn đến 1 chữ số sau dấu phẩy)."], "answers": [true, false, true, false], "explanation": "a) Đúng; b) Sai (theo lí thuyết dao động điều hòa). c) Tại t = 0 s: x = 3 cm = 0,03 m; |a| = ω²|x| = 250 × 0,03 = 7,50 m/s² ⇒ Đúng. d) W = 112,5 mJ; W<sub>t</sub> = W·(x/A)² = 112,5 × (3/6)² = 28,1 mJ ⇒ Sai."}, {"id": "tf11_q2_24", "qtype": "q2", "chapter": "ch1", "lesson": "Dạng Câu 2 · Dao động điều hòa", "stem": "Một vật có khối lượng m = 400 g dao động điều hòa theo phương trình x = 10cos(2πt −π/2) (cm) (lấy π<sup>2</sup> = 10 ⇒ π = √10).", "statements": ["Pha ban đầu của dao động là −π/2 rad.", "Cơ năng của vật dao động điều hòa tỉ lệ thuận với biên độ dao động.", "Tại thời điểm t = 1/12 s, độ lớn gia tốc của vật là 2,00 m/s<sup>2</sup>.", "Khi vật đi qua vị trí có li độ x = 5 cm, tỉ số giữa động năng và thế năng (W<sub>đ</sub>/W<sub>t</sub>) bằng 3."], "answers": [true, false, true, true], "explanation": "a) Đúng; b) Sai (theo lí thuyết dao động điều hòa). c) Tại t = 1/12 s: x = 5 cm = 0,05 m; |a| = ω²|x| = 40 × 0,05 = 2,00 m/s² ⇒ Đúng. d) W<sub>đ</sub>/W<sub>t</sub> = (A² − x²)/x² = (10² − 5²)/5² = 3 ⇒ Đúng."}, {"id": "tf11_q2_25", "qtype": "q2", "chapter": "ch1", "lesson": "Dạng Câu 2 · Dao động điều hòa", "stem": "Một vật có khối lượng m = 150 g dao động điều hòa theo phương trình x = 4cos(4πt −π/3) (cm) (lấy π<sup>2</sup> = 10 ⇒ π = √10).", "statements": ["Động năng và thế năng của vật biến thiên tuần hoàn với chu kì bằng một nửa chu kì dao động.", "Khi vật đi từ vị trí biên về vị trí cân bằng, vật chuyển động chậm dần.", "Tại thời điểm t = 1/24 s, vận tốc của vật là 25,3 cm/s (làm tròn đến 1 chữ số sau dấu phẩy).", "Cơ năng của vật dao động điều hòa là 38,4 mJ."], "answers": [true, false, true, false], "explanation": "a) Đúng; b) Sai (theo lí thuyết dao động điều hòa). c) Tại t = 1/24 s: v = −ωA·sin(ωt + φ) = −(4π)·4·sin(−π/6) ≈ 25,3 cm/s (với π = √10) ⇒ Đúng. d) Cơ năng W = ½mω²A² = ½ × 0,15 × 160 × (0,04)² = 0,0192 J = 19,2 mJ ⇒ Sai."}, {"id": "tf11_q2_26", "qtype": "q2", "chapter": "ch1", "lesson": "Dạng Câu 2 · Dao động điều hòa", "stem": "Một vật có khối lượng m = 200 g dao động điều hòa theo phương trình x = 6cos(10t −π/6) (cm).", "statements": ["Tần số góc của dao động là 10 rad/s.", "Tại hai vị trí biên, thế năng của vật bằng 0 và động năng đạt cực đại.", "Tại thời điểm t = 0 s, vận tốc của vật là 30,0 cm/s.", "Khi vật ở li độ x = 3 cm, động năng của vật là 27,0 mJ."], "answers": [true, false, true, true], "explanation": "a) Đúng; b) Sai (theo lí thuyết dao động điều hòa). c) Tại t = 0 s: v = −ωA·sin(ωt + φ) = −10·6·sin(−π/6) = 30 cm/s ⇒ Đúng. d) W = 36 mJ; W<sub>t</sub> = W·(x/A)² = 9 mJ ⇒ W<sub>đ</sub> = W − W<sub>t</sub> = 27,0 mJ ⇒ Đúng."}, {"id": "tf11_q2_27", "qtype": "q2", "chapter": "ch1", "lesson": "Dạng Câu 2 · Dao động điều hòa", "stem": "Một vật có khối lượng m = 300 g dao động điều hòa theo phương trình x = 10cos(5πt −π/2) (cm) (lấy π<sup>2</sup> = 10 ⇒ π = √10).", "statements": ["Trong một chu kì dao động, vật đi qua vị trí cân bằng 2 lần.", "Khi vật ở vị trí biên dương, vận tốc của vật đạt giá trị cực đại.", "Tại thời điểm t = 1/30 s, độ lớn gia tốc của vật là 25,0 m/s<sup>2</sup>.", "Vị trí có li độ dương mà tại đó động năng bằng 3 lần thế năng là x = 5,00 cm."], "answers": [true, false, false, true], "explanation": "a) Đúng; b) Sai (theo lí thuyết dao động điều hòa). c) Tại t = 1/30 s: x = 5 cm = 0,05 m; |a| = ω²|x| = 250 × 0,05 = 12,5 m/s² ⇒ Sai. d) W<sub>đ</sub> = 3W<sub>t</sub> ⇒ W = (3+1)W<sub>t</sub> ⇒ x = A/√(3+1) = 10/2 = 5,00 cm ⇒ Đúng."}, {"id": "tf11_q2_28", "qtype": "q2", "chapter": "ch1", "lesson": "Dạng Câu 2 · Dao động điều hòa", "stem": "Một vật có khối lượng m = 500 g dao động điều hòa theo phương trình x = 4cos(20t −π/3) (cm).", "statements": ["Trong dao động điều hòa không ma sát, cơ năng của vật được bảo toàn.", "Gia tốc của vật luôn hướng ra xa vị trí cân bằng.", "Tại thời điểm t = 0 s, độ lớn gia tốc của vật là 8,00 m/s<sup>2</sup>.", "Cơ năng của vật dao động điều hòa là 160 mJ."], "answers": [true, false, true, true], "explanation": "a) Đúng; b) Sai (theo lí thuyết dao động điều hòa). c) Tại t = 0 s: x = 2 cm = 0,02 m; |a| = ω²|x| = 400 × 0,02 = 8,00 m/s² ⇒ Đúng. d) Cơ năng W = ½mω²A² = ½ × 0,5 × 400 × (0,04)² = 0,16 J = 160 mJ ⇒ Đúng."}, {"id": "tf11_q2_29", "qtype": "q2", "chapter": "ch1", "lesson": "Dạng Câu 2 · Dao động điều hòa", "stem": "Một vật có khối lượng m = 100 g dao động điều hòa theo phương trình x = 8cos(2πt −π/6) (cm) (lấy π<sup>2</sup> = 10 ⇒ π = √10).", "statements": ["Độ lệch pha giữa gia tốc và vận tốc của vật dao động điều hòa là π/2.", "Quãng đường vật đi được trong một chu kì dao động là 16,0 cm.", "Tại thời điểm t = 0 s, vận tốc của vật là 25,3 cm/s (làm tròn đến 1 chữ số sau dấu phẩy).", "Khi vật ở li độ x = 4 cm, thế năng của vật là 3,20 mJ (làm tròn đến 2 chữ số sau dấu phẩy)."], "answers": [true, false, true, true], "explanation": "a) Đúng; b) Sai (theo lí thuyết dao động điều hòa). c) Tại t = 0 s: v = −ωA·sin(ωt + φ) = −(2π)·8·sin(−π/6) ≈ 25,3 cm/s (với π = √10) ⇒ Đúng. d) W = 12,8 mJ; W<sub>t</sub> = W·(x/A)² = 12,8 × (4/8)² = 3,20 mJ ⇒ Đúng."}, {"id": "tf11_q2_30", "qtype": "q2", "chapter": "ch1", "lesson": "Dạng Câu 2 · Dao động điều hòa", "stem": "Một vật có khối lượng m = 200 g dao động điều hòa theo phương trình x = 5cos(4πt −π/2) (cm) (lấy π<sup>2</sup> = 10 ⇒ π = √10).", "statements": ["Trong một chu kì, có 4 thời điểm mà động năng của vật bằng thế năng.", "Tần số biến thiên của động năng bằng tần số dao động của vật.", "Tại thời điểm t = 1/24 s, độ lớn gia tốc của vật là 4,00 m/s<sup>2</sup>.", "Khi vật đi qua vị trí có li độ x = 2,5 cm, tỉ số giữa động năng và thế năng (W<sub>đ</sub>/W<sub>t</sub>) bằng 2."], "answers": [true, false, true, false], "explanation": "a) Đúng; b) Sai (theo lí thuyết dao động điều hòa). c) Tại t = 1/24 s: x = 2,5 cm = 0,025 m; |a| = ω²|x| = 160 × 0,025 = 4,00 m/s² ⇒ Đúng. d) W<sub>đ</sub>/W<sub>t</sub> = (A² − x²)/x² = (5² − 2,5²)/2,5² = 3 ⇒ Sai."}, {"id": "tf11_q2_31", "qtype": "q2", "chapter": "ch1", "lesson": "Dạng Câu 2 · Dao động điều hòa", "stem": "Một vật có khối lượng m = 400 g dao động điều hòa theo phương trình x = 12cos(10t −π/6) (cm).", "statements": ["Biên độ dao động của vật là 12,0 cm.", "Tại vị trí cân bằng, thế năng của vật đạt giá trị cực đại.", "Tại thời điểm t = 0 s, vận tốc của vật là 120 cm/s.", "Vị trí có li độ dương mà tại đó động năng bằng 3 lần thế năng là x = 6,00 cm."], "answers": [true, false, false, true], "explanation": "a) Đúng; b) Sai (theo lí thuyết dao động điều hòa). c) Tại t = 0 s: v = −ωA·sin(ωt + φ) = −10·12·sin(−π/6) = 60 cm/s ⇒ Sai. d) W<sub>đ</sub> = 3W<sub>t</sub> ⇒ W = (3+1)W<sub>t</sub> ⇒ x = A/√(3+1) = 12/2 = 6,00 cm ⇒ Đúng."}, {"id": "tf11_q2_32", "qtype": "q2", "chapter": "ch1", "lesson": "Dạng Câu 2 · Dao động điều hòa", "stem": "Một vật có khối lượng m = 250 g dao động điều hòa theo phương trình x = 4cos(6πt −π/3) (cm) (lấy π<sup>2</sup> = 10 ⇒ π = √10).", "statements": ["Tần số dao động của vật là 3,0 Hz.", "Khi vật chuyển động từ vị trí cân bằng ra biên dương, vận tốc và gia tốc cùng dấu.", "Tại thời điểm t = 0 s, độ lớn gia tốc của vật là 7,20 m/s<sup>2</sup>.", "Cơ năng của vật dao động điều hòa là 72,0 mJ."], "answers": [true, false, true, true], "explanation": "a) Đúng; b) Sai (theo lí thuyết dao động điều hòa). c) Tại t = 0 s: x = 2 cm = 0,02 m; |a| = ω²|x| = 360 × 0,02 = 7,20 m/s² ⇒ Đúng. d) Cơ năng W = ½mω²A² = ½ × 0,25 × 360 × (0,04)² = 0,072 J = 72,0 mJ ⇒ Đúng."}, {"id": "tf11_q2_33", "qtype": "q2", "chapter": "ch1", "lesson": "Dạng Câu 2 · Dao động điều hòa", "stem": "Một vật có khối lượng m = 100 g dao động điều hòa theo phương trình x = 10cos(2πt −π/2) (cm) (lấy π<sup>2</sup> = 10 ⇒ π = √10).", "statements": ["Vận tốc cực đại của vật dao động điều hòa là v<sub>max</sub> = ωA.", "Đồ thị biểu diễn mối liên hệ giữa gia tốc a và li độ x là một đoạn thẳng đi qua gốc tọa độ.", "Tại thời điểm t = 1/6 s, vận tốc của vật là 31,6 cm/s (làm tròn đến 1 chữ số sau dấu phẩy).", "Khi vật ở li độ x = 6 cm, động năng của vật là 16,0 mJ."], "answers": [true, true, true, false], "explanation": "a) Đúng; b) Đúng (theo lí thuyết dao động điều hòa). c) Tại t = 1/6 s: v = −ωA·sin(ωt + φ) = −(2π)·10·sin(−π/6) ≈ 31,6 cm/s (với π = √10) ⇒ Đúng. d) W = 20 mJ; W<sub>t</sub> = W·(x/A)² = 7,2 mJ ⇒ W<sub>đ</sub> = W − W<sub>t</sub> = 12,8 mJ ⇒ Sai."}, {"id": "tf11_q2_34", "qtype": "q2", "chapter": "ch1", "lesson": "Dạng Câu 2 · Dao động điều hòa", "stem": "Một vật có khối lượng m = 200 g dao động điều hòa theo phương trình x = 8cos(5πt −π/3) (cm) (lấy π<sup>2</sup> = 10 ⇒ π = √10).", "statements": ["Chu kì dao động của vật là 0,40 s.", "Khi biên độ dao động tăng gấp đôi (ω và m không đổi) thì cơ năng tăng gấp đôi.", "Tại thời điểm t = 0 s, độ lớn gia tốc của vật là 10,0 m/s<sup>2</sup>.", "Khi vật ở li độ x = 4 cm, thế năng của vật là 40,0 mJ (làm tròn đến 1 chữ số sau dấu phẩy)."], "answers": [true, false, true, true], "explanation": "a) Đúng; b) Sai (theo lí thuyết dao động điều hòa). c) Tại t = 0 s: x = 4 cm = 0,04 m; |a| = ω²|x| = 250 × 0,04 = 10,0 m/s² ⇒ Đúng. d) W = 160 mJ; W<sub>t</sub> = W·(x/A)² = 160 × (4/8)² = 40,0 mJ ⇒ Đúng."}, {"id": "tf11_q2_35", "qtype": "q2", "chapter": "ch1", "lesson": "Dạng Câu 2 · Dao động điều hòa", "stem": "Một vật có khối lượng m = 500 g dao động điều hòa theo phương trình x = 6cos(10t −π/2) (cm).", "statements": ["Tại thời điểm ban đầu t = 0 s, vật đi qua vị trí cân bằng theo chiều dương.", "Đồ thị biểu diễn sự phụ thuộc của li độ x theo thời gian t là một đường hình sin.", "Tại thời điểm t = 0 s, vận tốc của vật là 60,0 cm/s.", "Khi vật đi qua vị trí có li độ x = 3 cm, tỉ số giữa động năng và thế năng (W<sub>đ</sub>/W<sub>t</sub>) bằng 3."], "answers": [true, true, true, true], "explanation": "a) Đúng; b) Đúng (theo lí thuyết dao động điều hòa). c) Tại t = 0 s: v = −ωA·sin(ωt + φ) = −10·6·sin(−π/2) = 60 cm/s ⇒ Đúng. d) W<sub>đ</sub>/W<sub>t</sub> = (A² − x²)/x² = (6² − 3²)/3² = 3 ⇒ Đúng."}, {"id": "tf11_q2_36", "qtype": "q2", "chapter": "ch1", "lesson": "Dạng Câu 2 · Dao động điều hòa", "stem": "Một vật có khối lượng m = 100 g dao động điều hòa theo phương trình x = 10cos(4πt −π/3) (cm) (lấy π<sup>2</sup> = 10 ⇒ π = √10).", "statements": ["Độ lớn gia tốc cực đại của vật là a<sub>max</sub> = ω<sup>2</sup>A.", "Khi vật đi qua vị trí cân bằng, thế năng bằng cơ năng của vật.", "Tại thời điểm t = 1/24 s, vận tốc của vật là 63,2 cm/s (làm tròn đến 1 chữ số sau dấu phẩy).", "Cơ năng của vật dao động điều hòa là 40,0 mJ."], "answers": [true, false, true, false], "explanation": "a) Đúng; b) Sai (theo lí thuyết dao động điều hòa). c) Tại t = 1/24 s: v = −ωA·sin(ωt + φ) = −(4π)·10·sin(−π/6) ≈ 63,2 cm/s (với π = √10) ⇒ Đúng. d) Cơ năng W = ½mω²A² = ½ × 0,1 × 160 × (0,1)² = 0,08 J = 80,0 mJ ⇒ Sai."}, {"id": "tf11_q2_37", "qtype": "q2", "chapter": "ch1", "lesson": "Dạng Câu 2 · Dao động điều hòa", "stem": "Một vật có khối lượng m = 200 g dao động điều hòa theo phương trình x = 10cos(20t −π/3) (cm).", "statements": ["Trong dao động điều hòa, lực kéo về luôn hướng về vị trí cân bằng.", "Ở vị trí biên âm, vận tốc của vật đạt giá trị cực tiểu bằng −ωA.", "Tại thời điểm t = 0 s, độ lớn gia tốc của vật là 40,0 m/s<sup>2</sup>.", "Khi vật ở li độ x = 8 cm, động năng của vật là 144 mJ."], "answers": [true, false, false, true], "explanation": "a) Đúng; b) Sai (theo lí thuyết dao động điều hòa). c) Tại t = 0 s: x = 5 cm = 0,05 m; |a| = ω²|x| = 400 × 0,05 = 20,0 m/s² ⇒ Sai. d) W = 400 mJ; W<sub>t</sub> = W·(x/A)² = 256 mJ ⇒ W<sub>đ</sub> = W − W<sub>t</sub> = 144 mJ ⇒ Đúng."}, {"id": "tf11_q2_38", "qtype": "q2", "chapter": "ch1", "lesson": "Dạng Câu 2 · Dao động điều hòa", "stem": "Một vật có khối lượng m = 300 g dao động điều hòa theo phương trình x = 9cos(2πt −π/2) (cm) (lấy π<sup>2</sup> = 10 ⇒ π = √10).", "statements": ["Quãng đường vật đi được trong một chu kì dao động là 36,0 cm.", "Cơ năng của vật dao động điều hòa bằng tổng động năng và thế năng tại mọi thời điểm.", "Tại thời điểm t = 1/12 s, độ lớn gia tốc của vật là 1,80 m/s<sup>2</sup>.", "Vị trí có li độ dương mà tại đó động năng bằng 8 lần thế năng là x = 3,00 cm."], "answers": [true, true, true, true], "explanation": "a) Đúng; b) Đúng (theo lí thuyết dao động điều hòa). c) Tại t = 1/12 s: x = 4,5 cm = 0,045 m; |a| = ω²|x| = 40 × 0,045 = 1,80 m/s² ⇒ Đúng. d) W<sub>đ</sub> = 8W<sub>t</sub> ⇒ W = (8+1)W<sub>t</sub> ⇒ x = A/√(8+1) = 9/3 = 3,00 cm ⇒ Đúng."}, {"id": "tf11_q2_39", "qtype": "q2", "chapter": "ch1", "lesson": "Dạng Câu 2 · Dao động điều hòa", "stem": "Một vật có khối lượng m = 160 g dao động điều hòa theo phương trình x = 5cos(5πt −π/6) (cm) (lấy π<sup>2</sup> = 10 ⇒ π = √10).", "statements": ["Khi vật đi từ vị trí cân bằng ra vị trí biên, thế năng tăng và động năng giảm.", "Chu kì dao động điều hòa phụ thuộc vào biên độ dao động của vật.", "Tại thời điểm t = 0 s, vận tốc của vật là 39,5 cm/s (làm tròn đến 1 chữ số sau dấu phẩy).", "Khi vật ở li độ x = 2,5 cm, thế năng của vật là 12,5 mJ (làm tròn đến 1 chữ số sau dấu phẩy)."], "answers": [true, false, true, true], "explanation": "a) Đúng; b) Sai (theo lí thuyết dao động điều hòa). c) Tại t = 0 s: v = −ωA·sin(ωt + φ) = −(5π)·5·sin(−π/6) ≈ 39,5 cm/s (với π = √10) ⇒ Đúng. d) W = 50 mJ; W<sub>t</sub> = W·(x/A)² = 50 × (2,5/5)² = 12,5 mJ ⇒ Đúng."}, {"id": "tf11_q2_40", "qtype": "q2", "chapter": "ch1", "lesson": "Dạng Câu 2 · Dao động điều hòa", "stem": "Một vật có khối lượng m = 200 g dao động điều hòa theo phương trình x = 6cos(10πt −π/3) (cm) (lấy π<sup>2</sup> = 10 ⇒ π = √10).", "statements": ["Tần số dao động của vật là 5,0 Hz.", "Động năng của vật đạt cực đại khi vật đi qua vị trí cân bằng.", "Tại thời điểm t = 0 s, độ lớn gia tốc của vật là 30,0 m/s<sup>2</sup>.", "Khi vật đi qua vị trí có li độ x = 2 cm, tỉ số giữa động năng và thế năng (W<sub>đ</sub>/W<sub>t</sub>) bằng 8."], "answers": [true, true, true, true], "explanation": "a) Đúng; b) Đúng (theo lí thuyết dao động điều hòa). c) Tại t = 0 s: x = 3 cm = 0,03 m; |a| = ω²|x| = 1000 × 0,03 = 30,0 m/s² ⇒ Đúng. d) W<sub>đ</sub>/W<sub>t</sub> = (A² − x²)/x² = (6² − 2²)/2² = 8 ⇒ Đúng."}];
     const SEEN_KEY = 'ly11_ck1_lythuyet_seen_v1';
+    const TF_SEEN_KEY = 'ly11_ck1_lythuyet_tf_seen_v1';
+    const TF_SCORE_TABLE = [0, 0.1, 0.25, 0.5, 1.0]; // Chuẩn BGD&ĐT 2025
     const EXAM_QUESTION_COUNT = 30;
     const WEBHOOK_KEY = 'ly11_ck1_lythuyet_webhook_v2';
     const EXAM_DURATION_SEC = 30 * 60;
@@ -2578,7 +2587,9 @@
       studentName: '',
       studentClass: '',
       activeQuestions: [...QUESTIONS],
+      activeTfQuestions: [],
       answers: {},
+      tfAnswers: {},
       examFilter: 'all',
       resultFilter: 'all',
       timeLeft: EXAM_DURATION_SEC,
@@ -2586,6 +2597,7 @@
       lastResult: null,
       records: [],
       seenByStudent: {},
+      tfSeenByStudent: {},
       webhookUrl: DEFAULT_WEBHOOK_URL,
       aiVoiceEnabled: true,
       correctStreak: 0,
@@ -2698,6 +2710,11 @@
         if (rawSeen) {
           const parsedSeen = JSON.parse(rawSeen);
           if (parsedSeen && typeof parsedSeen === 'object') state.seenByStudent = parsedSeen;
+        }
+        const rawTfSeen = localStorage.getItem(TF_SEEN_KEY);
+        if (rawTfSeen) {
+          const parsedTfSeen = JSON.parse(rawTfSeen);
+          if (parsedTfSeen && typeof parsedTfSeen === 'object') state.tfSeenByStudent = parsedTfSeen;
         }
         const wh = localStorage.getItem(WEBHOOK_KEY);
         if (wh) state.webhookUrl = wh;
@@ -2822,9 +2839,37 @@
     function saveSeenMap() {
       try {
         localStorage.setItem(SEEN_KEY, JSON.stringify(state.seenByStudent));
+        localStorage.setItem(TF_SEEN_KEY, JSON.stringify(state.tfSeenByStudent));
       } catch (e) {
         // Storage unavailable
       }
+    }
+
+    function pickDistinctTfQuestionsForStudent(name, cls) {
+      const key = studentKey(name, cls);
+      let seen = Array.isArray(state.tfSeenByStudent[key]) ? state.tfSeenByStudent[key] : [];
+      const seenSet = new Set(seen);
+
+      let unseenQ1 = TF_QUESTIONS.filter(q => q.qtype === 'q1' && !seenSet.has(q.id));
+      let unseenQ2 = TF_QUESTIONS.filter(q => q.qtype === 'q2' && !seenSet.has(q.id));
+
+      if (unseenQ1.length === 0) {
+        const q1Ids = new Set(TF_QUESTIONS.filter(q => q.qtype === 'q1').map(q => q.id));
+        seen = seen.filter(id => !q1Ids.has(id));
+        unseenQ1 = TF_QUESTIONS.filter(q => q.qtype === 'q1');
+      }
+      if (unseenQ2.length === 0) {
+        const q2Ids = new Set(TF_QUESTIONS.filter(q => q.qtype === 'q2').map(q => q.id));
+        seen = seen.filter(id => !q2Ids.has(id));
+        unseenQ2 = TF_QUESTIONS.filter(q => q.qtype === 'q2');
+      }
+
+      const pick1 = shuffleArray(unseenQ1)[0];
+      const pick2 = shuffleArray(unseenQ2)[0];
+      const selected = [pick1, pick2].filter(Boolean);
+      state.tfSeenByStudent[key] = [...seen, ...selected.map(q => q.id)];
+      saveSeenMap();
+      return selected;
     }
 
     function countPriorAttempts(name, cls) {
@@ -2870,6 +2915,7 @@
 
     function beginAttempt() {
       state.answers = {};
+      state.tfAnswers = {};
       state.correctStreak = 0;
       state.praisedQids = new Set();
       const voiceChk = document.getElementById('toggleAiVoice');
@@ -2901,6 +2947,7 @@
       }
 
       state.activeQuestions = list;
+      state.activeTfQuestions = pickDistinctTfQuestionsForStudent(state.studentName, state.studentClass);
       const attemptNum = countPriorAttempts(state.studentName, state.studentClass) + 1;
       document.getElementById('examStudentName').textContent = `${state.studentName} (Lần ${attemptNum})`;
       document.getElementById('examStudentClass').textContent = state.studentClass;
@@ -2934,8 +2981,13 @@
     }
 
     function updateProgress() {
-      const done = Object.keys(state.answers).length;
-      document.getElementById('examProgressText').textContent = done + '/' + state.activeQuestions.length;
+      const mcDone = Object.keys(state.answers).length;
+      let tfDone = 0;
+      state.activeTfQuestions.forEach(q => {
+        tfDone += Object.keys(state.tfAnswers[q.id] || {}).length;
+      });
+      const tfTotalItems = state.activeTfQuestions.length * 4;
+      document.getElementById('examProgressText').textContent = `${mcDone}/${state.activeQuestions.length} TN · ${tfDone}/${tfTotalItems} ý Đ/S`;
     }
 
     function setExamFilter(filter) {
@@ -2952,7 +3004,7 @@
 
     function renderQuestions() {
       const container = document.getElementById('questionsContainer');
-      const filtered = state.activeQuestions
+      const mcFiltered = state.examFilter === 'tf' ? [] : state.activeQuestions
         .map((q, idx) => ({ q, num: idx + 1 }))
         .filter(item => {
           if (state.examFilter === 'ch1') return item.q.chapter === 'ch1';
@@ -2961,48 +3013,140 @@
           return true;
         });
 
-      if (filtered.length === 0) {
+      const tfFiltered = state.examFilter === 'mc' ? [] : state.activeTfQuestions
+        .map((q, idx) => ({ q, num: idx + 1 }))
+        .filter(({ q }) => {
+          if (state.examFilter === 'ch1') return q.chapter === 'ch1';
+          if (state.examFilter === 'ch2') return q.chapter === 'ch2';
+          if (state.examFilter === 'unanswered') {
+            const ansObj = state.tfAnswers[q.id] || {};
+            return Object.keys(ansObj).length < 4;
+          }
+          return true;
+        });
+
+      if (mcFiltered.length === 0 && tfFiltered.length === 0) {
         container.innerHTML = '<div class="bg-white rounded-2xl border border-slate-200 p-8 text-center text-slate-500 text-sm">Bạn đã trả lời hết tất cả câu hỏi trong mục này!</div>';
         return;
       }
 
-      container.innerHTML = filtered.map(({ q, num }) => {
-        const picked = state.answers[q.id];
-        const isLocked = Boolean(picked);
-        const optsHtml = ['A', 'B', 'C', 'D'].map(letter => {
-          const selected = picked === letter;
-          const lockedCls = isLocked
-            ? (selected ? 'option-selected cursor-not-allowed' : 'border-slate-200 bg-slate-50/70 opacity-60 cursor-not-allowed')
-            : 'border-slate-200 bg-white';
+      let html = '';
+
+      if (mcFiltered.length > 0) {
+        html += `
+          <div class="bg-gradient-to-r from-indigo-700 to-blue-700 text-white rounded-2xl px-5 py-3.5 shadow-xs flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <div class="text-xs font-bold uppercase tracking-wider text-indigo-100">Phần I · 8,0 điểm</div>
+              <div class="text-sm sm:text-base font-extrabold">Trắc nghiệm nhiều phương án lựa chọn (30 câu lý thuyết)</div>
+            </div>
+            <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-white/15">Chọn 1 đáp án · 🔒 Khóa ngay</span>
+          </div>
+        `;
+        html += mcFiltered.map(({ q, num }) => {
+          const picked = state.answers[q.id];
+          const isLocked = Boolean(picked);
+          const optsHtml = ['A', 'B', 'C', 'D'].map(letter => {
+            const selected = picked === letter;
+            const lockedCls = isLocked
+              ? (selected ? 'option-selected cursor-not-allowed' : 'border-slate-200 bg-slate-50/70 opacity-60 cursor-not-allowed')
+              : 'border-slate-200 bg-white';
+            return `
+              <button type="button" data-qid="${q.id}" data-opt="${letter}" ${isLocked ? 'disabled' : ''}
+                class="option-card w-full text-left flex items-start gap-3 p-3.5 rounded-xl border ${lockedCls}">
+                <span class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold shrink-0 ${selected ? 'bg-indigo-600 text-white' : 'bg-slate-100 text-slate-700'}">
+                  ${letter}
+                </span>
+                <span class="text-sm text-slate-800 leading-relaxed pt-0.5">${q.options[letter]}</span>
+              </button>
+            `;
+          }).join('');
+
           return `
-            <button type="button" data-qid="${q.id}" data-opt="${letter}" ${isLocked ? 'disabled' : ''}
-              class="option-card w-full text-left flex items-start gap-3 p-3.5 rounded-xl border ${lockedCls}">
-              <span class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold shrink-0 ${selected ? 'bg-indigo-600 text-white' : 'bg-slate-100 text-slate-700'}">
-                ${letter}
-              </span>
-              <span class="text-sm text-slate-800 leading-relaxed pt-0.5">${q.options[letter]}</span>
-            </button>
+            <article id="qcard-${q.id}" class="bg-white rounded-2xl border border-slate-200 shadow-xs p-5">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                <div class="flex items-center gap-2">
+                  <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-50 text-indigo-700">
+                    Câu ${num}
+                  </span>
+                  ${isLocked ? '<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-600 border border-slate-200">🔒 Đã chốt</span>' : ''}
+                </div>
+                <span class="text-xs text-slate-400 font-medium">${q.lesson}</span>
+              </div>
+              <p class="text-sm sm:text-base font-semibold text-slate-900 leading-relaxed mb-3.5">${q.question}</p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                ${optsHtml}
+              </div>
+            </article>
           `;
         }).join('');
+      }
 
-        return `
-          <article id="qcard-${q.id}" class="bg-white rounded-2xl border border-slate-200 shadow-xs p-5">
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
-              <div class="flex items-center gap-2">
-                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-50 text-indigo-700">
-                  Câu ${num}
-                </span>
-                ${isLocked ? '<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-600 border border-slate-200">🔒 Đã chốt</span>' : ''}
-              </div>
-              <span class="text-xs text-slate-400 font-medium">${q.lesson}</span>
+      if (tfFiltered.length > 0) {
+        html += `
+          <div class="bg-gradient-to-r from-teal-700 to-emerald-700 text-white rounded-2xl px-5 py-3.5 shadow-xs flex flex-wrap items-center justify-between gap-2 mt-2">
+            <div>
+              <div class="text-xs font-bold uppercase tracking-wider text-teal-100">Phần II · 2,0 điểm (1,0 điểm/câu)</div>
+              <div class="text-sm sm:text-base font-extrabold">Trắc nghiệm Đúng / Sai (1 câu Giao thoa sóng + 1 câu Dao động điều hòa)</div>
             </div>
-            <p class="text-sm sm:text-base font-semibold text-slate-900 leading-relaxed mb-4">${q.question}</p>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-              ${optsHtml}
-            </div>
-          </article>
+            <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-white/15">1 ý: 0,1đ · 2 ý: 0,25đ · 3 ý: 0,5đ · 4 ý: 1,0đ</span>
+          </div>
         `;
-      }).join('');
+        const labels = ['a', 'b', 'c', 'd'];
+        html += tfFiltered.map(({ q, num }) => {
+          const ansObj = state.tfAnswers[q.id] || {};
+          const doneCnt = Object.keys(ansObj).length;
+          const stmtsHtml = q.statements.map((stHtml, sidx) => {
+            const hasAns = Object.prototype.hasOwnProperty.call(ansObj, sidx);
+            const val = ansObj[sidx];
+            const btnTrueCls = hasAns
+              ? (val === true ? 'bg-teal-600 text-white border-teal-600 cursor-not-allowed' : 'bg-slate-50 text-slate-400 border-slate-200 opacity-55 cursor-not-allowed')
+              : 'bg-white text-slate-700 border-slate-300 hover:border-teal-500 hover:bg-teal-50';
+            const btnFalseCls = hasAns
+              ? (val === false ? 'bg-indigo-600 text-white border-indigo-600 cursor-not-allowed' : 'bg-slate-50 text-slate-400 border-slate-200 opacity-55 cursor-not-allowed')
+              : 'bg-white text-slate-700 border-slate-300 hover:border-indigo-500 hover:bg-indigo-50';
+            return `
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 rounded-xl border ${hasAns ? 'border-teal-200 bg-teal-50/30' : 'border-slate-200 bg-white'}">
+                <div class="flex items-start gap-2.5 flex-1 min-w-0">
+                  <span class="w-6 h-6 rounded-md flex items-center justify-center text-xs font-extrabold shrink-0 mt-0.5 ${hasAns ? 'bg-teal-600 text-white' : 'bg-slate-100 text-slate-700'}">${labels[sidx]}</span>
+                  <div class="text-sm text-slate-800 leading-relaxed">${stHtml}</div>
+                </div>
+                <div class="flex items-center gap-2 shrink-0 self-end sm:self-center">
+                  <button type="button" data-tfid="${q.id}" data-sidx="${sidx}" data-val="true" ${hasAns ? 'disabled' : ''}
+                    class="px-3.5 py-1.5 rounded-lg border text-xs font-bold transition ${btnTrueCls}">
+                    ${hasAns && val === true ? '🔒 ' : ''}Đúng
+                  </button>
+                  <button type="button" data-tfid="${q.id}" data-sidx="${sidx}" data-val="false" ${hasAns ? 'disabled' : ''}
+                    class="px-3.5 py-1.5 rounded-lg border text-xs font-bold transition ${btnFalseCls}">
+                    ${hasAns && val === false ? '🔒 ' : ''}Sai
+                  </button>
+                </div>
+              </div>
+            `;
+          }).join('');
+
+          return `
+            <article id="tfcard-${q.id}" class="bg-white rounded-2xl border-2 border-teal-100 shadow-xs p-5">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                <div class="flex items-center gap-2">
+                  <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-teal-50 text-teal-700">
+                    Đúng/Sai · Câu ${num}
+                  </span>
+                  <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold ${doneCnt === 4 ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-slate-100 text-slate-600 border border-slate-200'}">
+                    ${doneCnt === 4 ? '🔒 Đủ 4/4 ý' : `Đã chốt ${doneCnt}/4 ý`}
+                  </span>
+                </div>
+                <span class="text-xs text-slate-500 font-medium">${q.lesson}</span>
+              </div>
+              <div class="text-sm sm:text-base font-semibold text-slate-900 leading-relaxed mb-3">${q.stem}</div>
+              <div class="space-y-2.5 mt-3">
+                ${stmtsHtml}
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
+
+      container.innerHTML = html;
     }
 
     function renderNavGrid() {
@@ -3016,14 +3160,36 @@
           </button>
         `;
       }).join('');
+
+      const tfGrid = document.getElementById('tfNavGrid');
+      if (tfGrid) {
+        tfGrid.innerHTML = state.activeTfQuestions.map((q, idx) => {
+          const cnt = Object.keys(state.tfAnswers[q.id] || {}).length;
+          const cls = cnt === 4
+            ? 'bg-teal-600 text-white border-teal-600'
+            : (cnt > 0 ? 'bg-teal-50 text-teal-800 border-teal-300' : 'bg-slate-50 text-slate-700 border-slate-200 hover:border-teal-400');
+          return `
+            <button type="button" data-jump-tfid="${q.id}"
+              class="nav-dot h-9 rounded-lg text-xs font-bold border px-2 flex items-center justify-center gap-1 ${cls}">
+              <span>ĐS ${idx + 1}</span>
+              <span class="text-[10px] opacity-85">(${cnt}/4)</span>
+            </button>
+          `;
+        }).join('');
+      }
     }
 
     function requestSubmitExam() {
-      const done = Object.keys(state.answers).length;
-      const total = state.activeQuestions.length;
-      const msg = done < total
-        ? `Bạn mới hoàn thành ${done}/${total} câu hỏi (còn ${total - done} câu chưa chọn). Bạn có chắc chắn muốn nộp bài ngay bây giờ không?`
-        : `Bạn đã hoàn thành đủ ${total}/${total} câu hỏi. Xác nhận nộp bài để xem điểm và lời giải chi tiết?`;
+      const mcDone = Object.keys(state.answers).length;
+      const mcTotal = state.activeQuestions.length;
+      let tfRemain = 0;
+      state.activeTfQuestions.forEach(q => {
+        tfRemain += (4 - Object.keys(state.tfAnswers[q.id] || {}).length);
+      });
+      const mcRemain = mcTotal - mcDone;
+      const msg = (mcRemain > 0 || tfRemain > 0)
+        ? `Bạn còn ${mcRemain} câu Trắc nghiệm và ${tfRemain} ý Đúng/Sai chưa chọn. Bạn có chắc chắn muốn nộp bài ngay bây giờ không?`
+        : `Bạn đã hoàn thành đủ 30 câu Trắc nghiệm và 2 câu Đúng/Sai (8 ý). Xác nhận nộp bài để xem điểm và lời giải chi tiết?`;
       openConfirm('Xác nhận nộp bài', msg, finalizeExam);
     }
 
@@ -3054,7 +3220,7 @@
         thoiGianLam: record.timeUsed,
         submittedAt: record.submittedAt,
         thoiGianNop: record.submittedAt,
-        examTitle: 'Vật Lý 11 - Cuối Kỳ I (30 câu Lý thuyết)'
+        examTitle: 'Vật Lý 11 - Cuối Kỳ I (30 TN + 2 Đ/S)'
       };
       try {
         await fetch(targetUrl, {
@@ -3073,17 +3239,40 @@
       clearInterval(state.timerId);
       const elapsedSec = Math.max(1, EXAM_DURATION_SEC - state.timeLeft);
 
-      let correct = 0;
-      let wrong = 0;
-      let blank = 0;
+      let mcCorrect = 0;
+      let mcWrong = 0;
+      let mcBlank = 0;
       state.activeQuestions.forEach(q => {
         const picked = state.answers[q.id];
-        if (!picked) blank++;
-        else if (picked === q.answer) correct++;
-        else wrong++;
+        if (!picked) mcBlank++;
+        else if (picked === q.answer) mcCorrect++;
+        else mcWrong++;
       });
 
-      const scoreNum = Number(((correct / state.activeQuestions.length) * 10).toFixed(2));
+      const mcScore = (mcCorrect / Math.max(1, state.activeQuestions.length)) * 8.0;
+
+      let tfScore = 0;
+      let tfRight = 0;
+      let tfWrong = 0;
+      let tfBlank = 0;
+      const tfTotal = state.activeTfQuestions.length * 4;
+      state.activeTfQuestions.forEach(q => {
+        const ansObj = state.tfAnswers[q.id] || {};
+        let rightInQ = 0;
+        q.answers.forEach((correctBool, idx) => {
+          if (!Object.prototype.hasOwnProperty.call(ansObj, idx)) {
+            tfBlank++;
+          } else if (ansObj[idx] === correctBool) {
+            rightInQ++;
+            tfRight++;
+          } else {
+            tfWrong++;
+          }
+        });
+        tfScore += TF_SCORE_TABLE[rightInQ] || 0;
+      });
+
+      const scoreNum = Number((mcScore + tfScore).toFixed(2));
       const now = new Date();
       const submittedAt = now.toLocaleString('vi-VN');
 
@@ -3093,10 +3282,16 @@
         name: state.studentName,
         className: state.studentClass,
         attempt: attemptNum,
-        correct,
-        wrong,
-        blank,
+        correct: mcCorrect,
+        wrong: mcWrong,
+        blank: mcBlank,
         total: state.activeQuestions.length,
+        mcCorrect,
+        mcTotal: state.activeQuestions.length,
+        mcScore: Number(mcScore.toFixed(2)),
+        tfRight,
+        tfTotal,
+        tfScore: Number(tfScore.toFixed(2)),
         score: scoreNum,
         grade: classifyScore(scoreNum),
         timeUsed: formatTime(elapsedSec),
@@ -3212,6 +3407,15 @@
         historyBar.classList.add('hidden');
       }
 
+      const partBar = document.getElementById('resPartBreakdownBar');
+      if (partBar) {
+        partBar.innerHTML = `
+          <span class="font-bold text-teal-950">Chi tiết điểm 2 phần:</span>
+          <span class="px-2.5 py-0.5 rounded-md bg-white border border-indigo-200 text-indigo-900 font-semibold">Phần I (TN): ${r.mcCorrect ?? r.correct}/${r.mcTotal ?? r.total} câu · ${(r.mcScore ?? 0).toFixed(2)} / 8,00đ</span>
+          <span class="px-2.5 py-0.5 rounded-md bg-white border border-teal-200 text-teal-900 font-semibold">Phần II (Đ/S): ${r.tfRight ?? 0}/${r.tfTotal ?? 8} ý · ${(r.tfScore ?? 0).toFixed(2)} / 2,00đ</span>
+        `;
+      }
+
       setResultFilter('all');
     }
 
@@ -3229,7 +3433,7 @@
 
     function renderSolutions() {
       const container = document.getElementById('solutionsContainer');
-      const items = state.activeQuestions
+      const mcItems = state.resultFilter === 'tf' ? [] : state.activeQuestions
         .map((q, idx) => ({ q, num: idx + 1, picked: state.answers[q.id] || null }))
         .filter(item => {
           const isCorrect = item.picked === item.q.answer;
@@ -3238,57 +3442,124 @@
           return true;
         });
 
-      if (items.length === 0) {
+      const tfItems = state.activeTfQuestions
+        .map((q, idx) => {
+          const ansObj = state.tfAnswers[q.id] || {};
+          let rightCnt = 0;
+          q.answers.forEach((b, sidx) => { if (ansObj[sidx] === b) rightCnt++; });
+          return { q, num: idx + 1, ansObj, rightCnt, qScore: TF_SCORE_TABLE[rightCnt] || 0, isFull: rightCnt === 4 };
+        })
+        .filter(item => {
+          if (state.resultFilter === 'correct') return item.isFull;
+          if (state.resultFilter === 'wrong') return !item.isFull;
+          return true;
+        });
+
+      if (mcItems.length === 0 && tfItems.length === 0) {
         container.innerHTML = '<div class="bg-white rounded-2xl border border-slate-200 p-8 text-center text-slate-500 text-sm">Không có câu hỏi nào thuộc bộ lọc này.</div>';
         return;
       }
 
-      container.innerHTML = items.map(({ q, num, picked }) => {
-        const isCorrect = picked === q.answer;
-        const badge = isCorrect
-          ? '<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-700">Đúng</span>'
-          : (picked
-            ? `<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-red-100 text-red-700">Sai (Chọn ${picked})</span>`
-            : '<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800">Bỏ trống</span>');
+      let html = '';
 
-        const optsHtml = ['A', 'B', 'C', 'D'].map(letter => {
-          let cls = 'border-slate-200 bg-white';
-          let pillCls = 'bg-slate-100 text-slate-700';
-          if (letter === q.answer) {
-            cls = 'option-correct';
-            pillCls = 'bg-emerald-600 text-white';
-          } else if (letter === picked && picked !== q.answer) {
-            cls = 'option-wrong';
-            pillCls = 'bg-red-600 text-white';
-          }
+      if (mcItems.length > 0) {
+        html += `<div class="text-xs font-extrabold uppercase tracking-wider text-indigo-800 px-1 pt-1">Phần I · Đáp án &amp; lời giải Trắc nghiệm (${mcItems.length} câu)</div>`;
+        html += mcItems.map(({ q, num, picked }) => {
+          const isCorrect = picked === q.answer;
+          const badge = isCorrect
+            ? '<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-700">Đúng</span>'
+            : (picked
+              ? `<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-red-100 text-red-700">Sai (Chọn ${picked})</span>`
+              : '<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800">Bỏ trống</span>');
+
+          const optsHtml = ['A', 'B', 'C', 'D'].map(letter => {
+            let cls = 'border-slate-200 bg-white';
+            let pillCls = 'bg-slate-100 text-slate-700';
+            if (letter === q.answer) {
+              cls = 'option-correct';
+              pillCls = 'bg-emerald-600 text-white';
+            } else if (letter === picked && picked !== q.answer) {
+              cls = 'option-wrong';
+              pillCls = 'bg-red-600 text-white';
+            }
+            return `
+              <div class="disabled-opt flex items-start gap-3 p-3 rounded-xl border ${cls}">
+                <span class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold shrink-0 ${pillCls}">${letter}</span>
+                <span class="text-sm text-slate-800 leading-relaxed pt-0.5">${q.options[letter]}</span>
+              </div>
+            `;
+          }).join('');
+
           return `
-            <div class="disabled-opt flex items-start gap-3 p-3 rounded-xl border ${cls}">
-              <span class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold shrink-0 ${pillCls}">${letter}</span>
-              <span class="text-sm text-slate-800 leading-relaxed pt-0.5">${q.options[letter]}</span>
-            </div>
+            <article class="bg-white rounded-2xl border border-slate-200 shadow-xs p-5">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                <div class="flex items-center gap-2">
+                  <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-slate-900 text-white">Câu ${num}</span>
+                  ${badge}
+                </div>
+                <span class="text-xs text-slate-400 font-medium">${q.lesson}</span>
+              </div>
+              <p class="text-sm sm:text-base font-semibold text-slate-900 leading-relaxed mb-3.5">${q.question}</p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-4">
+                ${optsHtml}
+              </div>
+              <div class="bg-indigo-50/80 border border-indigo-200 rounded-xl p-3.5 text-sm text-slate-800">
+                <div class="font-bold text-indigo-800 mb-1">Đáp án đúng: ${q.answer} · Lời giải chi tiết</div>
+                <p class="leading-relaxed">${q.explanation}</p>
+              </div>
+            </article>
           `;
         }).join('');
+      }
 
-        return `
-          <article class="bg-white rounded-2xl border border-slate-200 shadow-xs p-5">
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
-              <div class="flex items-center gap-2">
-                <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-slate-900 text-white">Câu ${num}</span>
-                ${badge}
+      if (tfItems.length > 0) {
+        const labels = ['a', 'b', 'c', 'd'];
+        html += `<div class="text-xs font-extrabold uppercase tracking-wider text-teal-800 px-1 pt-3">Phần II · Đáp án &amp; lời giải Đúng / Sai (${tfItems.length} câu)</div>`;
+        html += tfItems.map(({ q, num, ansObj, rightCnt, qScore }) => {
+          const badgeCls = rightCnt === 4 ? 'bg-emerald-100 text-emerald-700' : (rightCnt >= 2 ? 'bg-amber-100 text-amber-800' : 'bg-red-100 text-red-700');
+          const stmtsHtml = q.statements.map((stHtml, sidx) => {
+            const hasAns = Object.prototype.hasOwnProperty.call(ansObj, sidx);
+            const pickedVal = ansObj[sidx];
+            const correctVal = q.answers[sidx];
+            const ok = hasAns && pickedVal === correctVal;
+            const rowCls = ok ? 'option-correct' : (hasAns ? 'option-wrong' : 'border-amber-200 bg-amber-50/60');
+            const userStr = hasAns ? (pickedVal ? 'Đúng' : 'Sai') : 'Bỏ trống';
+            const keyStr = correctVal ? 'Đúng' : 'Sai';
+            return `
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3 rounded-xl border ${rowCls}">
+                <div class="flex items-start gap-2.5 flex-1">
+                  <span class="w-6 h-6 rounded-md flex items-center justify-center text-xs font-extrabold shrink-0 mt-0.5 ${ok ? 'bg-emerald-600 text-white' : 'bg-red-600 text-white'}">${labels[sidx]}</span>
+                  <div class="text-sm text-slate-800 leading-relaxed">${stHtml}</div>
+                </div>
+                <div class="flex items-center gap-1.5 text-xs font-bold shrink-0 self-end sm:self-center">
+                  <span class="px-2 py-0.5 rounded bg-white/80 border border-slate-200 text-slate-700">Chọn: ${userStr}</span>
+                  <span class="px-2 py-0.5 rounded bg-slate-900 text-white">Đáp án: ${keyStr}</span>
+                </div>
               </div>
-              <span class="text-xs text-slate-400 font-medium">${q.lesson}</span>
-            </div>
-            <p class="text-sm sm:text-base font-semibold text-slate-900 leading-relaxed mb-3.5">${q.question}</p>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-4">
-              ${optsHtml}
-            </div>
-            <div class="bg-indigo-50/80 border border-indigo-200 rounded-xl p-3.5 text-sm text-slate-800">
-              <div class="font-bold text-indigo-800 mb-1">Đáp án đúng: ${q.answer} · Lời giải chi tiết</div>
-              <p class="leading-relaxed">${q.explanation}</p>
-            </div>
-          </article>
-        `;
-      }).join('');
+            `;
+          }).join('');
+
+          return `
+            <article class="bg-white rounded-2xl border-2 border-teal-100 shadow-xs p-5">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                <div class="flex items-center gap-2">
+                  <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-teal-700 text-white">Đúng/Sai · Câu ${num}</span>
+                  <span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${badgeCls}">Đúng ${rightCnt}/4 ý (+${qScore.toFixed(2)}đ)</span>
+                </div>
+                <span class="text-xs text-slate-500 font-medium">${q.lesson}</span>
+              </div>
+              <div class="text-sm sm:text-base font-semibold text-slate-900 leading-relaxed mb-3">${q.stem}</div>
+              <div class="space-y-2 my-3.5">${stmtsHtml}</div>
+              <div class="bg-teal-50/80 border border-teal-200 rounded-xl p-3.5 text-sm text-slate-800">
+                <div class="font-bold text-teal-900 mb-1">Giải thích chi tiết</div>
+                <p class="leading-relaxed">${q.explanation}</p>
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
+
+      container.innerHTML = html;
     }
 
     function renderDashboard() {
@@ -3423,7 +3694,7 @@
             <tbody>${summaryRows}</tbody>
           </table>
           <br />
-          <h3>BẢNG 2: CHI TIẾT TỪNG LƯỢT NỘP BÀI (30 CÂU LÝ THUYẾT)</h3>
+          <h3>BẢNG 2: CHI TIẾT TỪNG LƯỢT NỘP BÀI (30 CÂU TN + 2 CÂU ĐÚNG/SAI)</h3>
           <table border="1" cellspacing="0" cellpadding="6">
             <thead>
               <tr style="background:#334155;color:#ffffff;font-weight:bold;">
@@ -3531,6 +3802,28 @@
       });
 
       document.getElementById('questionsContainer').addEventListener('click', (e) => {
+        const tfBtn = e.target.closest('button[data-tfid]');
+        if (tfBtn) {
+          const tfid = tfBtn.dataset.tfid;
+          const sidx = Number(tfBtn.dataset.sidx);
+          const valBool = tfBtn.dataset.val === 'true';
+          if (!state.tfAnswers[tfid]) state.tfAnswers[tfid] = {};
+          if (Object.prototype.hasOwnProperty.call(state.tfAnswers[tfid], sidx)) return;
+          state.tfAnswers[tfid][sidx] = valBool;
+          const matchedTf = state.activeTfQuestions.find(q => q.id === tfid);
+          if (matchedTf) {
+            if (matchedTf.answers[sidx] === valBool) {
+              triggerAiCorrectPraise(`${tfid}_${sidx}`);
+            } else {
+              state.correctStreak = 0;
+            }
+          }
+          renderQuestions();
+          renderNavGrid();
+          updateProgress();
+          return;
+        }
+
         const btn = e.target.closest('button[data-qid]');
         if (!btn) return;
         const qid = Number(btn.dataset.qid);
@@ -3568,6 +3861,18 @@
         if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
       });
 
+      const tfNavGridEl = document.getElementById('tfNavGrid');
+      if (tfNavGridEl) {
+        tfNavGridEl.addEventListener('click', (e) => {
+          const btn = e.target.closest('button[data-jump-tfid]');
+          if (!btn) return;
+          const tfid = btn.dataset.jumpTfid;
+          if (state.examFilter !== 'all') setExamFilter('all');
+          const el = document.getElementById('tfcard-' + tfid);
+          if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+      }
+
       document.querySelectorAll('.exam-filter-btn').forEach(btn => {
         btn.addEventListener('click', () => setExamFilter(btn.dataset.filter));
       });
@@ -3578,7 +3883,7 @@
 
       document.getElementById('btnGoDashboardFromResult').addEventListener('click', () => setView('dashboard'));
       document.getElementById('btnRetakeSameStudent').addEventListener('click', () => {
-        showToast('Đang rút 30 câu hỏi lý thuyết hoàn toàn mới từ ngân hàng 153 câu...');
+        showToast('Đang rút đề mới gồm 30 câu TN + 2 câu Đúng/Sai (1 Giao thoa sóng + 1 DĐĐH)...');
         beginAttempt();
       });
 
